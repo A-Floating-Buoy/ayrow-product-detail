@@ -52,7 +52,7 @@ Bio Elixir와 Sun Veil의 병행 사용으로
 
 5가지 피부 변화를 확인했습니다.
 
-![*예시 이미지](SKIN%20LONGEVITY%20READY%20KIT/image.png)
+![*예시 이미지](img/image.png)
 
 *예시 이미지
 
@@ -68,13 +68,13 @@ Bio Elixir와 Sun Veil의 병행 사용으로
 
 피부 진정 · 피부 수분 손실량 · 피부 보습 · 피부결을 종합적으로 평가한 결과입니다.
 
-![image.png](SKIN%20LONGEVITY%20READY%20KIT/8e4c2334-ded0-4a05-a403-282cffc4df80.png)
+![image.png](img/8e4c2334-ded0-4a05-a403-282cffc4df80.png)
 
 ### 5. Image/Graph Data
 
-![image.png](SKIN%20LONGEVITY%20READY%20KIT/image%201.png)
+![image.png](img/image%201.png)
 
-![image.png](SKIN%20LONGEVITY%20READY%20KIT/image%202.png)
+![image.png](img/image%202.png)
 
 1. **피부 진정 — 임상 이미지**
 
@@ -143,15 +143,15 @@ Bio Elixir와 Sun Veil의 병행 사용으로
 
 - 결과보고서 87p (26615 -UE1 -12, 14, 15, 17), 88p의 4개 사용 2주 후 이미지 중 가장 뚜렷하게 대비되는 이미지로 셀렉 → 아래 캡쳐 이미지에 체크해둠
 
-![image.png](SKIN%20LONGEVITY%20READY%20KIT/image%203.png)
+![image.png](img/image%203.png)
 
-![image.png](SKIN%20LONGEVITY%20READY%20KIT/image%204.png)
+![image.png](img/image%204.png)
 
 **색소침착 임상 이미지** 93p
 
 - 결과보고서 93p의 26615 -UE1 -20의 사용 2주 후 이미지
 
-![image.png](SKIN%20LONGEVITY%20READY%20KIT/image%205.png)
+![image.png](img/image%205.png)
 
 ---
 
@@ -179,7 +179,7 @@ Bio Elixir와 Sun Veil의 병행 사용으로
 
 ### **7. VIEW THE STUDY +**
 
-![image.png](SKIN%20LONGEVITY%20READY%20KIT/image%206.png)
+![image.png](img/image%206.png)
 
 #### **Clinical Summary**
 

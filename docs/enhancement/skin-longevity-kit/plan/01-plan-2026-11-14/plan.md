@@ -111,7 +111,7 @@ Ready for Skin Longevity, Wherever You Are.
 
 01 / CONCENTRATE
 
-![예시](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/a5d1a5de-e2c8-49cb-94fb-c7a8a282c1ba.png)
+![예시](img/a5d1a5de-e2c8-49cb-94fb-c7a8a282c1ba.png)
 
 예시
 
@@ -126,7 +126,7 @@ LAYERABLE CARE
 
 02 / WELLNESS PATCH
 
-![예시](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/260406_AYROW_0098_%E1%84%8B%E1%85%A7%E1%86%BC%E1%84%89%E1%85%AE%E1%86%AB%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC_0623.jpg)
+![예시](img/260406_AYROW_0098_%EC%98%81%EC%88%9C%EC%88%98%EC%A0%95_0623.jpg)
 
 예시
 
@@ -142,11 +142,11 @@ WEARABLE AESTHETICS
 
 1. CLINICAL SUMMARY — 5가지 임상 결과 요약
 
-![심플 버전 예시](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/530d0fd3-7497-433a-8bfc-dc34f594a019.png)
+![심플 버전 예시](img/530d0fd3-7497-433a-8bfc-dc34f594a019.png)
 
 심플 버전 예시
 
-![상세 버전 예시](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/32493233-3edc-48b7-9a6c-220343e72ce8.png)
+![상세 버전 예시](img/32493233-3edc-48b7-9a6c-220343e72ce8.png)
 
 상세 버전 예시
 
@@ -215,7 +215,7 @@ BIO ELIXIR + SUN VEIL 병행 사용
 
 자외선 조사 24시간 후 대비 2주 사용 후
 
-![예시 이미지](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/image.png)
+![예시 이미지](img/image.png)
 
 예시 이미지
 
@@ -247,7 +247,7 @@ BIO ELIXIR + SUN VEIL 병행 사용
 | 2 | 피부결 | Appendix 16, 인쇄 p.76–83 / PDF p.77–84 | 두 번째 임상 이미지 |
 | 3 | 색소침착 | Appendix 18, 인쇄 p.89–93 / PDF p.90–94 | 보조 이미지 또는 펼쳐보기 |
 
-![image.png](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/image%201.png)
+![image.png](img/image%201.png)
 
 **디자인 가이드**
 
@@ -256,7 +256,7 @@ BIO ELIXIR + SUN VEIL 병행 사용
 - 병행 사용부위와 무도포 부위를 구분할 수 있도록 이미지 하단에 범례 또는 부위 표시
 - 우선 검토 대상: 87페이지 시험대상자 26615-UE1-15, 26615-UE1-17
 
-![image.png](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/image%202.png)
+![image.png](img/image%202.png)
 
 3. CLINICAL DATA — 숫자로 확인하는 피부 변화
 
@@ -274,7 +274,7 @@ BIO ELIXIR + SUN VEIL 병행 사용
 
 **비주얼**
 
-![image.png](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/image%203.png)
+![image.png](img/image%203.png)
 
 **SECONDARY DATA 01 — SKIN TEXTURE**
 
@@ -286,7 +286,7 @@ BIO ELIXIR + SUN VEIL 병행 사용
 - 이미지 소스: Appendix 16, 인쇄 p.76–83
 - 피부결 측정값(Pixel) 기준
 
-![image.png](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/image%204.png)
+![image.png](img/image%204.png)
 
 **SECONDARY DATA 02 — SKIN HYDRATION**
 
@@ -297,7 +297,7 @@ BIO ELIXIR + SUN VEIL 병행 사용
 - 소형 비교 그래프
 - 피부 보습 측정값(A.U.) 기준
 
-![image.png](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/image%205.png)
+![image.png](img/image%205.png)
 
 **디자인 방향**
 
@@ -322,7 +322,7 @@ BIO ELIXIR + SUN VEIL 병행 사용
 | 색소침착 | 무도포 대비 유의한 차이 확인 |  |
 
 ![예시 이미지
-이 영역은 수치가 서로 다른 계산 방식으로 산출되었다는 점을 고려해, 동일한 의미의 감소율처럼 묶지 않고 각 항목의 개선율이라는 점을 명시해야 함](%EC%84%A0%EB%B2%A0%EC%9D%BC&%EC%97%98%EB%A6%AD%EC%84%9C%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B8%B0%ED%9A%8D%EC%95%88/image%206.png)
+이 영역은 수치가 서로 다른 계산 방식으로 산출되었다는 점을 고려해, 동일한 의미의 감소율처럼 묶지 않고 각 항목의 개선율이라는 점을 명시해야 함](img/image%206.png)
 
 예시 이미지
 이 영역은 수치가 서로 다른 계산 방식으로 산출되었다는 점을 고려해, 동일한 의미의 감소율처럼 묶지 않고 각 항목의 개선율이라는 점을 명시해야 함

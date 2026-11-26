@@ -1,6 +1,6 @@
 # 스킨 롱제비티 키트 수정 사항
 
-![image.png](%EC%8A%A4%ED%82%A8%20%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%20%ED%82%A4%ED%8A%B8%20%EC%88%98%EC%A0%95%20%EC%82%AC%ED%95%AD/image.png)
+![image.png](img/image.png)
 
 2주 후 확인한 개선.
 
@@ -8,7 +8,7 @@
 
 ---
 
-![image.png](%EC%8A%A4%ED%82%A8%20%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%20%ED%82%A4%ED%8A%B8%20%EC%88%98%EC%A0%95%20%EC%82%AC%ED%95%AD/image%201.png)
+![image.png](img/image%201.png)
 
 자외선 노출로 손상된 피부
 
@@ -16,9 +16,9 @@
 
 ---
 
-![image.png](%EC%8A%A4%ED%82%A8%20%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%20%ED%82%A4%ED%8A%B8%20%EC%88%98%EC%A0%95%20%EC%82%AC%ED%95%AD/image%202.png)
+![image.png](img/image%202.png)
 
-![image.png](%EC%8A%A4%ED%82%A8%20%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%20%ED%82%A4%ED%8A%B8%20%EC%88%98%EC%A0%95%20%EC%82%AC%ED%95%AD/image%203.png)
+![image.png](img/image%203.png)
 
 바이오 엘릭서 기준으로 변경
 
@@ -73,14 +73,14 @@ TIPS
 
 ---
 
-![image.png](%EC%8A%A4%ED%82%A8%20%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%20%ED%82%A4%ED%8A%B8%20%EC%88%98%EC%A0%95%20%EC%82%AC%ED%95%AD/image%204.png)
+![image.png](img/image%204.png)
 
 키트 **Whereable Beauty**™ 영역에 
 
 선베일 3분할 이미지 콘텐츠와 
 
-![image.png](%EC%8A%A4%ED%82%A8%20%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%20%ED%82%A4%ED%8A%B8%20%EC%88%98%EC%A0%95%20%EC%82%AC%ED%95%AD/image%205.png)
+![image.png](img/image%205.png)
 
 엘릭서 **Whereable Beauty**™ 콘텐츠를 엮어서 삽입
 
-![image.png](%EC%8A%A4%ED%82%A8%20%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%20%ED%82%A4%ED%8A%B8%20%EC%88%98%EC%A0%95%20%EC%82%AC%ED%95%AD/image%206.png)
+![image.png](img/image%206.png)
