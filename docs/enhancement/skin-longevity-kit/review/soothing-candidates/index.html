@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>키트 임상 · 피부 진정 사진 후보 비교</title>
+<style>
+  body { margin: 0; padding: 32px; background: #f4f6fb; color: #1d2a44; font: 14px/1.5 -apple-system, "Pretendard", sans-serif; }
+  h1 { margin: 0 0 8px; font-size: 22px; }
+  .lead { margin: 0 0 24px; color: #56627a; }
+  .lead li { margin: 2px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+  .card { padding: 16px; border-radius: 16px; background: #fff; }
+  .card.is-current { outline: 3px solid #0077bf; }
+  .card h2 { display: flex; justify-content: space-between; margin: 0 0 12px; font-size: 16px; }
+  .card h2 small { color: #0077bf; font-weight: 600; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pair figure { margin: 0; }
+  .pair img { display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; }
+  .pair figcaption { margin-top: 4px; color: #56627a; font-size: 12px; text-align: center; }
+  table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 6px; border-bottom: 1px solid #e3e8f2; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .gap { margin-top: 8px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>피부 진정 사진 후보 — 사용 2주 후, 무도포 | 병행 사용</h1>
+<ul class="lead">
+  <li>후보: 결과보고서 87~88p에 클라이언트가 체크한 8명(26615-UE1-12, 14, 15, 17, 18, 19, 20, 21). 개편판은 <b>S21</b>(파란 테두리)을 쓴다(2026-11-25 S15에서 교체). 판매 중인 이전 판은 S15.</li>
+  <li>사진: 원본(951×401)에서 무도포 = 왼쪽 401px, 병행 사용 = 오른쪽 401px. 페이지의 비교 슬라이더와 같은 크롭이다.</li>
+  <li>수치: Appendix 8의 a*(붉은기, 높을수록 붉음). "2주 후 차이"는 같은 시점의 무도포 − 병행 사용 값이다.</li>
+  <li>주의: 이 후보들은 자외선 조사 <b>전</b>부터 무도포 부위가 더 붉다(조사 전 값 참고). 2주 후 두 부위의 차이에는 처음부터 있던 차이가 섞여 있다.</li>
+</ul>
+<div class="grid">
+  <!-- S번호 · 조사 전 / 24시간 후 / 2주 후 (병행 사용 · 무도포) -->
+  <section class="card"><h2>26615-UE1-12</h2><div class="pair"><figure><img src="img/S12-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S12-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>0.447</td><td>4.653</td><td>0.902</td></tr><tr><td>무도포</td><td>12.524</td><td>22.003</td><td>26.574</td></tr></table>
+    <p class="gap">2주 후 차이 25.67</p></section>
+  <section class="card"><h2>26615-UE1-14</h2><div class="pair"><figure><img src="img/S14-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S14-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>1.506</td><td>20.539</td><td>3.384</td></tr><tr><td>무도포</td><td>22.935</td><td>41.025</td><td>40.975</td></tr></table>
+    <p class="gap">2주 후 차이 37.59 · 병행 부위 24시간 후 → 2주 후 감소폭이 가장 큼(17.16)</p></section>
+  <section class="card"><h2>26615-UE1-15 <small>이전 판</small></h2><div class="pair"><figure><img src="img/S15-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S15-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>0.009</td><td>4.395</td><td>0.020</td></tr><tr><td>무도포</td><td>15.092</td><td>23.550</td><td>18.443</td></tr></table>
+    <p class="gap">2주 후 차이 18.42</p></section>
+  <section class="card"><h2>26615-UE1-17</h2><div class="pair"><figure><img src="img/S17-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S17-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>1.190</td><td>4.905</td><td>1.066</td></tr><tr><td>무도포</td><td>23.080</td><td>24.373</td><td>23.954</td></tr></table>
+    <p class="gap">2주 후 차이 22.89</p></section>
+  <section class="card"><h2>26615-UE1-18</h2><div class="pair"><figure><img src="img/S18-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S18-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>0.002</td><td>5.269</td><td>0.008</td></tr><tr><td>무도포</td><td>7.656</td><td>18.187</td><td>16.339</td></tr></table>
+    <p class="gap">2주 후 차이 16.33 · 조사 전 두 부위 차이가 가장 작은 편(7.65)</p></section>
+  <section class="card"><h2>26615-UE1-19</h2><div class="pair"><figure><img src="img/S19-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S19-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>0.008</td><td>2.770</td><td>0.015</td></tr><tr><td>무도포</td><td>5.296</td><td>12.268</td><td>14.932</td></tr></table>
+    <p class="gap">2주 후 차이 14.92 · 조사 전 두 부위 차이가 가장 작음(5.29)</p></section>
+  <section class="card"><h2>26615-UE1-20</h2><div class="pair"><figure><img src="img/S20-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S20-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>3.463</td><td>10.567</td><td>3.546</td></tr><tr><td>무도포</td><td>11.412</td><td>17.999</td><td>30.032</td></tr></table>
+    <p class="gap">2주 후 차이 26.49 · 무도포 부위가 2주 동안 더 붉어짐(+12.03)</p></section>
+  <section class="card is-current"><h2>26615-UE1-21 <small>현재 사용</small></h2><div class="pair"><figure><img src="img/S21-2w-none.jpg" alt=""><figcaption>무도포</figcaption></figure><figure><img src="img/S21-2w-kit.jpg" alt=""><figcaption>병행 사용</figcaption></figure></div>
+    <table><tr><th>a*</th><th>조사 전</th><th>24시간 후</th><th>2주 후</th></tr><tr><td>병행 사용</td><td>1.596</td><td>6.810</td><td>0.187</td></tr><tr><td>무도포</td><td>27.219</td><td>37.239</td><td>35.094</td></tr></table>
+    <p class="gap">2주 후 차이 34.91</p></section>
+</div>
+</body>
+</html>

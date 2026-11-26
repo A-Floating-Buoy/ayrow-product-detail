@@ -2,8 +2,8 @@
 <!-- 제품 섹션의 문구 · 마크업은 원본 그대로. 제품 섹션은 <div class="pdc--제품 pdc-set__group">으로 묶는다 · 규칙: 스킨 레포 docs/pdc-convention.md -->
 <link rel="stylesheet" href="/css/module/product/pdc-elixir.css?ver=20261115000002">
 <link rel="stylesheet" href="/css/module/product/pdc-sun-veil.css?ver=20261112000006">
-<link rel="stylesheet" href="/css/module/product/pdc-set.css?ver=20261116000001">
-<div class="pdc pdc--set" data-pdc data-pdc-product="elixir sun-veil set" data-pdc-ver="20261116000001">
+<link rel="stylesheet" href="/css/module/product/pdc-set.css?ver=20261125000001">
+<div class="pdc pdc--set" data-pdc data-pdc-product="elixir sun-veil set" data-pdc-ver="20261125000001">
   <!-- 01. KIT CONCEPT -->
   <section class="pdc__section pdc__section--contained pdc-set-concept" data-pdc-section="set-concept" data-pdc-nav-title="스킨 롱제비티 레디 키트">
     <div class="container container--lg">
@@ -88,243 +88,116 @@
   </section>
 
   <!-- 3. CLINICAL PROOF -->
-  <!-- 03. CLINICAL PROOF — 병행 사용 인체적용시험
-       탭: pdc-set.js(data-pdc-set-tabs) · 그래프 그리기 · 전후 비교 슬라이더 · VIEW THE STUDY 모양: 엘릭서 블록(pdc-chart · pdc-elixir-compare · pdc-disclosure · pdc-study) -->
-  <section class="pdc__section pdc__section--contained pdc__section--band pdc-set-clinical" id="pdc-set-clinical" data-pdc-section="set-clinical" data-pdc-nav-title="함께 쓰면 어떤 변화가 있나요?">
+  <!-- 03. CLINICAL PROOF — 병행 사용 인체적용시험 (Clinical Section Renewal · 기획안 ver 1.2 · 2026-11-25)
+       모양: 엘릭서 임상 영역(pdc-clinical--labels · pdc-clinical--sv)의 카드 · 그래프 · 각주 · VIEW THE STUDY를 그대로 쓴다.
+       pdc--elixir 묶음 밖이라 엘릭서가 묶음 범위로 둔 변수 · 규칙은 pdc-set.css가 같은 값으로 채운다.
+       클래스 블록 이름은 pdc-set-proof — 판매 중인 이전 구조(pdc-set-clinical)와 같은 CSS 파일을 쓰므로 겹치지 않게 따로 둠
+       그래프 그리기 · 값 글자 크기 · 통계 주석 들여쓰기 · 비교 슬라이더: pdc-elixir.js(svg.pdc-chart · [data-pdc-compare])
+       임상 수치 · 통계 표시는 결과보고서 PNK-26615-UE1R Table 7~11과 대조함(2026-11-25) -->
+  <section class="pdc__section pdc__section--contained pdc__section--band pdc-clinical--labels pdc-clinical--sv pdc-set-proof" id="pdc-set-clinical" data-pdc-section="set-clinical" data-pdc-nav-title="함께 쓰면 어떤 변화가 있나요?">
     <div class="container container--lg">
       <header class="pdc__head" data-scroll-reveal>
-        <p class="pdc__eyebrow">Clinically Tested · 2 Weeks</p>
-        <h2 class="pdc__head-title pdc-set-clinical__title heading-xxxl">자외선 노출로 손상된 피부, 2주 후의 변화</h2>
-        <p class="pdc__head-lead body-xl">Bio Elixir와 Sun Veil의 병행 사용 결과를<br>다섯 가지 피부 지표로 확인했습니다.</p>
+        <p class="pdc__eyebrow">Two Products, Two Weeks</p>
+        <h2 class="pdc__head-title pdc-set-proof__title sm--heading-xxl heading-xxxl">자외선에 노출된 피부,<br class="pdc-set-proof__br"> 2주 후의 변화.</h2>
+        <p class="pdc__head-lead body-l">Bio Elixir와 Sun Veil의 병행 사용으로<br>5가지 피부 변화를 확인했습니다.</p>
       </header>
 
-      <div class="pdc-set-clinical__hero pdc-set-clinical__card" data-scroll-reveal>
-        <div class="pdc-set-clinical__hero-copy">
-          <p class="pdc__eyebrow">BIO ELIXIR + SUN VEIL 병행 사용</p>
-          <h3 class="pdc-set-clinical__hero-title heading-xxxl">피부 진정 개선율</h3>
-          <p class="pdc-set-clinical__hero-note body-xl">자외선 조사 24시간 후 대비 2주 사용 후</p>
-        </div>
-        <div class="pdc-set-clinical__ring">
-          <svg class="pdc-set-clinical__ring-svg" viewBox="0 0 310 310" aria-hidden="true" focusable="false">
-            <circle class="pdc-set-clinical__ring-track" cx="155" cy="155" r="148"/>
-            <circle class="pdc-set-clinical__ring-value" cx="155" cy="155" r="148" pathLength="100"/>
-          </svg>
-          <p class="pdc-set-clinical__ring-number"><strong>71.844<span class="pdc-set-clinical__unit">%</span></strong></p>
-        </div>
+      <!-- 종합 임상 메시지 — 엘릭서 4 WEEKS 피부노화지수 카드와 같은 모양 -->
+      <div class="pdc-timepoints__summary pdc-set-proof__message" data-scroll-reveal>
+        <h3 class="pdc-clinical__summary-title"><strong>자외선 노출로 인한 피부 광노화 완화</strong>에 도움</h3>
+        <p class="pdc-clinical__summary-note body-m">피부 진정 · 피부 수분 손실량 · 피부 보습 · 피부결을 종합적으로 평가한 결과입니다.</p>
       </div>
 
-      <div class="pdc-set-clinical__tabs" role="tablist" aria-label="임상 항목" data-pdc-set-tabs>
-        <button class="pdc-set-clinical__tab" type="button" role="tab" data-pdc-set-tab="clinical-soothing"><span class="pdc-set-clinical__tab-no">01</span><span class="pdc-set-clinical__tab-label heading-m">자극받은 피부 진정</span></button>
-        <button class="pdc-set-clinical__tab" type="button" role="tab" data-pdc-set-tab="clinical-moisture"><span class="pdc-set-clinical__tab-no">02</span><span class="pdc-set-clinical__tab-label heading-m">수분 손실 회복</span></button>
-        <button class="pdc-set-clinical__tab" type="button" role="tab" data-pdc-set-tab="clinical-texture"><span class="pdc-set-clinical__tab-no">03</span><span class="pdc-set-clinical__tab-label heading-m">거친 피부결 개선</span></button>
-      </div>
-
-      <!-- 01 · 피부 진정 -->
-      <div class="pdc-set-clinical__panel" role="tabpanel" data-pdc-set-panel="clinical-soothing">
-        <article class="pdc-set-clinical__card">
-          <header class="pdc-set-clinical__card-head">
-            <div class="pdc-set-clinical__card-title">
-              <p class="pdc__eyebrow">Skin Soothing</p>
-              <h3 class="heading-xxl">피부 진정, 눈에 보이는 2주간의 변화.</h3>
-              <p class="body-l">자외선 조사 24시간 후 대비 병행 사용 2주 후</p>
+      <!-- 네 가지 정량 개선율 — 2열(1023px 이하 1열) -->
+      <div class="pdc-set-proof__grid">
+        <!-- 1 · 피부 진정: 사용 2주 후 무도포 | 병행 사용 비교 슬라이더 (시험대상자 26615-UE1-21 — 병행 부위 붉은기가 2주 후 거의 사라지고 무도포와 대비가 큰 사진 · 2026-11-25 S15에서 교체 · 판매 중인 이전 판의 S15 파일은 그대로 둠 · 후보 비교: docs/enhancement/skin-longevity-kit/review/soothing-candidates/) -->
+        <article class="pdc-timepoints__card">
+          <h3 class="pdc-timepoints__card-head">
+            <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
+            <span class="pdc-set-proof__item heading-l">피부 진정</span>
+            <span class="pdc-set-proof__basis body-m">2주 사용 후 개선율</span>
+            <strong class="heading-xxxl">71.844<span class="pdc-metric__unit">%</span></strong>
+          </h3>
+          <div class="pdc-set-proof__body">
+            <div class="pdc-timepoints__card-body pdc-elixir-compare pdc-set-proof__compare" data-pdc-compare style="--pdc-compare: 50%;">
+              <img class="pdc-elixir-compare__img pdc-set-proof__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-s21-2w-none.jpg" alt="사용 2주 후 무도포 부위(시험대상자 26615-UE1-21)" width="401" height="401" loading="lazy" draggable="false">
+              <div class="pdc-elixir-compare__after">
+                <img class="pdc-elixir-compare__img pdc-set-proof__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-s21-2w-kit.jpg" alt="사용 2주 후 바이오 엘릭서 + 선베일 사용 부위(시험대상자 26615-UE1-21)" width="401" height="401" loading="lazy" draggable="false">
+              </div>
+              <span class="pdc-elixir-compare__handle" aria-hidden="true"><img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/ba-indicator.svg" alt="" width="56" height="56" draggable="false"></span>
+              <input class="pdc-elixir-compare__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="사용 2주 후 — 무도포 부위와 바이오 엘릭서 + 선베일 사용 부위 비교" data-pdc-compare-range>
+              <span class="pdc-timepoints__ba pdc-timepoints__ba--before">무도포</span><span class="pdc-timepoints__ba pdc-timepoints__ba--after">바이오 엘릭서 + 선베일 사용</span>
             </div>
-          </header>
-          <div class="pdc-set-clinical__shots">
-            <figure class="pdc-set-clinical__shot">
-              <div class="pdc-set-clinical__frame pdc-elixir-compare" data-pdc-compare style="--pdc-compare: 50%;">
-                <img class="pdc-elixir-compare__img pdc-set-clinical__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-before-none.jpg" alt="자외선 조사 전 무도포 부위" width="401" height="401" loading="lazy" draggable="false">
-                <div class="pdc-elixir-compare__after">
-                  <img class="pdc-elixir-compare__img pdc-set-clinical__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-before-kit.jpg" alt="자외선 조사 전 병행 사용 예정 부위" width="401" height="401" loading="lazy" draggable="false">
-                </div>
-                <span class="pdc-elixir-compare__handle" aria-hidden="true"><img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/ba-indicator.svg" alt="" width="56" height="56" draggable="false"></span>
-                <input class="pdc-elixir-compare__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="자외선 조사 전 — 무도포 부위와 병행 사용 부위 비교" data-pdc-compare-range>
-                <span class="pdc-timepoints__ba pdc-timepoints__ba--before">무도포</span><span class="pdc-timepoints__ba pdc-timepoints__ba--after">병행 사용</span>
-              </div>
-              <figcaption class="pdc-set-clinical__shot-caption body-l">자외선 조사 전</figcaption>
-            </figure>
-            <figure class="pdc-set-clinical__shot">
-              <div class="pdc-set-clinical__frame pdc-elixir-compare" data-pdc-compare style="--pdc-compare: 50%;">
-                <img class="pdc-elixir-compare__img pdc-set-clinical__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-24h-none.jpg" alt="자외선 조사 24시간 후 무도포 부위" width="401" height="401" loading="lazy" draggable="false">
-                <div class="pdc-elixir-compare__after">
-                  <img class="pdc-elixir-compare__img pdc-set-clinical__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-24h-kit.jpg" alt="자외선 조사 24시간 후 병행 사용 부위" width="401" height="401" loading="lazy" draggable="false">
-                </div>
-                <span class="pdc-elixir-compare__handle" aria-hidden="true"><img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/ba-indicator.svg" alt="" width="56" height="56" draggable="false"></span>
-                <input class="pdc-elixir-compare__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="자외선 조사 24시간 후 — 무도포 부위와 병행 사용 부위 비교" data-pdc-compare-range>
-                <span class="pdc-timepoints__ba pdc-timepoints__ba--before">무도포</span><span class="pdc-timepoints__ba pdc-timepoints__ba--after">병행 사용</span>
-              </div>
-              <figcaption class="pdc-set-clinical__shot-caption body-l">자외선 조사 24시간 후</figcaption>
-            </figure>
-            <figure class="pdc-set-clinical__shot">
-              <div class="pdc-set-clinical__frame pdc-elixir-compare" data-pdc-compare style="--pdc-compare: 50%;">
-                <img class="pdc-elixir-compare__img pdc-set-clinical__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-2w-none.jpg" alt="2주 후 무도포 부위" width="401" height="401" loading="lazy" draggable="false">
-                <div class="pdc-elixir-compare__after">
-                  <img class="pdc-elixir-compare__img pdc-set-clinical__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-soothing-2w-kit.jpg" alt="병행 사용 2주 후 부위" width="401" height="401" loading="lazy" draggable="false">
-                </div>
-                <span class="pdc-elixir-compare__handle" aria-hidden="true"><img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/ba-indicator.svg" alt="" width="56" height="56" draggable="false"></span>
-                <input class="pdc-elixir-compare__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="병행 사용 2주 후 — 무도포 부위와 병행 사용 부위 비교" data-pdc-compare-range>
-                <span class="pdc-timepoints__ba pdc-timepoints__ba--before">무도포</span><span class="pdc-timepoints__ba pdc-timepoints__ba--after">병행 사용</span>
-              </div>
-              <figcaption class="pdc-set-clinical__shot-caption body-l">병행 사용 2주 후</figcaption>
-            </figure>
+            <p class="pdc-set-proof__caption"><strong class="body-m">사용 2주 후</strong><span class="body-s">동일 시험대상자의 무도포 부위와 병행 사용 부위 비교</span></p>
           </div>
-          <p class="pdc-set-clinical__note body-m">동일 시험대상자 · 동일 측정부위 · 동일 촬영조건</p>
-          <p class="pdc-set-clinical__note pdc-set-clinical__note--sub body-s">P&amp;K 피부임상연구센타㈜ · 시험대상자 26615-UE1-15</p>
         </article>
-      </div>
 
-      <!-- 02 · 수분 손실량 -->
-      <div class="pdc-set-clinical__panel" role="tabpanel" data-pdc-set-panel="clinical-moisture">
-        <article class="pdc-set-clinical__card">
-          <header class="pdc-set-clinical__card-head">
-            <div class="pdc-set-clinical__card-title">
-              <p class="pdc__eyebrow">Moisture Loss</p>
-              <h3 class="heading-xxl">자외선 노출로 손상된 피부,<br>데이터로 확인한 변화.</h3>
-              <p class="body-xl">자외선 노출로 증가한 피부 수분 손실량,<br><strong>2주 후 확인한 개선.</strong></p>
-            </div>
-            <p class="pdc-set-clinical__metric"><strong class="heading-xxxl">124.573<span class="pdc-set-clinical__unit">%</span></strong><span class="heading-l">수분 손실량 개선율</span></p>
-          </header>
-          <ul class="pdc-set-clinical__legend body-s" aria-label="범례">
-            <li class="pdc-set-clinical__legend-item pdc-set-clinical__legend-item--kit">병행 사용</li>
-            <li class="pdc-set-clinical__legend-item pdc-set-clinical__legend-item--none">무도포</li>
-          </ul>
-          <div class="pdc-set-clinical__chart">
-            <svg class="pdc-chart pdc-set-chart pdc-set-chart--wide" viewBox="0 0 720 330" role="img" aria-labelledby="pdc-set-chart-moisture-title">
-              <title id="pdc-set-chart-moisture-title">피부 수분 손실량(g/m²h) — 병행 사용 7.389 → 9.029 → 6.986, 무도포 7.400 → 9.021 → 8.041</title>
-              <line class="pdc-chart__grid" x1="56" y1="40.0" x2="690" y2="40.0"/>
-              <text class="pdc-chart__tick" x="46" y="40.0" text-anchor="end" dominant-baseline="middle" font-size="11">9.5</text>
-              <line class="pdc-chart__grid" x1="56" y1="110.0" x2="690" y2="110.0"/>
-              <text class="pdc-chart__tick" x="46" y="110.0" text-anchor="end" dominant-baseline="middle" font-size="11">8.5</text>
-              <line class="pdc-chart__grid" x1="56" y1="180.0" x2="690" y2="180.0"/>
-              <text class="pdc-chart__tick" x="46" y="180.0" text-anchor="end" dominant-baseline="middle" font-size="11">7.5</text>
-              <line class="pdc-chart__grid" x1="56" y1="250.0" x2="690" y2="250.0"/>
-              <text class="pdc-chart__tick" x="46" y="250.0" text-anchor="end" dominant-baseline="middle" font-size="11">6.5</text>
-              <text class="pdc-chart__tick" x="46" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="11">g/m²h</text>
-              <polyline class="pdc-chart__line pdc-set-chart__line--none" pathLength="1" points="56,187.0 373,73.5 690,142.1"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="56" cy="187.0" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="373" cy="73.5" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="690" cy="142.1" r="4"/>
-              <polyline class="pdc-chart__line pdc-set-chart__line--kit" pathLength="1" points="56,187.8 373,73.0 690,216.0"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="56" cy="187.8" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="373" cy="73.0" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="690" cy="216.0" r="4"/>
-              <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
-              <g class="pdc-set-chart__values">
-                <text class="pdc-chart__value pdc-set-chart__value--none" x="56" y="187.0" dy="2.65em" text-anchor="start" font-size="14">7.400</text>
-                <text class="pdc-chart__value pdc-set-chart__value--none" x="373" y="73.5" dy="-0.75em" text-anchor="middle" font-size="14">9.021</text>
-                <text class="pdc-chart__value pdc-set-chart__value--none" x="696" y="142.1" dy="-0.95em" text-anchor="end" font-size="14">8.041</text>
-                <text class="pdc-chart__value pdc-set-chart__value--kit" x="56" y="187.8" dy="1.5em" text-anchor="start" font-size="14">7.389</text>
-                <text class="pdc-chart__value pdc-set-chart__value--kit" x="373" y="73.0" dy="-1.9em" text-anchor="middle" font-size="14">9.029</text>
-                <text class="pdc-chart__value pdc-set-chart__value--kit" x="696" y="216.0" dy="1.5em" text-anchor="end" font-size="14">6.986</text>
-              </g>
-              <text class="pdc-chart__label" x="56" y="302" text-anchor="start" font-size="12">자외선 조사 전</text>
-              <text class="pdc-chart__label" x="373" y="302" text-anchor="middle" font-size="12">조사 24시간 후</text>
-              <text class="pdc-chart__label" x="690" y="302" text-anchor="end" font-size="12">사용 2주 후</text>
-            </svg>
-            <!-- 좁은 화면(≤1023px)용 — 같은 값을 좁은 화면 비율로 다시 그린 것. 넓은 그래프를 줄이면 높이가 낮아 라벨이 축 글자에 닿는다 -->
-            <svg class="pdc-chart pdc-set-chart pdc-set-chart--narrow" viewBox="0 0 468 292" role="img" aria-labelledby="pdc-set-chart-moisture-narrow-title">
-              <title id="pdc-set-chart-moisture-narrow-title">피부 수분 손실량(g/m²h) — 병행 사용 7.389 → 9.029 → 6.986, 무도포 7.400 → 9.021 → 8.041</title>
-              <line class="pdc-chart__grid" x1="58" y1="40.0" x2="446" y2="40.0"/>
-              <text class="pdc-chart__tick" x="48" y="40.0" text-anchor="end" dominant-baseline="middle" font-size="11">9.5</text>
-              <line class="pdc-chart__grid" x1="58" y1="93.0" x2="446" y2="93.0"/>
-              <text class="pdc-chart__tick" x="48" y="93.0" text-anchor="end" dominant-baseline="middle" font-size="11">8.5</text>
-              <line class="pdc-chart__grid" x1="58" y1="146.0" x2="446" y2="146.0"/>
-              <text class="pdc-chart__tick" x="48" y="146.0" text-anchor="end" dominant-baseline="middle" font-size="11">7.5</text>
-              <line class="pdc-chart__grid" x1="58" y1="199.0" x2="446" y2="199.0"/>
-              <text class="pdc-chart__tick" x="48" y="199.0" text-anchor="end" dominant-baseline="middle" font-size="11">6.5</text>
-              <text class="pdc-chart__tick" x="48" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="11">g/m²h</text>
-              <polyline class="pdc-chart__line pdc-set-chart__line--none" pathLength="1" points="58,151.3 252,65.4 446,117.3"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="58" cy="151.3" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="252" cy="65.4" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="446" cy="117.3" r="4"/>
-              <polyline class="pdc-chart__line pdc-set-chart__line--kit" pathLength="1" points="58,151.9 252,65.0 446,173.2"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="58" cy="151.9" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="252" cy="65.0" r="4"/>
-              <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="446" cy="173.2" r="4"/>
-              <g class="pdc-set-chart__values">
-                <text class="pdc-chart__value pdc-set-chart__value--none" x="58" y="151.3" dy="2.65em" text-anchor="start" font-size="14">7.400</text>
-                <text class="pdc-chart__value pdc-set-chart__value--none" x="252" y="65.4" dy="-0.75em" text-anchor="middle" font-size="14">9.021</text>
-                <text class="pdc-chart__value pdc-set-chart__value--none" x="452" y="117.3" dy="-1.15em" text-anchor="end" font-size="14">8.041</text>
-                <text class="pdc-chart__value pdc-set-chart__value--kit" x="58" y="151.9" dy="1.5em" text-anchor="start" font-size="14">7.389</text>
-                <text class="pdc-chart__value pdc-set-chart__value--kit" x="252" y="65.0" dy="-1.9em" text-anchor="middle" font-size="14">9.029</text>
-                <text class="pdc-chart__value pdc-set-chart__value--kit" x="452" y="173.2" dy="1.5em" text-anchor="end" font-size="14">6.986</text>
-              </g>
-              <text class="pdc-chart__label" x="58" y="268" text-anchor="start" font-size="12">자외선 조사 전</text>
-              <text class="pdc-chart__label" x="252" y="268" text-anchor="middle" font-size="12">조사 24시간 후</text>
-              <text class="pdc-chart__label" x="446" y="268" text-anchor="end" font-size="12">사용 2주 후</text>
-            </svg>
-          </div>
-          <p class="pdc-set-clinical__chart-note body-s">낮을수록 수분 손실량이 적음 · n=21 평균값</p>
-        </article>
-      </div>
-
-      <!-- 03 · 피부결 · 피부 보습 -->
-      <div class="pdc-set-clinical__panel" role="tabpanel" data-pdc-set-panel="clinical-texture">
-        <div class="pdc-set-clinical__pair">
-          <article class="pdc-set-clinical__card pdc-set-clinical__card--sm">
-            <header class="pdc-set-clinical__card-head">
-              <div class="pdc-set-clinical__card-title">
-                <p class="pdc__eyebrow">Skin Texture</p>
-                <h3 class="heading-l">자외선에 거칠어진 피부결,<br>2주 사용 후 매끄럽게.</h3>
-                <p class="pdc-set-clinical__basis body-s">자외선 조사 24시간 후 대비 2주 후</p>
-              </div>
-              <p class="pdc-set-clinical__metric"><strong class="heading-xxl">11.742<span class="pdc-set-clinical__unit">%</span></strong><span class="heading-m">피부결 개선</span></p>
-            </header>
-            <ul class="pdc-set-clinical__legend body-s" aria-label="범례">
-              <li class="pdc-set-clinical__legend-item pdc-set-clinical__legend-item--kit">병행 사용</li>
-              <li class="pdc-set-clinical__legend-item pdc-set-clinical__legend-item--none">무도포</li>
-            </ul>
-            <div class="pdc-set-clinical__chart">
-              <svg class="pdc-chart pdc-set-chart" viewBox="0 0 468 292" role="img" aria-labelledby="pdc-set-chart-texture-title">
-                <title id="pdc-set-chart-texture-title">피부결(Pixel) — 병행 사용 41216.714 → 47805.524 → 42192.048, 무도포 41257.238 → 47732.333 → 46020.952</title>
-                <line class="pdc-chart__grid" x1="58" y1="38.0" x2="446" y2="38.0"/>
-                <text class="pdc-chart__tick" x="48" y="38.0" text-anchor="end" dominant-baseline="middle" font-size="11">49000</text>
-                <line class="pdc-chart__grid" x1="58" y1="91.0" x2="446" y2="91.0"/>
-                <text class="pdc-chart__tick" x="48" y="91.0" text-anchor="end" dominant-baseline="middle" font-size="11">46000</text>
-                <line class="pdc-chart__grid" x1="58" y1="144.0" x2="446" y2="144.0"/>
-                <text class="pdc-chart__tick" x="48" y="144.0" text-anchor="end" dominant-baseline="middle" font-size="11">43000</text>
-                <line class="pdc-chart__grid" x1="58" y1="197.0" x2="446" y2="197.0"/>
-                <text class="pdc-chart__tick" x="48" y="197.0" text-anchor="end" dominant-baseline="middle" font-size="11">40000</text>
-                <text class="pdc-chart__tick" x="48" y="12.0" text-anchor="end" dominant-baseline="middle" font-size="11">Pixel</text>
-                <polyline class="pdc-chart__line pdc-set-chart__line--none" pathLength="1" points="58,174.8 252,60.4 446,90.6"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="58" cy="174.8" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="252" cy="60.4" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="446" cy="90.6" r="4"/>
-                <polyline class="pdc-chart__line pdc-set-chart__line--kit" pathLength="1" points="58,175.5 252,59.1 446,158.3"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="58" cy="175.5" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="252" cy="59.1" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="446" cy="158.3" r="4"/>
+        <!-- 2 · 피부 수분 손실량 (g/m²h · Table 8) -->
+        <article class="pdc-timepoints__card">
+          <h3 class="pdc-timepoints__card-head">
+            <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
+            <span class="pdc-set-proof__item heading-l">피부 수분 손실량</span>
+            <span class="pdc-set-proof__basis body-m">2주 사용 후 개선율</span>
+            <strong class="heading-xxxl">124.573<span class="pdc-metric__unit">%</span></strong>
+          </h3>
+          <div class="pdc-set-proof__body">
+            <div class="pdc-timepoints__card-body pdc-timepoints__card-body--chart">
+              <svg class="pdc-chart pdc-set-proof__chart" viewBox="0 0 492 292" role="img" aria-labelledby="pdc-set-proof-moisture-title">
+                <title id="pdc-set-proof-moisture-title">피부 수분 손실량(g/m²h) — 바이오 엘릭서 + 선베일 사용 7.389 → 9.029 → 6.986, 무도포 7.400 → 9.021 → 8.041. 사용 2주 후 두 부위의 차이가 통계적으로 유의함</title>
+                <line class="pdc-chart__grid" x1="58" y1="40.0" x2="446" y2="40.0"/>
+                <text class="pdc-chart__tick" x="48" y="40.0" text-anchor="end" dominant-baseline="middle" font-size="11">9.5</text>
+                <line class="pdc-chart__grid" x1="58" y1="93.0" x2="446" y2="93.0"/>
+                <text class="pdc-chart__tick" x="48" y="93.0" text-anchor="end" dominant-baseline="middle" font-size="11">8.5</text>
+                <line class="pdc-chart__grid" x1="58" y1="146.0" x2="446" y2="146.0"/>
+                <text class="pdc-chart__tick" x="48" y="146.0" text-anchor="end" dominant-baseline="middle" font-size="11">7.5</text>
+                <line class="pdc-chart__grid" x1="58" y1="199.0" x2="446" y2="199.0"/>
+                <text class="pdc-chart__tick" x="48" y="199.0" text-anchor="end" dominant-baseline="middle" font-size="11">6.5</text>
+                <text class="pdc-chart__tick" x="48" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="11">g/m²h</text>
+                <polyline class="pdc-chart__line pdc-set-proof__line--none" pathLength="1" points="58,151.3 252,65.4 446,117.3"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--none" cx="58" cy="151.3" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="252" cy="65.4" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="446" cy="117.3" r="4"/>
+                <polyline class="pdc-chart__line pdc-set-proof__line--kit" pathLength="1" points="58,151.9 252,65.0 446,173.2"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="151.9" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="65.0" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="173.2" r="4"/>
                 <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
-                <g class="pdc-set-chart__values">
-                  <text class="pdc-chart__value pdc-set-chart__value--none" x="58" y="174.8" dy="2.65em" text-anchor="start" font-size="14">41257.238</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--none" x="252" y="60.4" dy="-0.75em" text-anchor="middle" font-size="14">47732.333</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--none" x="452" y="90.6" dy="-1.15em" text-anchor="end" font-size="14">46020.952</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--kit" x="58" y="175.5" dy="1.5em" text-anchor="start" font-size="14">41216.714</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--kit" x="252" y="59.1" dy="-1.9em" text-anchor="middle" font-size="14">47805.524</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--kit" x="452" y="158.3" dy="1.5em" text-anchor="end" font-size="14">42192.048</text>
+                <g class="pdc-set-proof__values">
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="151.3" dy="2.65em" text-anchor="start" font-size="14">7.400</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="252" y="65.4" dy="-0.75em" text-anchor="middle" font-size="14">9.021 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="452" y="117.3" dy="-1.15em" text-anchor="end" font-size="14">8.041 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="58" y="151.9" dy="1.5em" text-anchor="start" font-size="14">7.389</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="252" y="65.0" dy="-1.9em" text-anchor="middle" font-size="14">9.029 ##</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="452" y="173.2" dy="1.5em" text-anchor="end" font-size="14">6.986 ##</text>
                 </g>
+                <!-- 군간 비교(자외선 조사 24시간 후 – 사용 2주 후) -->
+                <path class="pdc-set-proof__bracket" d="M455,117.3 H461 V173.2 H455"/>
+                <text class="pdc-chart__value pdc-set-proof__sig-mark" x="466" y="145.3" dominant-baseline="middle" font-size="14">ŦŦ</text>
                 <text class="pdc-chart__label" x="58" y="268" text-anchor="start" font-size="12">자외선 조사 전</text>
                 <text class="pdc-chart__label" x="252" y="268" text-anchor="middle" font-size="12">조사 24시간 후</text>
                 <text class="pdc-chart__label" x="446" y="268" text-anchor="end" font-size="12">사용 2주 후</text>
               </svg>
             </div>
-            <p class="pdc-set-clinical__chart-note body-s">낮을수록 개선 방향 · n=21 평균값</p>
-          </article>
-          <article class="pdc-set-clinical__card pdc-set-clinical__card--sm">
-            <header class="pdc-set-clinical__card-head">
-              <div class="pdc-set-clinical__card-title">
-                <p class="pdc__eyebrow">Skin Hydration</p>
-                <h3 class="heading-l">자외선에 건조해진 피부,<br>2주 사용 후 촉촉하게.</h3>
-                <p class="pdc-set-clinical__basis body-s">자외선 조사 24시간 후 대비 2주 후</p>
-              </div>
-              <p class="pdc-set-clinical__metric"><strong class="heading-xxl">15.989<span class="pdc-set-clinical__unit">%</span></strong><span class="heading-m">피부 보습 개선</span></p>
-            </header>
-            <ul class="pdc-set-clinical__legend body-s" aria-label="범례">
-              <li class="pdc-set-clinical__legend-item pdc-set-clinical__legend-item--kit">병행 사용</li>
-              <li class="pdc-set-clinical__legend-item pdc-set-clinical__legend-item--none">무도포</li>
+            <ul class="pdc-set-proof__legend body-s" aria-label="범례">
+              <li class="pdc-set-proof__legend-item">바이오 엘릭서 + 선베일 사용</li>
+              <li class="pdc-set-proof__legend-item pdc-set-proof__legend-item--none">무도포</li>
             </ul>
-            <div class="pdc-set-clinical__chart">
-              <svg class="pdc-chart pdc-set-chart" viewBox="0 0 468 292" role="img" aria-labelledby="pdc-set-chart-hydration-title">
-                <title id="pdc-set-chart-hydration-title">피부 보습(A.U.) — 병행 사용 34.892 → 32.654 → 37.875, 무도포 34.802 → 32.675 → 33.471</title>
+          </div>
+          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.<br>ŦŦ : <i>p</i>&lt;0.05 by Generalized Estimation Equation</p>
+        </article>
+
+        <!-- 3 · 피부 보습 (A.U. · Table 7) -->
+        <article class="pdc-timepoints__card">
+          <h3 class="pdc-timepoints__card-head">
+            <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
+            <span class="pdc-set-proof__item heading-l">피부 보습</span>
+            <span class="pdc-set-proof__basis body-m">2주 사용 후 개선율</span>
+            <strong class="heading-xxxl">15.989<span class="pdc-metric__unit">%</span></strong>
+          </h3>
+          <div class="pdc-set-proof__body">
+            <div class="pdc-timepoints__card-body pdc-timepoints__card-body--chart">
+              <svg class="pdc-chart pdc-set-proof__chart" viewBox="0 0 492 292" role="img" aria-labelledby="pdc-set-proof-hydration-title">
+                <title id="pdc-set-proof-hydration-title">피부 보습(A.U.) — 바이오 엘릭서 + 선베일 사용 34.892 → 32.654 → 37.875, 무도포 34.802 → 32.675 → 33.471. 사용 2주 후 두 부위의 차이가 통계적으로 유의함</title>
                 <line class="pdc-chart__grid" x1="58" y1="50.0" x2="446" y2="50.0"/>
                 <text class="pdc-chart__tick" x="48" y="50.0" text-anchor="end" dominant-baseline="middle" font-size="11">38</text>
                 <line class="pdc-chart__grid" x1="58" y1="98.0" x2="446" y2="98.0"/>
@@ -334,68 +207,206 @@
                 <line class="pdc-chart__grid" x1="58" y1="194.0" x2="446" y2="194.0"/>
                 <text class="pdc-chart__tick" x="48" y="194.0" text-anchor="end" dominant-baseline="middle" font-size="11">32</text>
                 <text class="pdc-chart__tick" x="48" y="24.0" text-anchor="end" dominant-baseline="middle" font-size="11">A.U.</text>
-                <polyline class="pdc-chart__line pdc-set-chart__line--none" pathLength="1" points="58,126.8 252,177.8 446,158.7"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="58" cy="126.8" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="252" cy="177.8" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--none" cx="446" cy="158.7" r="4"/>
-                <polyline class="pdc-chart__line pdc-set-chart__line--kit" pathLength="1" points="58,124.6 252,178.3 446,53.0"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="58" cy="124.6" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="252" cy="178.3" r="4"/>
-                <circle class="pdc-chart__dot pdc-set-chart__dot--kit" cx="446" cy="53.0" r="4"/>
+                <polyline class="pdc-chart__line pdc-set-proof__line--none" pathLength="1" points="58,126.8 252,177.8 446,158.7"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--none" cx="58" cy="126.8" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="252" cy="177.8" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="446" cy="158.7" r="4"/>
+                <polyline class="pdc-chart__line pdc-set-proof__line--kit" pathLength="1" points="58,124.6 252,178.3 446,53.0"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="124.6" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="178.3" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="53.0" r="4"/>
                 <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
-                <g class="pdc-set-chart__values">
-                  <text class="pdc-chart__value pdc-set-chart__value--none" x="58" y="126.8" dy="-0.75em" text-anchor="start" font-size="14">34.802</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--none" x="252" y="177.8" dy="2.65em" text-anchor="middle" font-size="14">32.675</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--none" x="452" y="158.7" dy="1.5em" text-anchor="end" font-size="14">33.471</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--kit" x="58" y="124.6" dy="-1.9em" text-anchor="start" font-size="14">34.892</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--kit" x="252" y="178.3" dy="1.5em" text-anchor="middle" font-size="14">32.654</text>
-                  <text class="pdc-chart__value pdc-set-chart__value--kit" x="452" y="53.0" dy="-0.75em" text-anchor="end" font-size="14">37.875</text>
+                <g class="pdc-set-proof__values">
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="126.8" dy="-0.75em" text-anchor="start" font-size="14">34.802</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="252" y="177.8" dy="2.65em" text-anchor="middle" font-size="14">32.675 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="452" y="158.7" dy="1.5em" text-anchor="end" font-size="14">33.471</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="58" y="124.6" dy="-1.9em" text-anchor="start" font-size="14">34.892</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="252" y="178.3" dy="1.5em" text-anchor="middle" font-size="14">32.654 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="452" y="53.0" dy="-0.75em" text-anchor="end" font-size="14">37.875 **</text>
                 </g>
+                <path class="pdc-set-proof__bracket" d="M455,53.0 H461 V158.7 H455"/>
+                <text class="pdc-chart__value pdc-set-proof__sig-mark" x="466" y="105.9" dominant-baseline="middle" font-size="14">Ŧ</text>
                 <text class="pdc-chart__label" x="58" y="268" text-anchor="start" font-size="12">자외선 조사 전</text>
                 <text class="pdc-chart__label" x="252" y="268" text-anchor="middle" font-size="12">조사 24시간 후</text>
                 <text class="pdc-chart__label" x="446" y="268" text-anchor="end" font-size="12">사용 2주 후</text>
               </svg>
             </div>
-            <p class="pdc-set-clinical__chart-note body-s">높을수록 보습 개선 방향 · n=21 평균값</p>
-          </article>
-        </div>
-      </div>
+            <ul class="pdc-set-proof__legend body-s" aria-label="범례">
+              <li class="pdc-set-proof__legend-item">바이오 엘릭서 + 선베일 사용</li>
+              <li class="pdc-set-proof__legend-item pdc-set-proof__legend-item--none">무도포</li>
+            </ul>
+          </div>
+          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.<br>Ŧ : <i>p</i>&lt;0.05 by repeated measures ANOVA</p>
+        </article>
 
-      <!-- 다섯 가지 결과 요약 -->
-      <div class="pdc-set-clinical__summary" data-scroll-reveal>
-        <header class="pdc__head pdc-set-clinical__summary-head">
-          <p class="pdc__eyebrow">2 Weeks. Five Clinical Measures.</p>
-          <h3 class="pdc__head-title heading-xxl">자외선 노출로 손상된 피부<br>다섯 가지 지표로 확인한 변화</h3>
+        <!-- 4 · 피부결 (Pixel · Table 9) -->
+        <article class="pdc-timepoints__card">
+          <h3 class="pdc-timepoints__card-head">
+            <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
+            <span class="pdc-set-proof__item heading-l">피부결</span>
+            <span class="pdc-set-proof__basis body-m">2주 사용 후 개선율</span>
+            <strong class="heading-xxxl">11.742<span class="pdc-metric__unit">%</span></strong>
+          </h3>
+          <div class="pdc-set-proof__body">
+            <div class="pdc-timepoints__card-body pdc-timepoints__card-body--chart">
+              <svg class="pdc-chart pdc-set-proof__chart" viewBox="0 0 492 292" role="img" aria-labelledby="pdc-set-proof-texture-title">
+                <title id="pdc-set-proof-texture-title">피부결(Pixel) — 바이오 엘릭서 + 선베일 사용 41216.714 → 47805.524 → 42192.048, 무도포 41257.238 → 47732.333 → 46020.952. 사용 2주 후 두 부위의 차이가 통계적으로 유의함</title>
+                <line class="pdc-chart__grid" x1="58" y1="38.0" x2="446" y2="38.0"/>
+                <text class="pdc-chart__tick" x="48" y="38.0" text-anchor="end" dominant-baseline="middle" font-size="11">49000</text>
+                <line class="pdc-chart__grid" x1="58" y1="91.0" x2="446" y2="91.0"/>
+                <text class="pdc-chart__tick" x="48" y="91.0" text-anchor="end" dominant-baseline="middle" font-size="11">46000</text>
+                <line class="pdc-chart__grid" x1="58" y1="144.0" x2="446" y2="144.0"/>
+                <text class="pdc-chart__tick" x="48" y="144.0" text-anchor="end" dominant-baseline="middle" font-size="11">43000</text>
+                <line class="pdc-chart__grid" x1="58" y1="197.0" x2="446" y2="197.0"/>
+                <text class="pdc-chart__tick" x="48" y="197.0" text-anchor="end" dominant-baseline="middle" font-size="11">40000</text>
+                <text class="pdc-chart__tick" x="48" y="12.0" text-anchor="end" dominant-baseline="middle" font-size="11">Pixel</text>
+                <polyline class="pdc-chart__line pdc-set-proof__line--none" pathLength="1" points="58,174.8 252,60.4 446,90.6"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--none" cx="58" cy="174.8" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="252" cy="60.4" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="446" cy="90.6" r="4"/>
+                <polyline class="pdc-chart__line pdc-set-proof__line--kit" pathLength="1" points="58,175.5 252,59.1 446,158.3"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="175.5" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="59.1" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="158.3" r="4"/>
+                <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
+                <g class="pdc-set-proof__values">
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="174.8" dy="2.65em" text-anchor="start" font-size="14">41257.238</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="252" y="60.4" dy="-0.75em" text-anchor="middle" font-size="14">47732.333 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="452" y="90.6" dy="-1.15em" text-anchor="end" font-size="14">46020.952 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="58" y="175.5" dy="1.5em" text-anchor="start" font-size="14">41216.714</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="252" y="59.1" dy="-1.9em" text-anchor="middle" font-size="14">47805.524 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="452" y="158.3" dy="1.5em" text-anchor="end" font-size="14">42192.048 **</text>
+                </g>
+                <path class="pdc-set-proof__bracket" d="M455,90.6 H461 V158.3 H455"/>
+                <text class="pdc-chart__value pdc-set-proof__sig-mark" x="466" y="124.5" dominant-baseline="middle" font-size="14">Ŧ</text>
+                <text class="pdc-chart__label" x="58" y="268" text-anchor="start" font-size="12">자외선 조사 전</text>
+                <text class="pdc-chart__label" x="252" y="268" text-anchor="middle" font-size="12">조사 24시간 후</text>
+                <text class="pdc-chart__label" x="446" y="268" text-anchor="end" font-size="12">사용 2주 후</text>
+              </svg>
+            </div>
+            <ul class="pdc-set-proof__legend body-s" aria-label="범례">
+              <li class="pdc-set-proof__legend-item">바이오 엘릭서 + 선베일 사용</li>
+              <li class="pdc-set-proof__legend-item pdc-set-proof__legend-item--none">무도포</li>
+            </ul>
+          </div>
+          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.<br>Ŧ : <i>p</i>&lt;0.05 by repeated measures ANOVA</p>
+        </article>
+      </div>
+      <ul class="pdc-timepoints__notes body-xs">
+        <li>※ 피부 진정 · 피부 수분 손실량 개선율(%)=(자외선 조사 24시간 후-사용 2주 후)/(자외선 조사 24시간 후-자외선 조사 전)*100</li>
+        <li>※ 피부 보습 · 피부결 개선율(%)=│(after-before)│/before*100</li>
+      </ul>
+
+      <!-- 5 · 색소침착 — 네 가지 평가항목과 따로 · 개선율 없음 (Intensity · Table 11 · 사진 시험대상자 26615-UE1-20) -->
+      <article class="pdc-timepoints__card pdc-set-proof__pigment">
+        <header class="pdc-set-proof__pigment-head">
+          <h3 class="pdc-clinical__summary-title"><strong>자외선 노출로 인한 색소침착 완화</strong>에 도움</h3>
+          <p class="pdc-clinical__summary-note body-m">무도포 대비 유의한 차이 확인</p>
         </header>
-        <div class="pdc-set-clinical__card pdc-set-clinical__card--table">
-          <dl class="pdc-set-clinical__table">
-            <div class="pdc-set-clinical__row"><dt class="body-xl">피부 진정</dt><dd class="heading-m">71.844<span class="pdc-set-clinical__unit">%</span> 개선</dd></div>
-            <div class="pdc-set-clinical__row"><dt class="body-xl">피부 수분 손실량</dt><dd class="heading-m">124.573<span class="pdc-set-clinical__unit">%</span> 개선<span class="pdc-set-clinical__mark">*</span></dd></div>
-            <div class="pdc-set-clinical__row"><dt class="body-xl">피부결</dt><dd class="heading-m">11.742<span class="pdc-set-clinical__unit">%</span> 개선</dd></div>
-            <div class="pdc-set-clinical__row"><dt class="body-xl">피부 보습</dt><dd class="heading-m">15.989<span class="pdc-set-clinical__unit">%</span> 개선</dd></div>
-            <div class="pdc-set-clinical__row"><dt class="body-xl">색소침착</dt><dd class="heading-m">무도포 대비 유의한 차이 확인</dd></div>
-          </dl>
-          <p class="pdc-set-clinical__table-note body-m">* 자외선 노출로 증가한 수분 손실량의 회복률</p>
+        <div class="pdc-set-proof__pigment-body">
+          <div class="pdc-set-proof__body">
+            <div class="pdc-timepoints__card-body pdc-elixir-compare pdc-set-proof__compare" data-pdc-compare style="--pdc-compare: 50%;">
+              <img class="pdc-elixir-compare__img pdc-set-proof__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-pigment-2w-none.jpg" alt="사용 2주 후 무도포 부위의 색소침착(시험대상자 26615-UE1-20)" width="401" height="401" loading="lazy" draggable="false">
+              <div class="pdc-elixir-compare__after">
+                <img class="pdc-elixir-compare__img pdc-set-proof__photo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-clinical-pigment-2w-kit.jpg" alt="사용 2주 후 바이오 엘릭서 + 선베일 사용 부위의 색소침착(시험대상자 26615-UE1-20)" width="401" height="401" loading="lazy" draggable="false">
+              </div>
+              <span class="pdc-elixir-compare__handle" aria-hidden="true"><img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/ba-indicator.svg" alt="" width="56" height="56" draggable="false"></span>
+              <input class="pdc-elixir-compare__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="사용 2주 후 색소침착 — 무도포 부위와 바이오 엘릭서 + 선베일 사용 부위 비교" data-pdc-compare-range>
+              <span class="pdc-timepoints__ba pdc-timepoints__ba--before">무도포</span><span class="pdc-timepoints__ba pdc-timepoints__ba--after">바이오 엘릭서 + 선베일 사용</span>
+            </div>
+            <p class="pdc-set-proof__caption"><strong class="body-m">사용 2주 후</strong><span class="body-s">동일 시험대상자의 무도포 부위와 병행 사용 부위 비교</span></p>
+          </div>
+          <div class="pdc-set-proof__body">
+            <div class="pdc-timepoints__card-body pdc-timepoints__card-body--chart">
+              <svg class="pdc-chart pdc-set-proof__chart" viewBox="0 0 492 292" role="img" aria-labelledby="pdc-set-proof-pigment-title">
+                <title id="pdc-set-proof-pigment-title">색소침착(피부 명도 Intensity) — 바이오 엘릭서 + 선베일 사용 138.357 → 130.096 → 126.922, 무도포 138.489 → 130.240 → 121.780. 사용 2주 후 두 부위의 차이가 통계적으로 유의함</title>
+                <line class="pdc-chart__grid" x1="58" y1="40.0" x2="446" y2="40.0"/>
+                <text class="pdc-chart__tick" x="48" y="40.0" text-anchor="end" dominant-baseline="middle" font-size="11">140</text>
+                <line class="pdc-chart__grid" x1="58" y1="93.0" x2="446" y2="93.0"/>
+                <text class="pdc-chart__tick" x="48" y="93.0" text-anchor="end" dominant-baseline="middle" font-size="11">130</text>
+                <line class="pdc-chart__grid" x1="58" y1="146.0" x2="446" y2="146.0"/>
+                <text class="pdc-chart__tick" x="48" y="146.0" text-anchor="end" dominant-baseline="middle" font-size="11">120</text>
+                <line class="pdc-chart__grid" x1="58" y1="199.0" x2="446" y2="199.0"/>
+                <text class="pdc-chart__tick" x="48" y="199.0" text-anchor="end" dominant-baseline="middle" font-size="11">110</text>
+                <text class="pdc-chart__tick" x="48" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="11">Intensity</text>
+                <polyline class="pdc-chart__line pdc-set-proof__line--none" pathLength="1" points="58,48.0 252,91.7 446,136.6"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--none" cx="58" cy="48.0" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="252" cy="91.7" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--none" cx="446" cy="136.6" r="4"/>
+                <polyline class="pdc-chart__line pdc-set-proof__line--kit" pathLength="1" points="58,48.7 252,92.5 446,109.3"/>
+                <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="48.7" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="92.5" r="4"/>
+                <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="109.3" r="4"/>
+                <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다(내려가는 선: 시작은 위, 24시간 후는 왼쪽 아래) · 위치는 dy(em) -->
+                <g class="pdc-set-proof__values">
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="48.0" dy="-1.9em" text-anchor="start" font-size="14">138.489</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="246" y="91.7" dy="2.65em" text-anchor="end" font-size="14">130.240 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--none" x="452" y="136.6" dy="1.5em" text-anchor="end" font-size="14">121.780 **</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="58" y="48.7" dy="-0.75em" text-anchor="start" font-size="14">138.357</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="246" y="92.5" dy="1.5em" text-anchor="end" font-size="14">130.096 ##</text>
+                  <text class="pdc-chart__value pdc-set-proof__value--kit" x="452" y="109.3" dy="-0.75em" text-anchor="end" font-size="14">126.922</text>
+                </g>
+                <path class="pdc-set-proof__bracket" d="M455,109.3 H461 V136.6 H455"/>
+                <text class="pdc-chart__value pdc-set-proof__sig-mark" x="466" y="123.0" dominant-baseline="middle" font-size="14">ŦŦ</text>
+                <text class="pdc-chart__label" x="58" y="268" text-anchor="start" font-size="12">자외선 조사 전</text>
+                <text class="pdc-chart__label" x="252" y="268" text-anchor="middle" font-size="12">조사 24시간 후</text>
+                <text class="pdc-chart__label" x="446" y="268" text-anchor="end" font-size="12">사용 2주 후</text>
+              </svg>
+            </div>
+            <ul class="pdc-set-proof__legend body-s" aria-label="범례">
+              <li class="pdc-set-proof__legend-item">바이오 엘릭서 + 선베일 사용</li>
+              <li class="pdc-set-proof__legend-item pdc-set-proof__legend-item--none">무도포</li>
+            </ul>
+          </div>
         </div>
-        <p class="pdc-set-clinical__summary-note body-m">각 수치는 평가 항목별 서로 다른 산출 기준을 적용한 결과입니다.</p>
-      </div>
+        <!-- 통계 주석 — 기획안의 색소침착 주석(## · **)에 그래프의 ŦŦ 설명을 더함(결과보고서 Table 11 군간 비교 p=0.007ŦŦ · 2026-11-25 클라이언트 확인 전) -->
+        <p class="pdc-set-proof__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.<br>ŦŦ : <i>p</i>&lt;0.05 by Generalized Estimation Equation</p>
+      </article>
+      <ul class="pdc-timepoints__notes body-xs">
+        <li>*P&amp;K 피부임상연구센타㈜ 인체적용시험 결과(2026.06.15~07.09) · 개인에 따라 차이가 있을 수 있습니다.</li>
+      </ul>
 
-      <details class="pdc-disclosure pdc-set-clinical__study">
+      <!-- VIEW THE STUDY — 엘릭서와 같은 흰 카드형 아코디언 -->
+      <details class="pdc-disclosure pdc-clinical__study pdc-study-card pdc-set-proof__study">
         <summary class="pdc-disclosure__summary sm--body-m body-l">VIEW THE STUDY<span class="pdc-disclosure__icon" aria-hidden="true"></span></summary>
         <div class="pdc-disclosure__body">
-          <table class="pdc-study">
-            <caption class="visually-hidden">BIO ELIXIR + SUN VEIL 병행 사용 인체적용시험 개요</caption>
-            <tbody>
-              <tr><th scope="row">시험기관</th><td>P&amp;K 피부임상연구센타㈜</td></tr>
-              <tr><th scope="row">시험기간</th><td>2026.06.15 – 2026.07.09</td></tr>
-              <tr><th scope="row">시험대상</th><td>만 35~60세 성인 여성 21명</td></tr>
-              <tr><th scope="row">시험제품</th><td>AYROW BIO ELIXIR + SUN VEIL</td></tr>
-              <tr><th scope="row">시험방법</th><td>자외선 조사 후 두 제품의 병행 사용부위와 무도포 부위 비교 (2주간, 1일 1회)</td></tr>
-              <tr><th scope="row">평가시점</th><td>자외선 조사 전 / 자외선 조사 24시간 후 / 병행 사용 2주 후</td></tr>
-              <tr><th scope="row">평가항목</th><td>피부 진정, 피부 수분 손실량, 피부결, 피부 보습, 색소침착</td></tr>
-              <tr><th scope="row">안전성 평가</th><td>시험기간 동안 연구자의 육안 평가 및 시험대상자 설문에서 특별한 피부 이상반응이 확인되지 않음</td></tr>
-            </tbody>
-          </table>
+          <section class="pdc-set-study__part" aria-labelledby="pdc-set-study-summary">
+            <h4 class="pdc-set-study__title heading-s" id="pdc-set-study-summary">Clinical Summary</h4>
+            <p class="pdc-set-study__eyebrow body-l">2 Weeks, 5 Clinical Measures</p>
+            <p class="pdc-set-study__lead body-l">자외선 노출로 손상된 피부, 다섯 가지 지표로 확인한 변화</p>
+            <table class="pdc-study pdc-set-study__table">
+              <caption class="visually-hidden">바이오 엘릭서 + 선베일 병행 사용 2주 시험결과 요약</caption>
+              <thead>
+                <tr><th scope="col">측정항목</th><th scope="col">사용기간</th><th scope="col">시험결과</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">피부 진정</th><td>2주</td><td>71.844% 개선<sup>1</sup></td></tr>
+                <tr><th scope="row">피부 수분 손실량</th><td>2주</td><td>124.573% 개선<sup>1</sup></td></tr>
+                <tr><th scope="row">피부 보습</th><td>2주</td><td>15.989% 개선<sup>2</sup></td></tr>
+                <tr><th scope="row">피부결</th><td>2주</td><td>11.742% 개선<sup>2</sup></td></tr>
+                <tr><th scope="row">색소침착</th><td>2주</td><td>무도포 대비 유의한 차이 확인</td></tr>
+              </tbody>
+            </table>
+            <ol class="pdc-set-study__notes body-xs">
+              <li><sup>1</sup> 자외선 조사로 증가한 측정값을 기준으로 산출한 개선율</li>
+              <li><sup>2</sup> 자외선 조사 24시간 후 대비 사용 2주 후 개선율</li>
+            </ol>
+          </section>
+          <section class="pdc-set-study__part" aria-labelledby="pdc-set-study-details">
+            <h4 class="pdc-set-study__title heading-s" id="pdc-set-study-details">Study Details</h4>
+            <table class="pdc-study">
+              <caption class="visually-hidden">바이오 엘릭서 + 선베일 병행 사용 인체적용시험 개요</caption>
+              <tbody>
+                <tr><th scope="row">시험명</th><td>에이로우 리버스 AG 코드™ 선베일과 에이로우 바이오 엘릭서의 병행 사용 시 자외선 노출로 인한 피부 광노화 완화 및 색소침착 완화에 대한 인체적용시험</td></tr>
+                <tr><th scope="row">시험기관</th><td>P&amp;K 피부임상연구센타㈜</td></tr>
+                <tr><th scope="row">시험기간</th><td>2026.06.15 ~ 07.09</td></tr>
+                <tr><th scope="row">시험대상</th><td>만 35~60세 성인 여성 21명</td></tr>
+                <tr><th scope="row">시험방법</th><td>자외선 조사 후 동일 시험대상자의 우측 상완부 내 무도포 부위와 병행 사용 부위 비교 (2주간, 1일 1회)</td></tr>
+                <tr><th scope="row">측정시점</th><td>자외선 조사 전 / 자외선 조사 24시간 후 / 사용 2주 후</td></tr>
+                <tr><th scope="row">측정항목</th><td>자외선 노출로 인한 피부 진정, 피부 수분 손실량, 피부 보습, 피부결, 색소침착</td></tr>
+              </tbody>
+            </table>
+          </section>
           <p class="pdc-study__disclaimer pdc__note body-xs">인체적용시험 결과가 모든 사용자에게 동일하게 나타나는 것은 아닙니다.</p>
         </div>
       </details>

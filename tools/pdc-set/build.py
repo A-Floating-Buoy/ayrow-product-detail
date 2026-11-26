@@ -32,7 +32,7 @@ from pathlib import Path
 
 PLANNING = Path(__file__).resolve().parent.parent.parent
 flags = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[1:] if a.startswith("--"))
-VER = flags.get("ver", "20261116000001")
+VER = flags.get("ver", "20261125000001")
 FULL = "full" in flags
 IMG = "https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set"
 SECTIONS = Path(__file__).resolve().parent / "sections"
