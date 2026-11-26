@@ -1,17 +1,26 @@
-  <!-- 01. KIT CONCEPT -->
-  <section class="pdc__section pdc__section--contained pdc-set-concept" data-pdc-section="set-concept" data-pdc-nav-title="스킨 롱제비티 레디 키트">
-    <div class="container container--lg">
-      <div class="pdc-set-concept__grid">
-        <div class="pdc-set-concept__copy" data-scroll-reveal>
-          <p class="pdc__eyebrow">Ready for Skin Longevity, Wherever You Are.</p>
-          <h2 class="pdc-set-concept__title type-display">SKIN LONGEVITY<br>READY KIT</h2>
-          <p class="pdc-set-concept__body body-xl">피부에 깊이를 더하는 <strong>BIO ELIXIR</strong><br>피부 위에 보호를 더하는 <strong>SUN VEIL</strong></p>
-          <p class="pdc-set-concept__body body-xl">서로 다른 두 가지 솔루션.<br><strong>하나의 스킨 롱제비티.</strong></p>
-        </div>
-        <figure class="pdc-set-concept__visual" data-scroll-reveal data-scroll-direction="none">
-          <img src="{{IMG}}/kit-concept.jpg" alt="바이오 엘릭서와 선베일로 구성한 스킨 롱제비티 레디 키트" width="1600" height="1585" loading="eager" fetchpriority="high" itemprop="image">
-        </figure>
-      </div>
+  <!-- 01. KIT HERO — Figma "Ready Kit Hero / 02 · Original centered layout"(2026-11-26) · 이전 KIT CONCEPT(pdc-set-concept)을 대신한다
+       배경 사진 위 가운데 글 · 구조는 엘릭서 Hero(pdc-elixir-hero)와 같다. 판매 중인 이전 판이 쓰는 pdc-set-concept 규칙은 그대로 두고 새 블록 pdc-set-hero로 둔다
+       목차 제목 · 버튼 목적지(#pdc-set-clinical)는 키트 임상 섹션 -->
+  <section class="pdc__section pdc__section--full pdc-set-hero" data-pdc-section="set-hero" data-pdc-nav-title="스킨 롱제비티 레디 키트">
+    <img class="pdc-set-hero__bg" src="{{IMG}}/kit-hero-2880.jpg" alt="바이오 엘릭서 · 선베일과 쇼핑백으로 구성한 스킨 롱제비티 레디 키트" width="2880" height="1620" loading="eager" fetchpriority="high" itemprop="image">
+    <div class="pdc-set-hero__content" data-scroll-reveal>
+      <p class="pdc__eyebrow pdc-set-hero__eyebrow">Ready for Skin Longevity, Wherever You Are.</p>
+      <h2 class="pdc-set-hero__title">
+        <span class="pdc-set-hero__title-sub heading-xxl">SKIN LONGEVITY<span class="pdc-set-hero__tm">™</span></span>
+        <span class="pdc-set-hero__title-main heading-xxxl">READY KIT</span>
+      </h2>
+      <p class="pdc-set-hero__lead body-xl">서로 다른 두 가지 솔루션,<br>하나의 스킨 롱제비티</p>
+      <ul class="pdc-set-hero__pair">
+        <li class="pdc-set-hero__product">
+          <span class="pdc-set-hero__role body-l">피부에 깊이를 더하는</span>
+          <strong class="pdc-set-hero__name heading-l">BIO ELIXIR</strong>
+        </li>
+        <li class="pdc-set-hero__product">
+          <span class="pdc-set-hero__role body-l">피부 위에 보호를 더하는</span>
+          <strong class="pdc-set-hero__name heading-l">SUN VEIL</strong>
+        </li>
+      </ul>
+      <a class="pdc-set-hero__link body-m" href="#pdc-set-clinical">피부 변화의 시너지 <span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
