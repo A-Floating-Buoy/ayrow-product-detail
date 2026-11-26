@@ -1,12 +1,8 @@
-<!-- SKIN LONGEVITY READY KIT 상세 — pdc 체계 · tools/pdc-set/build.py 가 조립한다(직접 고치지 않는다) -->
-<!-- 제품 섹션의 문구 · 마크업은 원본 그대로. 제품 섹션은 <div class="pdc--제품 pdc-set__group">으로 묶는다 · 규칙: 스킨 레포 docs/pdc-convention.md -->
-<link rel="stylesheet" href="/css/module/product/pdc-elixir.css?ver=20261115000002">
-<link rel="stylesheet" href="/css/module/product/pdc-sun-veil.css?ver=20261112000006">
-<link rel="stylesheet" href="/css/module/product/pdc-set.css?ver=20261126000009">
-<div class="pdc pdc--set" data-pdc data-pdc-product="elixir sun-veil set" data-pdc-ver="20261126000009">
-  <!-- 01. KIT HERO — Figma "Ready Kit Hero / 02 · Original centered layout"(2026-11-26) · 이전 KIT CONCEPT(pdc-set-concept)을 대신한다
-       배경 사진 위 가운데 글 · 구조는 엘릭서 Hero(pdc-elixir-hero)와 같다. 판매 중인 이전 판이 쓰는 pdc-set-concept 규칙은 그대로 두고 새 블록 pdc-set-hero로 둔다
-       목차 제목 · 버튼 목적지(#pdc-set-clinical)는 키트 임상 섹션 -->
+<!-- SKIN LONGEVITY READY KIT 상세 — tools/pdc-set/build.py로 만든다 -->
+<link rel="stylesheet" href="/css/module/product/pdc-elixir.css?ver=20261127000017">
+<link rel="stylesheet" href="/css/module/product/pdc-sun-veil.css?ver=20261127000017">
+<link rel="stylesheet" href="/css/module/product/pdc-set.css?ver=20261127000017">
+<div class="pdc pdc--set" data-pdc data-pdc-product="elixir sun-veil set" data-pdc-ver="20261127000017">
   <section class="pdc__section pdc__section--full pdc-set-hero" data-pdc-section="set-hero" data-pdc-nav-title="스킨 롱제비티 레디 키트">
     <img class="pdc-set-hero__bg" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-hero-2880.jpg" alt="바이오 엘릭서 · 선베일과 쇼핑백으로 구성한 스킨 롱제비티 레디 키트" width="2880" height="1620" loading="eager" fetchpriority="high" itemprop="image">
     <div class="pdc-set-hero__content" data-scroll-reveal>
@@ -30,7 +26,6 @@
     </div>
   </section>
 
-  <!-- 01-1. LAUNCH SPECIAL — 01 KIT CONCEPT 아래에 놓는다 · 런칭 기간(11.15 – 11.30) 한정 배너. 기간이 끝나면 build.py --no-launch 로 뺀다 -->
   <section class="pdc__section pdc__section--full pdc-launch" data-pdc-section="set-launch">
     <div class="container container--md">
       <div class="pdc-launch__inner" data-scroll-reveal data-scroll-direction="none">
@@ -97,13 +92,6 @@
   </section>
 
   <!-- 3. CLINICAL PROOF -->
-  <!-- 03. CLINICAL PROOF — 병행 사용 인체적용시험 (Clinical Section Renewal · 기획안 ver 1.2 · 2026-11-25)
-       모양: 엘릭서 임상 영역(pdc-clinical--labels · pdc-clinical--sv)의 카드 · 그래프 · 각주 · VIEW THE STUDY를 그대로 쓴다.
-       pdc--elixir 묶음 밖이라 엘릭서가 묶음 범위로 둔 변수 · 규칙은 pdc-set.css가 같은 값으로 채운다.
-       클래스 블록 이름은 pdc-set-proof — 판매 중인 이전 구조(pdc-set-clinical)와 같은 CSS 파일을 쓰므로 겹치지 않게 따로 둠
-       그래프 그리기 · 값 글자 크기 · 통계 주석 들여쓰기 · 비교 슬라이더: pdc-elixir.js(svg.pdc-chart · [data-pdc-compare])
-       임상 수치 · 통계 표시는 결과보고서 PNK-26615-UE1R Table 7~11과 대조함(2026-11-25)
-       2026-11-26 수정사항(기획안 ver 1.2 수정사항 brief) 반영: 진정 · 색소침착 넓은 카드(사진 | 그래프) · 나머지 3개 3등분 · 모바일 가로 스크롤 · 사진 크롭 -->
   <section class="pdc__section pdc__section--contained pdc__section--band pdc-clinical--labels pdc-clinical--sv pdc-set-proof" id="pdc-set-clinical" data-pdc-section="set-clinical" data-pdc-nav-title="함께 쓰면 어떤 변화가 있나요?">
     <div class="container container--lg">
       <header class="pdc__head" data-scroll-reveal>
@@ -112,15 +100,11 @@
         <p class="pdc__head-lead body-l">Bio Elixir와 Sun Veil의 병행 사용으로<br>5가지 피부 변화를 확인했습니다.</p>
       </header>
 
-      <!-- 종합 임상 메시지 — 엘릭서 4 WEEKS 피부노화지수 카드와 같은 모양 · 모바일은 "자외선 노출로 인한"에서 줄바꿈(수정사항 1) -->
       <div class="pdc-timepoints__summary pdc-set-proof__message" data-scroll-reveal>
         <h3 class="pdc-clinical__summary-title"><strong>자외선 노출로 인한<br class="pdc-set-proof__br"> 피부 광노화 완화</strong>에 도움</h3>
         <p class="pdc-clinical__summary-note body-m">피부 진정 · 피부 수분 손실량 · 피부 보습 · 피부결을 종합적으로 평가한 결과입니다.</p>
       </div>
 
-      <!-- 1 · 피부 진정 — 넓은 카드(수정사항 2 · 2026-11-26): 전체 폭 항목명 / 왼쪽 개선율 · a* 그래프(Table 10) · 범례 | 오른쪽 캡션 · 비교 슬라이더(1:1) · 통계 주석(왼쪽 칸 높이 = 오른쪽 캡션 · 슬라이더 높이)
-           사진: 시험대상자 26615-UE1-21 사용 2주 후 · 표시점(원형 상처 4개) 사이 정방형(원본 951×401에서 무도포 x 120 · 병행 x 662, y 115, 176px)을 528로
-           통계 주석: 기획안 9. 수정사항의 ※ · ##에 그래프의 ŦŦ 설명을 더함(Table 10 군간 비교 p=0.000ŦŦ · 클라이언트 확인 전) -->
       <article class="pdc-timepoints__card pdc-set-proof__feature">
         <h3 class="pdc-timepoints__card-head pdc-set-proof__feature-head">
           <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
@@ -155,7 +139,6 @@
               <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="201.9" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="108.3" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="175.5" r="4"/>
-              <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
               <g class="pdc-set-proof__values">
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="199.2" dy="-1.9em" text-anchor="start" font-size="14">9.458</text>
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="252" y="106.7" dy="-0.75em" text-anchor="middle" font-size="14">19.096 ##</text>
@@ -175,7 +158,7 @@
             <li class="pdc-set-proof__legend-item">바이오 엘릭서 + 선베일 사용</li>
             <li class="pdc-set-proof__legend-item pdc-set-proof__legend-item--none">무도포</li>
           </ul>
-          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction<br>ŦŦ : <i>p</i>&lt;0.05 by Generalized Estimation Equation</p>
+          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction</p>
         </div>
         <div class="pdc-set-proof__feature-photo">
           <p class="pdc-set-proof__caption"><strong class="body-m">사용 2주 후</strong><span class="body-s">동일 시험대상자의 무도포 부위와 병행 사용 부위 비교</span></p>
@@ -191,10 +174,7 @@
         </div>
       </article>
 
-      <!-- 2~4 · 세 가지 정량 개선율 — 엘릭서 NOW 카드처럼 3등분(수정사항 3)
-           1199px 이하: 한 장씩 제자리에서 바뀌는 자동 넘김 + 페이지 점(pdc-set.js data-pdc-set-rotator · 2026-11-26) — JS가 없으면 가로 스크롤 -->
       <div class="pdc-set-proof__row" role="group" data-pdc-set-rotator="4500" aria-label="피부 수분 손실량 · 피부 보습 · 피부결 개선율">
-        <!-- 2 · 피부 수분 손실량 (g/m²h · Table 8) -->
         <article class="pdc-timepoints__card">
           <h3 class="pdc-timepoints__card-head">
             <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
@@ -222,7 +202,6 @@
               <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="151.9" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="65.0" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="173.2" r="4"/>
-              <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
               <g class="pdc-set-proof__values">
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="151.3" dy="2.65em" text-anchor="start" font-size="14">7.400</text>
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="252" y="65.4" dy="-0.75em" text-anchor="middle" font-size="14">9.021 **</text>
@@ -231,7 +210,6 @@
                 <text class="pdc-chart__value pdc-set-proof__value--kit" x="252" y="65.0" dy="-1.9em" text-anchor="middle" font-size="14">9.029 ##</text>
                 <text class="pdc-chart__value pdc-set-proof__value--kit" x="452" y="173.2" dy="1.5em" text-anchor="end" font-size="14">6.986 ##</text>
               </g>
-              <!-- 군간 비교(자외선 조사 24시간 후 – 사용 2주 후) -->
               <path class="pdc-set-proof__bracket" d="M455,117.3 H461 V173.2 H455"/>
               <text class="pdc-chart__value pdc-set-proof__sig-mark" x="466" y="145.3" dominant-baseline="middle" font-size="14">ŦŦ</text>
               <text class="pdc-chart__label" x="58" y="268" text-anchor="start" font-size="12">자외선 조사 전</text>
@@ -243,10 +221,9 @@
             <li class="pdc-set-proof__legend-item">바이오 엘릭서 + 선베일 사용</li>
             <li class="pdc-set-proof__legend-item pdc-set-proof__legend-item--none">무도포</li>
           </ul>
-          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.<br>ŦŦ : <i>p</i>&lt;0.05 by Generalized Estimation Equation</p>
+          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.</p>
         </article>
 
-        <!-- 3 · 피부 보습 (A.U. · Table 7) -->
         <article class="pdc-timepoints__card">
           <h3 class="pdc-timepoints__card-head">
             <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
@@ -274,7 +251,6 @@
               <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="124.6" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="178.3" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="53.0" r="4"/>
-              <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
               <g class="pdc-set-proof__values">
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="126.8" dy="-0.75em" text-anchor="start" font-size="14">34.802</text>
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="252" y="177.8" dy="2.65em" text-anchor="middle" font-size="14">32.675 **</text>
@@ -297,7 +273,6 @@
           <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.<br>Ŧ : <i>p</i>&lt;0.05 by repeated measures ANOVA</p>
         </article>
 
-        <!-- 4 · 피부결 (Pixel · Table 9) -->
         <article class="pdc-timepoints__card">
           <h3 class="pdc-timepoints__card-head">
             <span class="pdc-set-proof__cond body-m">자외선 노출로 인한(손상된)</span>
@@ -325,7 +300,6 @@
               <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="175.5" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="59.1" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="158.3" r="4"/>
-              <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
               <g class="pdc-set-proof__values">
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="174.8" dy="2.65em" text-anchor="start" font-size="14">41257.238</text>
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="252" y="60.4" dy="-0.75em" text-anchor="middle" font-size="14">47732.333 **</text>
@@ -353,9 +327,6 @@
         <li>※ 피부 보습 · 피부결 개선율(%)=│(after-before)│/before*100</li>
       </ul>
 
-      <!-- 5 · 색소침착 — 진정 카드와 같은 넓은 카드 · 개선율 없음 (Intensity · Table 11)
-           사진: 시험대상자 26615-UE1-20 사용 2주 후 · 표시점 사이 정방형(무도포 x 115 · 병행 x 672, y 96, 176px → 528) · 배치는 진정 카드와 같음
-           통계 주석은 그래프 · 범례 아래(진정 카드와 같음) — 기획안의 ## · **에 ŦŦ 설명을 더함(Table 11 p=0.007ŦŦ · 클라이언트 확인 전) -->
       <article class="pdc-timepoints__card pdc-set-proof__feature pdc-set-proof__pigment">
         <header class="pdc-set-proof__pigment-head">
           <h3 class="pdc-clinical__summary-title"><strong>자외선 노출로 인한<br class="pdc-set-proof__br"> 색소침착 완화</strong>에 도움</h3>
@@ -382,7 +353,6 @@
               <circle class="pdc-chart__dot pdc-chart__dot--open pdc-set-proof__dot--kit" cx="58" cy="63.1" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="252" cy="129.2" r="4"/>
               <circle class="pdc-chart__dot pdc-set-proof__dot--kit" cx="446" cy="154.6" r="4"/>
-              <!-- 값 라벨 — 선이 지나지 않는 쪽에 둔다. 점 바로 뒤에 두지 않는다(pdc-elixir.js가 y를 다시 놓지 않게) · 위치는 dy(em) -->
               <g class="pdc-set-proof__values">
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="58" y="62.1" dy="-1.9em" text-anchor="start" font-size="14">138.489</text>
                 <text class="pdc-chart__value pdc-set-proof__value--none" x="246" y="128.1" dy="2.65em" text-anchor="end" font-size="14">130.240 **</text>
@@ -402,7 +372,7 @@
             <li class="pdc-set-proof__legend-item">바이오 엘릭서 + 선베일 사용</li>
             <li class="pdc-set-proof__legend-item pdc-set-proof__legend-item--none">무도포</li>
           </ul>
-          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.<br>ŦŦ : <i>p</i>&lt;0.05 by Generalized Estimation Equation</p>
+          <p class="pdc-timepoints__sig body-xs">※ 자외선 조사 전 대비 자외선 조사 24시간 후, 자외선 조사 24시간 후 대비 사용 2주 후 통계처리함.<br>## : <i>p</i>&lt;0.025(=5%/2) by Friedman test, post hoc Wilcoxon signed rank test with Bonferroni correction<br>** : <i>p</i>&lt;0.05 by repeated measures ANOVA, post hoc C.I correction by Bonferroni.</p>
         </div>
         <div class="pdc-set-proof__feature-photo">
           <p class="pdc-set-proof__caption"><strong class="body-m">사용 2주 후</strong><span class="body-s">동일 시험대상자의 무도포 부위와 병행 사용 부위 비교</span></p>
@@ -421,7 +391,6 @@
         <li>*P&amp;K 피부임상연구센타㈜ 인체적용시험 결과(2026.06.15~07.09) · 개인에 따라 차이가 있을 수 있습니다.</li>
       </ul>
 
-      <!-- VIEW THE STUDY — 엘릭서와 같은 흰 카드형 아코디언 -->
       <details class="pdc-disclosure pdc-clinical__study pdc-study-card pdc-set-proof__study">
         <summary class="pdc-disclosure__summary sm--body-m body-l">VIEW THE STUDY<span class="pdc-disclosure__icon" aria-hidden="true"></span></summary>
         <div class="pdc-disclosure__body">
@@ -471,7 +440,6 @@
   <!-- 4. 엘릭서 -->
   <div class="pdc--elixir pdc-set__group">
   <section class="pdc__section pdc__section--full pdc-elixir-hero" data-pdc-section="elixir-hero" data-pdc-nav-title="바이오 엘릭서는 무엇인가요?" data-pdc-hero-video>
-    <!-- 포스터 = loop 영상 첫 프레임 · 영상은 pdc-elixir.js가 위에 얹는다(재생되면 포스터를 숨김) -->
     <picture>
       <img class="pdc-elixir-hero__bg" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/hero-loop-poster.jpg" alt="" width="2400" height="1350" loading="eager" fetchpriority="high">
     </picture>
@@ -512,7 +480,6 @@
         <p class="pdc__head-lead body-l">한 번의 분사부터 4주간의 사용까지,<br>세 시점에서 피부 변화를 확인했습니다.</p>
       </header>
 
-      <!-- 시점 탭: 섹션에 들어오면 한 번 자동 재생(data-pdc-timepoints ms, pdc-elixir.js) · 모바일은 상단 고정 가로 슬라이더 -->
       <div class="pdc-timepoints" data-pdc-timepoints="7000">
         <div class="pdc-timepoints__nav">
           <div class="pdc-timepoints__tabs" role="tablist" aria-label="측정 시점">
@@ -532,7 +499,6 @@
         </div>
 
         <div class="pdc-timepoints__panels">
-          <!-- NOW: 근거 카드 3장 (모바일은 아래로 쌓기) -->
           <div class="pdc-timepoints__panel" id="pdc-timepoints-panel-now" role="tabpanel" aria-labelledby="pdc-timepoints-tab-now">
             <div class="pdc-timepoints__row">
               <figure class="pdc-timepoints__card">
@@ -606,7 +572,6 @@
             </details>
           </div>
 
-          <!-- 24H -->
           <div class="pdc-timepoints__panel" id="pdc-timepoints-panel-24h" role="tabpanel" aria-labelledby="pdc-timepoints-tab-24h" hidden>
             <div class="pdc-clinical__hydration">
               <div class="pdc-clinical__hydration-copy">
@@ -668,7 +633,6 @@
             </details>
           </div>
 
-          <!-- 4 WEEKS -->
           <div class="pdc-timepoints__panel" id="pdc-timepoints-panel-4w" role="tabpanel" aria-labelledby="pdc-timepoints-tab-4w" hidden>
             <div class="pdc-timepoints__summary">
               <h3 class="pdc-clinical__summary-title"><strong>피부노화지수(Skin Aging Index) 완화</strong>에 도움</h3>
@@ -813,7 +777,6 @@
         </div>
       </div>
     </div>
-    <!-- 패럴렉스: 이미지 레이어가 스크롤보다 느리게 움직인다 (pdc-elixir.js initParallax) · 데스크톱/모바일(≤767px, 3:4 세로 크롭) 이미지를 CSS로 전환 -->
     <figure class="pdc-origin__field" data-pdc-parallax>
       <div class="pdc-origin__field-media" data-pdc-parallax-layer>
         <img class="pdc-origin__field-image pdc-origin__field-image--desktop" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/plant-origin-field-desktop.jpg" alt="몽골 초원에 핀 피뿌리풀(Stellera chamaejasme)" width="2400" height="1355" loading="lazy">
@@ -844,7 +807,6 @@
           <span class="pdc-botanical__bottle-blend" style="--pdc-liquid-mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22161%22 height=%22558%22 viewBox=%220 0 161 558%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23fff%22 d=%22M132.561 130.757L132.814 130.81C133.196 131.553 134.329 133.371 135.118 133.491C155.377 136.564 153.752 145.817 153.618 162.708C111.547 163.024 69.4738 163.091 27.4014 162.908C20.6789 162.686 13.6063 162.737 6.86983 162.714C6.84578 150.354 4.69095 137.728 20.6242 134.51C24.3662 133.754 25.4587 134.071 27.9625 131.061C30.6796 130.837 36.0345 131.369 38.9517 131.534C44.5794 131.85 50.2137 132.035 55.85 132.088C82.2806 132.338 106.189 132.452 132.561 130.757Z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M5.08281 164.184C10.4961 163.772 20.5595 164.181 26.4328 164.234L64.8423 164.399L118.831 164.304C130.624 164.212 142.423 164.062 154.215 164.142C156.57 164.159 158.753 165.096 158.744 167.794C158.716 176.093 158.723 184.393 158.719 192.692L158.718 242.55L158.721 394.499L158.718 470.677L158.741 492.323C158.761 512.541 158.269 528.085 143.434 543.561C140.368 546.377 137.187 548.841 133.4 550.622C130.169 552.141 126.678 553.123 123.176 553.778C103.459 557.473 48.1166 558.278 29.8928 551.6C19.5154 547.799 11.6741 538.878 7.11683 529.024C3.75217 521.749 2.26637 514.084 1.87502 506.113C1.22373 492.853 1.75163 479.315 1.75793 466.032L1.75879 391.087L1.73618 173.208C1.75278 169.075 0.703275 165.608 5.08281 164.184Z%22/%3E%3C/svg%3E');" aria-hidden="true"></span>
           <img class="pdc-botanical__bottle-ink" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/botanical-bottle-ink.svg" alt="" width="160" height="558" loading="lazy" aria-hidden="true">
         </figure>
-        <!-- 병 애니메이션 순서에 맞춰 등장: 영문 문구 · 74 + 4 → 74% 피뿌리풀수(정제수가 찬 뒤) → 4% 피뿌리풀추출물 + 각주(추출물이 부어진 뒤) -->
         <div class="pdc-botanical__stats">
           <p class="pdc-botanical__stats-kicker pdc__eyebrow">THE FORMULA BEGINS WITH THE BOTANICAL PLANT</p>
           <p class="pdc-botanical__stats-title">74 + 4</p>
@@ -1195,7 +1157,7 @@
         <img class="pdc-standard__certification-logo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/sun-veil/ydermatest-sensitive-skin.webp?ver=1.01" alt="Dermatest Sensitive Skin" width="160" height="220" loading="lazy">
         <img class="pdc-standard__certification-logo" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/sun-veil/vegan-blue.webp?ver=1.01" alt="Vegan certification" width="192" height="220" loading="lazy">
       </div>
-      <p class="pdc-standard__note pdc-note body-xs">*원단 기준 UVB 시험 결과 (측정 조건에 따라 상이할 수 있음)<br>*독일 더마테스트(Dermatest®) 민감 피부 대상 첩포·2주 임상 시험 완료<br>*영국 비건소사이어티(The Vegan Society) 비건 트레이드마크 인증</p>
+      <p class="pdc-standard__note pdc-note body-xs">* 원단 기준 UVB 시험 결과 (측정 조건에 따라 상이할 수 있음)<br>* 독일 더마테스트(Dermatest®) 민감 피부 대상 첩포·2주 임상 시험 완료<br>* 영국 비건소사이어티(The Vegan Society) 비건 트레이드마크 인증</p>
     </div>
   </section>
   <section class="pdc__section pdc__section--contained pdc__section--band pdc-how-work" id="pdc-how-it-works" data-pdc-section="how-it-works" data-pdc-nav-title="선베일 · 어떻게 피부를 보호하나요?" data-pdc-how-works>
@@ -1239,7 +1201,7 @@
                 외부 자극 환경에서도 피부 컨디션을 편안하게 <br>유지하도록 돕는 <strong>스킨케어층</strong>
               </p>
             </article>
-            <p class="pdc-how-work__detail-note body-s">[ Reverse AG Code<span class="pdc__tm">™</span> 기반 독자 조성물 특허 등록 ]<br>*특허 제 10-2966324 호</p>
+            <p class="pdc-how-work__detail-note body-s">[ Reverse AG Code<span class="pdc__tm">™</span> 기반 독자 조성물 특허 등록 ]<br>* 특허 제 10-2966324 호</p>
           </div>
         </div>
       </div>
@@ -1325,7 +1287,7 @@
             <p class="sm--body-m body-m">정제수 대신,<br>블랙사파이어 포도를 저온·진공 방식으로 응축한<br><strong>Eco-LTVE<span class="pdc__tm">™</span></strong>를 포뮬러 베이스로 설계했습니다.</p>
           </article>
         </div>
-        <p class="pdc-formula-code__note pdc-note body-xs" data-scroll-reveal>*상기 내용은 포뮬러 구성 및 설계 방향에 대한 설명이며, 제품의 효능·효과를 의미하지 않습니다.</p>
+        <p class="pdc-formula-code__note pdc-note body-xs" data-scroll-reveal>* 상기 내용은 포뮬러 구성 및 설계 방향에 대한 설명이며, 제품의 효능·효과를 의미하지 않습니다.</p>
         <figure class="pdc-formula-code-banner__frame" data-scroll-reveal data-scroll-direction="none" data-pdc-scroll-pan>
           <img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/sun-veil/ayrow-reverse-ag-code-clean-ingredients.webp?ver=2026061201" alt="Reverse AG Code 비건 성분" width="2560" height="1280" loading="lazy" data-pdc-scroll-pan-image>
         </figure>
@@ -1438,7 +1400,7 @@
           </div>
           <div class="swiper-pagination pdc-swiper-pagination" data-pdc-swiper-pagination></div>
         </div>
-        <p class="pdc-proof-data__source pdc-note body-xs">*원단 기준 시험 결과</p>
+        <p class="pdc-proof-data__source pdc-note body-xs">* 원단 기준 시험 결과</p>
       </section>
       <section class="pdc-proof-data__group">
         <div class="pdc-proof-data__swiper swiper" data-pdc-proof-swiper data-ps-slides-per-view="1.25" data-ps-slides-per-view-compact="1.25" data-ps-slides-per-view-desktop="2" data-ps-slides-per-view-lg="2" data-ps-slides-per-group="1" data-ps-slides-per-group-desktop="1" data-ps-slides-per-group-lg="1" data-ps-space-between="8" data-ps-space-between-desktop="20" data-scroll-reveal="stagger-slides" aria-label="검증된 데이터 카드">
@@ -1460,7 +1422,7 @@
                     <dd>Skin-friendly Material 기준 충족</dd>
                   </div>
                 </dl>
-                <p class="pdc-proof-data__footnote pdc-note body-xs">*민감 피부 대상 첩포 시험 및 2주 임상 시험 기준</p>
+                <p class="pdc-proof-data__footnote pdc-note body-xs">* 민감 피부 대상 첩포 시험 및 2주 임상 시험 기준</p>
               </div>
             </article>
             <article class="pdc-proof-data__slide swiper-slide">
@@ -1480,7 +1442,7 @@
                     <dd>숨 쉬는 나노 멤브레인</dd>
                   </div>
                 </dl>
-                <p class="pdc-proof-data__footnote pdc-note body-xs">*완제품 기준</p>
+                <p class="pdc-proof-data__footnote pdc-note body-xs">* 완제품 기준</p>
               </div>
             </article>
             <article class="pdc-proof-data__slide swiper-slide">
@@ -1500,7 +1462,7 @@
                     <dd>0.7μm <br>(초미세 기공 구조)</dd>
                   </div>
                 </dl>
-                <p class="pdc-proof-data__footnote pdc-note body-xs">*물성 시험 측정 기준</p>
+                <p class="pdc-proof-data__footnote pdc-note body-xs">* 물성 시험 측정 기준</p>
               </div>
             </article>
             <article class="pdc-proof-data__slide swiper-slide">
@@ -1524,7 +1486,7 @@
                     <dd>UPF 50+</dd>
                   </div>
                 </dl>
-                <p class="pdc-proof-data__footnote pdc-note body-xs">*원단 시험 기준</p>
+                <p class="pdc-proof-data__footnote pdc-note body-xs">* 원단 시험 기준</p>
               </div>
             </article>
           </div>
@@ -1546,52 +1508,7 @@
   </section>
   </div>
 
-  <!-- 6. THE KIT RITUAL -->
-  <!-- 06. THE KIT RITUAL — 시안 없음. TWO FORMS의 카드 구성을 빌린 임시 구현(이미지 · 배치는 디자인 확인 뒤 바꾼다)
-       키트의 사용 순서(LAYER · WEAR). 제품별 사용방법 섹션은 키트에 싣지 않는다.
-       Whereable Beauty 머리말은 2026-11-16부터 뒤에 오는 선베일 At a Glance의 머리말로 옮김(sections/whereable-head.html) -->
-  <section class="pdc__section pdc__section--contained pdc-set-ritual" data-pdc-section="set-ritual" data-pdc-nav-title="키트는 어떻게 사용하나요?">
-    <div class="container container--md">
-      <div class="pdc-set-ritual__kit">
-        <header class="pdc-set-forms__head" data-scroll-reveal>
-          <p class="pdc__eyebrow">The Kit Ritual</p>
-          <h2 class="pdc-set-forms__title type-display">LAYER. WEAR. GO.</h2>
-          <p class="pdc-set-forms__lead body-xl">Ready for Skin Longevity, Wherever You Are.</p>
-        </header>
-        <ol class="pdc-set-forms__list">
-          <li class="pdc-set-forms__item" data-scroll-reveal>
-            <figure class="pdc-set-forms__visual">
-              <img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/bio-elixir/how-to-use.png" alt="바이오 엘릭서를 분사하는 모습" width="1024" height="1536" loading="lazy">
-            </figure>
-            <div class="pdc-set-forms__copy">
-              <div class="pdc-set-forms__name">
-                <p class="pdc-set-forms__no pdc__eyebrow">01 / LAYER</p>
-                <h3 class="heading-xl">BIO ELIXIR</h3>
-                <p class="sm--body-m body-xl">고농축 스킨 롱제비티 케어</p>
-              </div>
-            </div>
-          </li>
-          <li class="pdc-set-forms__item" data-scroll-reveal data-scroll-delay="120">
-            <figure class="pdc-set-forms__visual">
-              <img src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-ritual-sun-veil.jpg" alt="선베일 파우치를 든 모델" width="735" height="1080" loading="lazy">
-            </figure>
-            <div class="pdc-set-forms__copy">
-              <div class="pdc-set-forms__name">
-                <p class="pdc-set-forms__no pdc__eyebrow">02 / WEAR</p>
-                <h3 class="heading-xl">SUN VEIL</h3>
-                <p class="sm--body-m body-xl">자외선 차단 웰니스 패치</p>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
   <!-- 6-1. WHEREABLE BEAUTY -->
-  <!-- 06-1. WHEREABLE BEAUTY — Figma "05 · Whereable Beauty™ / Scenario Index"(2026-11-26)
-       이전 구성(선베일 At a Glance + 엘릭서 Daily ritual · 2026-11-16)을 대신한다. 장면 세 개: 사진 | 글(장면 · 제목 · 설명 · 사용 순서 두 단계)
-       판매 중인 이전 판은 두 제품 섹션을 그대로 쓰므로 새 블록 pdc-set-whereable는 따로 둔다 -->
   <section class="pdc__section pdc__section--contained pdc-set-whereable" data-pdc-section="set-whereable" data-pdc-nav-title="언제 사용하면 좋나요?">
     <div class="container container--lg">
       <header class="pdc__head pdc-set-whereable__head" data-scroll-reveal>
@@ -1693,20 +1610,19 @@
     </div>
   </section>
   <div class="pdc--elixir pdc-set__group" role="tabpanel" data-pdc-set-panel="kit">
-  <!-- 키트 FAQ — 모양은 엘릭서 FAQ 블록(pdc-faq), 동작은 공통(pdc.js)
-       2026-11-26 레디 키트 FAQ 개편(기획안 ver 1.2 수정사항 10): 10문항 · 순서 = 개념 → 제품 → 차별성 → 과학적 배경 → 객관적 근거 → 사용 경험
-       묶음 머리말(01 — CONCEPT 등)은 넣지 않는다(2026-11-26 요청). 답변은 모두 HTML 텍스트 — 닫힌 문항도 원본 HTML에 들어 있어 검색엔진이 읽는다
-       디스클레이머(*)는 선베일 FAQ처럼 본문보다 작게(pdc__note body-xs) -->
   <section class="pdc__section pdc__section--contained pdc-faq" data-pdc-section="set-faq-kit">
     <div class="container container--md">
       <div class="pdc-faq__list" data-pdc-faq>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">01 — CONCEPT</span>
+        </h3>
         <article class="pdc-faq__item is-open" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">스킨 롱제비티(Skin Longevity)란 무엇인가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>지금보다 더 좋은 피부, 그 좋은 피부를 더 오래.</strong></p>
@@ -1721,12 +1637,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">스킨 롱제비티 레디 키트는 어떤 제품인가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>스킨케어가 끝난 순간에도, 피부노화는 멈추지 않으니까.</strong></p>
@@ -1739,12 +1655,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">두 제품을 함께 사용하면 어떤 점이 다른가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>피부를 개선하는 것만큼, 개선된 피부를 지키는 것도 중요합니다.</strong></p>
@@ -1758,13 +1674,16 @@
             </div>
           </div>
         </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">02 — SCIENCE &amp; PROOF</span>
+        </h3>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">피뿌리풀(Stellera)은 무엇이며, 왜 사용하였나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>오랜 역사를 지닌 약용식물, 바이오 피부과학이 다시 주목한 피뿌리풀.</strong></p>
@@ -1778,12 +1697,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">두 제품을 함께 사용했을 때 어떤 피부 변화가 확인되었나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">바이오 엘릭서와 선베일을 2주간 병행 사용한 인체적용시험에서 <strong>자외선 노출로 손상된 피부의 변화를 5가지 지표를 통해 확인했습니다.</strong></p>
@@ -1793,13 +1712,16 @@
             </div>
           </div>
         </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">03 — HOW TO USE &amp; SAFETY</span>
+        </h3>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">두 제품은 어떤 순서로 사용하나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>LAYER → WEAR.</strong><br>먼저 바이오 엘릭서로 케어하고, 필요한 부위에 선베일을 착용합니다.</p>
@@ -1811,12 +1733,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">메이크업 위에도 함께 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>메이크업을 했다고 해서 스킨케어가 끝나는 것은 아닙니다.</strong></p>
@@ -1828,12 +1750,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">외출하거나 운동할 때도 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>피부를 위해 일상을 멈출 필요는 없으니까.</strong></p>
@@ -1846,12 +1768,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">민감성 피부도 두 제품을 함께 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">두 제품 모두 민감성 피부를 대상으로 피부 자극에 대한 안전성 평가를 진행했습니다.</p>
@@ -1862,12 +1784,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">기존 스킨케어 제품과 함께 사용해도 되나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>좋은 피부를 위해, 지금의 루틴을 바꿀 필요는 없습니다.</strong></p>
@@ -1890,13 +1812,16 @@
         <h2 class="pdc-faq__title heading-xxxl">FAQ</h2>
       </header>
       <div class="pdc-faq__list" data-pdc-faq>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">01 — CONCEPT</span>
+        </h3>
         <article class="pdc-faq__item is-open" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">바이오 엘릭서는 미스트인가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">분사해서 사용하지만, <strong>피부에 수분을 더하는 일반적인 미스트와는 사용 목적이 다릅니다.</strong></p>
@@ -1905,13 +1830,47 @@
             </div>
           </div>
         </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">02 — SCIENCE &amp; PROOF</span>
+        </h3>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
+            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
+              <span class="pdc-faq__text heading-m">피뿌리풀수 74%와 피뿌리풀추출물 4%는 무엇이 다른가요?</span>
+              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
+            <div class="pdc-faq__answer body-m">
+              <p class="body-m"><strong>피뿌리풀수는 포뮬러의 바탕을 이루는 Botanical Water(식물 세포수)이고,<br class="sm--hide"> 피뿌리풀추출물은 피뿌리풀에서 추출한 액티브 원료입니다.</strong></p>
+              <p class="body-m">74%와 4%는 각각의 원료가 처방에 투입된 함량을 기준으로 한 수치입니다.</p>
+            </div>
+          </div>
+        </article>
+        <article class="pdc-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-faq__question heading-m">
+            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
+              <span class="pdc-faq__text heading-m">Reverse AG Code<span class="pdc-tm">™</span>는 무엇인가요?</span>
+              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
+            <div class="pdc-faq__answer body-m">
+              <p class="body-m"><strong>Reverse AG Code<span class="pdc-tm">™</span>는 장수과학(Longevity Science)에서 영감을 받아 설계한 AYROW의 독자적인 Science Platform입니다.</strong></p>
+              <p class="body-m">NMN, Resveratrol, Pterostilbene을 비롯한 성분 연구와 자체 기술을 바탕으로 하며,<br class="sm--hide"> 자세한 연구 배경은 <a class="pdc-link" href="https://www.ayrow.co/reverse-ag-code/index.html">Reverse AG Code<span class="pdc-tm">™</span> 페이지</a>에서 확인하실 수 있습니다.</p>
+            </div>
+          </div>
+        </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">03 — HOW TO USE &amp; SAFETY</span>
+        </h3>
+        <article class="pdc-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">스킨케어 어느 단계에서 사용하나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">세안 후 <strong>첫 단계에 사용하면 피부 컨디션을 정돈해 다음 스킨케어를 편안하게 이어갈 수 있습니다.</strong></p>
@@ -1920,12 +1879,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">메이크업 위에도 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">네. <strong>메이크업 전후 모두 사용할 수 있습니다.</strong></p>
@@ -1934,12 +1893,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">하루에 몇 번 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">정해진 사용 횟수 없이 피부가 필요로 할 때마다 사용할 수 있습니다.</p>
@@ -1949,12 +1908,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">민감성 피부도 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">네, 민감성 피부도 사용하실 수 있습니다.</p>
@@ -1964,44 +1923,16 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">향이 첨가되어 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">매일 여러 번 레이어링하는 제품인 만큼, 향에 대한 부담을 덜고 스킨케어 자체에 집중하기 위해 별도의 향료를 더하지 않았습니다.</p>
               <p class="body-m">사용 중 은은하게 느껴지는 향은 <strong>포뮬러에 담긴 원료 고유의 향</strong>입니다.</p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
-            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
-              <span class="pdc-faq__text heading-m">피뿌리풀수 74%와 피뿌리풀추출물 4%는 무엇이 다른가요?</span>
-              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
-            <div class="pdc-faq__answer body-m">
-              <p class="body-m"><strong>피뿌리풀수는 포뮬러의 바탕을 이루는 Botanical Water(식물 세포수)이고,<br class="sm--hide"> 피뿌리풀추출물은 피뿌리풀에서 추출한 액티브 원료입니다.</strong></p>
-              <p class="body-m">74%와 4%는 각각의 원료가 처방에 투입된 함량을 기준으로 한 수치입니다.</p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
-            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
-              <span class="pdc-faq__text heading-m">Reverse AG Code<span class="pdc-tm">™</span>는 무엇인가요?</span>
-              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
-            <div class="pdc-faq__answer body-m">
-              <p class="body-m"><strong>Reverse AG Code<span class="pdc-tm">™</span>는 장수과학(Longevity Science)에서 영감을 받아 설계한 AYROW의 독자적인 Science Platform입니다.</strong></p>
-              <p class="body-m">NMN, Resveratrol, Pterostilbene을 비롯한 성분 연구와 자체 기술을 바탕으로 하며,<br class="sm--hide"> 자세한 연구 배경은 <a class="pdc-link" href="https://www.ayrow.co/reverse-ag-code/index.html">Reverse AG Code<span class="pdc-tm">™</span> 페이지</a>에서 확인하실 수 있습니다.</p>
             </div>
           </div>
         </article>
@@ -2056,13 +1987,16 @@
         <div class="swiper-pagination pdc-swiper-pagination" data-pdc-swiper-pagination></div>
       </div>
       <div class="pdc-full-faq__accordion" data-pdc-faq>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">01 — CONCEPT</span>
+        </h3>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-1-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-1-panel">
               <span class="pdc-full-faq__text heading-m">선베일은 정확히 어떤 제품인가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-1-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-1-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m">선베일은 <strong>UV차단층과</strong> 스킨케어 성분을 담은 <strong>케어층</strong>이 결합된 <br class="sm--hide"><strong>반건식(hybrid dry-to-wet) 구조의 이중 레이어 패치형 제품</strong>입니다.</p>
@@ -2073,12 +2007,54 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
+            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-3-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-3-panel">
+              <span class="pdc-full-faq__text heading-m">일반 필름형 선패치와 무엇이 다른가요?</span>
+              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-full-faq__panel" id="pdc-full-faq-3-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-3-button">
+            <div class="pdc-full-faq__answer body-m">
+              <p class="body-m">일반 투명 선패치는 필름 형태로 피부를 <strong>덮고 가두는 구조입니다.</strong> <br class="sm--hide">대부분의 필름형 선패치는 <strong>사실상 ‘차단막(occlusive film)’에 가깝습니다.</strong></p>
+              <p class="body-m">이로 인해 공기 흐름이 차단되고, 열·습기가 내부에 머물러 <br class="sm--hide">장시간 사용 시 답답함이나 자극이 발생할 수 있습니다.</p>
+              <p class="body-m">선베일은 나노 섬유 기반 멤브레인 구조로 피부를 <strong>가두지 않고 밀착됩니다.</strong></p>
+              <p class="body-m">공기와 수분 흐름을 유지하면서도 자외선은 차단하도록 설계되어, <br class="sm--hide"><strong>붙여도 피부가 계속 숨 쉴 수 있습니다.</strong></p>
+            </div>
+          </div>
+        </article>
+        <article class="pdc-full-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-full-faq__question heading-m">
+            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-11-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-11-panel">
+              <span class="pdc-full-faq__text heading-m">왜 선베일을 사용해야 하나요?</span>
+              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-full-faq__panel" id="pdc-full-faq-11-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-11-button">
+            <div class="pdc-full-faq__answer body-m">
+              <p class="body-m">눈가 아래·광대 부위는 <strong>자외선 노출이 높으면서도 <br class="sm--hide">피부가 얇고 민감해, 보호가 가장 까다로운 영역입니다.</strong></p>
+              <p class="body-m">또한, <strong>기미·잡티와 잔주름이 쉽게 드러나는 부위</strong>이기 때문에 <br class="sm--hide">보다 섬세한 방식의 보호가 필요합니다.</p>
+              <p class="body-m"><strong>선크림 등 기존 도포형 제형</strong>은 물리적 지워짐 또는 땀 등으로 인해 <strong>덧바르는 과정이 필요하고,</strong> 필름형 패치는 피부를 답답하게 만들고 자극을 줄 수 있습니다.</p>
+              <p class="body-m">선베일은</p>
+              <ul>
+                <li class="body-m"><strong>클린 무점착 밀착 구조</strong>로 피부 자극과 잔류 부담을 최소화하고,</li>
+                <li class="body-m">피부 위에 얹히는 <strong>초박막 나노 섬유 구조</strong>로, 바르지 않아도 자외선이 먼저 차단되는 방식의 보호를 구현합니다.</li>
+                <li class="body-m">동시에, <strong>반건식 듀얼 레이어 설계</strong>를 통해 외부 자극으로부터 흔들린 피부 컨디션을 <strong>보이지 않게 케어하는 것</strong>까지 함께 고려했습니다.</li>
+              </ul>
+              <p class="body-m"><strong>투명하게, 느껴지지 않게.</strong> <br>일상 속 어디서든 부담 없이 이어지는 보호</p>
+              <p class="body-m">선베일은 <br>선케어의 방식을 재정의한 Aesthetic Guard입니다.</p>
+            </div>
+          </div>
+        </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">02 — SCIENCE &amp; PROOF</span>
+        </h3>
+        <article class="pdc-full-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-2-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-2-panel">
               <span class="pdc-full-faq__text heading-m">투명한데 자외선 차단이 가능한가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-2-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-2-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>네, 투명하지만 차단됩니다.</strong></p>
@@ -2093,28 +2069,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
-            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-3-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-3-panel">
-              <span class="pdc-full-faq__text heading-m">일반 필름형 선패치와 무엇이 다른가요?</span>
-              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-full-faq__panel" id="pdc-full-faq-3-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-3-button">
-            <div class="pdc-full-faq__answer body-m">
-              <p class="body-m">일반 투명 선패치는 필름 형태로 피부를 <strong>덮고 가두는 구조입니다.</strong> <br class="sm--hide">대부분의 필름형 선패치는 <strong>사실상 ‘차단막(occlusive film)’에 가깝습니다.</strong></p>
-              <p class="body-m">이로 인해 공기 흐름이 차단되고, 열·습기가 내부에 머물러 <br class="sm--hide">장시간 사용 시 답답함이나 자극이 발생할 수 있습니다.</p>
-              <p class="body-m">선베일은 나노 섬유 기반 멤브레인 구조로 피부를 <strong>가두지 않고 밀착됩니다.</strong></p>
-              <p class="body-m">공기와 수분 흐름을 유지하면서도 자외선은 차단하도록 설계되어, <br class="sm--hide"><strong>붙여도 피부가 계속 숨 쉴 수 있습니다.</strong></p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-4-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-4-panel">
               <span class="pdc-full-faq__text heading-m">점착 성분 없이 어떻게 밀착되나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-4-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-4-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>선베일은 별도의 점착제를 사용하지 않습니다.</strong></p>
@@ -2133,12 +2093,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-5-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-5-panel">
               <span class="pdc-full-faq__text heading-m">왜 점착제를 사용하지 않았나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-5-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-5-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m">일반적인 점착 패치는 제거 과정에서</p>
@@ -2152,28 +2112,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
-            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-6-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-6-panel">
-              <span class="pdc-full-faq__text heading-m">피부과 시술 후에도 사용할 수 있나요?</span>
-              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-full-faq__panel" id="pdc-full-faq-6-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-6-button">
-            <div class="pdc-full-faq__answer body-m">
-              <p class="body-m">선베일은 자극을 최소화한 무점착 초박막 구조를 기반으로, <br class="sm--hide">민감한 피부 환경에서도 부담을 줄이는 방향으로 설계되었습니다.</p>
-              <p class="body-m">피부과 시술 후에는 자외선 노출과 외부 자극에 더욱 민감해질 수 있기 때문에, <br class="sm--hide">선베일을 피부 보호 가드처럼 사용할 수 있도록 고려했습니다.</p>
-              <p class="body-m">또한, 독일 Dermatest®에서 민감 피부 대상 첩포 시험 및 2주 임상 시험 결과 피부 자극 및 <strong>알레르기 반응이 관찰되지 않았으며 EXCELLENT (매우 우수)</strong> 등급을 받았습니다.</p>
-              <p class="body-m">자극을 최소화한 <strong>무점착·초박막 구조</strong>로 장시간 사용이나 시술 직후 예민해진 피부, 민감 피부에도 <strong>부담 없이 사용</strong>할 수 있습니다.</p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-7-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-7-panel">
               <span class="pdc-full-faq__text heading-m">UPF와 SPF의 차이는 무엇인가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-7-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-7-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>SPF</strong>는 자외선 차단제를 피부에 바른 후, <br class="sm--hide">주로 <strong>UVB로부터 피부를 얼마나 보호하는지를 나타내는 지표</strong>입니다.</p>
@@ -2184,17 +2128,36 @@
                 <li class="body-m">UPF → 소재가 ‘막아주는’ 차단 (구조 기반 차단)</li>
               </ul>
               <p class="body-m">선베일은 <br>원단 기준 자외선 차단 시험에서 <strong>UPF 50+</strong> 성능을 확인했습니다.</p>
-              <p class="pdc-note body-xs">*원단 기준 시험 결과이며, 실제 사용 환경 및 부착 상태 등에 따라 차이가 있을 수 있습니다.</p>
+              <p class="pdc-note body-xs">* 원단 기준 시험 결과이며, 실제 사용 환경 및 부착 상태 등에 따라 차이가 있을 수 있습니다.</p>
+            </div>
+          </div>
+        </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">03 — HOW TO USE &amp; SAFETY</span>
+        </h3>
+        <article class="pdc-full-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-full-faq__question heading-m">
+            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-6-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-6-panel">
+              <span class="pdc-full-faq__text heading-m">피부과 시술 후에도 사용할 수 있나요?</span>
+              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-full-faq__panel" id="pdc-full-faq-6-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-6-button">
+            <div class="pdc-full-faq__answer body-m">
+              <p class="body-m">선베일은 자극을 최소화한 무점착 초박막 구조를 기반으로, <br class="sm--hide">민감한 피부 환경에서도 부담을 줄이는 방향으로 설계되었습니다.</p>
+              <p class="body-m">피부과 시술 후에는 자외선 노출과 외부 자극에 더욱 민감해질 수 있기 때문에, <br class="sm--hide">선베일을 피부 보호 가드처럼 사용할 수 있도록 고려했습니다.</p>
+              <p class="body-m">또한, 독일 Dermatest®에서 민감 피부 대상 첩포 시험 및 2주 임상 시험 결과 피부 자극 및 <strong>알레르기 반응이 관찰되지 않았으며 EXCELLENT (매우 우수)</strong> 등급을 받았습니다.</p>
+              <p class="body-m">자극을 최소화한 <strong>무점착·초박막 구조</strong>로 장시간 사용이나 시술 직후 예민해진 피부, 민감 피부에도 <strong>부담 없이 사용</strong>할 수 있습니다.</p>
             </div>
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-8-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-8-panel">
               <span class="pdc-full-faq__text heading-m">촉감이 어떤가요? 붙어 있는 게 느껴지나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-8-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-8-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>0.004mm의 두께</strong>로 촉감이 거의 느껴지지 않으며, <br class="sm--hide">시간이 지나면 <strong>붙어 있는 사실조차 잊을 만큼 편안한 착용감</strong>을 구현했습니다.</p>
@@ -2202,12 +2165,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-9-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-9-panel">
               <span class="pdc-full-faq__text heading-m">부착 후 표정을 지을 때 어색하거나 불편하지 않나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-9-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-9-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m">웃고 말하는 순간에도 <strong>이질감 없이 자연스럽게 따라 움직이며,</strong> <br class="sm--hide">피부 움직임을 방해하지 않는 <strong>편안한 착용감</strong>을 구현했습니다.</p>
@@ -2217,38 +2180,15 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-10-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-10-panel">
               <span class="pdc-full-faq__text heading-m">거울 없이도 부착 가능한가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-10-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-10-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>L/R 방향 구분이 표시된 직관적 디자인</strong>으로 <br class="sm--hide">손끝 감각만으로도 <strong>비교적 쉽게 부착</strong>할 수 있습니다.</p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
-            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-11-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-11-panel">
-              <span class="pdc-full-faq__text heading-m">왜 선베일을 사용해야 하나요?</span>
-              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-full-faq__panel" id="pdc-full-faq-11-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-11-button">
-            <div class="pdc-full-faq__answer body-m">
-              <p class="body-m">눈가 아래·광대 부위는 <strong>자외선 노출이 높으면서도 <br class="sm--hide">피부가 얇고 민감해, 보호가 가장 까다로운 영역입니다.</strong></p>
-              <p class="body-m">또한, <strong>기미·잡티와 잔주름이 쉽게 드러나는 부위</strong>이기 때문에 <br class="sm--hide">보다 섬세한 방식의 보호가 필요합니다.</p>
-              <p class="body-m"><strong>선크림 등 기존 도포형 제형</strong>은 물리적 지워짐 또는 땀 등으로 인해 <strong>덧바르는 과정이 필요하고,</strong> 필름형 패치는 피부를 답답하게 만들고 자극을 줄 수 있습니다.</p>
-              <p class="body-m">선베일은</p>
-              <ul>
-                <li class="body-m"><strong>클린 무점착 밀착 구조</strong>로 피부 자극과 잔류 부담을 최소화하고,</li>
-                <li class="body-m">피부 위에 얹히는 <strong>초박막 나노 섬유 구조</strong>로, 바르지 않아도 자외선이 먼저 차단되는 방식의 보호를 구현합니다.</li>
-                <li class="body-m">동시에, <strong>반건식 듀얼 레이어 설계</strong>를 통해 외부 자극으로부터 흔들린 피부 컨디션을 <strong>보이지 않게 케어하는 것</strong>까지 함께 고려했습니다.</li>
-              </ul>
-              <p class="body-m"><strong>투명하게, 느껴지지 않게.</strong> <br>일상 속 어디서든 부담 없이 이어지는 보호</p>
-              <p class="body-m">선베일은 <br>선케어의 방식을 재정의한 Aesthetic Guard입니다.</p>
             </div>
           </div>
         </article>

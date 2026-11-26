@@ -5,6 +5,7 @@
 //   비교: python3 compare.py sun-veil
 //   올리기 · 붙여 넣기 전 확인: node shoot.mjs "<url>" after/sun-veil --html=../../sun-veil/cafe24-admin/sun-veil-pdc.html
 //   창으로 직접 보기: 위 명령 끝에 --open=1 (찍지 않는다)
+//   화면 높이 바꾸기: --height=1440 (기본 PC 900 · 모바일 812)
 // 움직임 줄이기 상태로 찍는다 — 움직임 자체는 눈으로 따로 확인한다.
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
@@ -114,7 +115,7 @@ if (flags.open) {
 
 for (const w of widths) {
   const page = await browser.newPage();
-  await page.setViewport({ width: w, height: w < 768 ? 812 : 900, deviceScaleFactor: 1 });
+  await page.setViewport({ width: w, height: flags.height ? Number(flags.height) : w < 768 ? 812 : 900, deviceScaleFactor: 1 });
   if (!flags.probe) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   page.on('pageerror', (e) => console.log('  페이지 오류:', String(e.message).slice(0, 160)));
   await intercept(page);

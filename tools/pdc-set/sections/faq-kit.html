@@ -1,17 +1,20 @@
   <!-- 키트 FAQ — 모양은 엘릭서 FAQ 블록(pdc-faq), 동작은 공통(pdc.js)
        2026-11-26 레디 키트 FAQ 개편(기획안 ver 1.2 수정사항 10): 10문항 · 순서 = 개념 → 제품 → 차별성 → 과학적 배경 → 객관적 근거 → 사용 경험
-       묶음 머리말(01 — CONCEPT 등)은 넣지 않는다(2026-11-26 요청). 답변은 모두 HTML 텍스트 — 닫힌 문항도 원본 HTML에 들어 있어 검색엔진이 읽는다
+       묶음 머리말 세 개(01 — CONCEPT · 02 — SCIENCE & PROOF · 03 — HOW TO USE & SAFETY, 기획안 · 한글 설명은 빼기로 함)를 h3로 넣고 문항은 h4(2026-11-26 다시 넣기로 함 · 앞선 "넣지 않음"을 바꿈). 답변은 모두 HTML 텍스트 — 닫힌 문항도 원본 HTML에 들어 있어 검색엔진이 읽는다
        디스클레이머(*)는 선베일 FAQ처럼 본문보다 작게(pdc__note body-xs) -->
   <section class="pdc__section pdc__section--contained pdc-faq" data-pdc-section="set-faq-kit">
     <div class="container container--md">
       <div class="pdc-faq__list" data-pdc-faq>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">01 — CONCEPT</span>
+        </h3>
         <article class="pdc-faq__item is-open" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">스킨 롱제비티(Skin Longevity)란 무엇인가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>지금보다 더 좋은 피부, 그 좋은 피부를 더 오래.</strong></p>
@@ -26,12 +29,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">스킨 롱제비티 레디 키트는 어떤 제품인가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>스킨케어가 끝난 순간에도, 피부노화는 멈추지 않으니까.</strong></p>
@@ -44,12 +47,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">두 제품을 함께 사용하면 어떤 점이 다른가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>피부를 개선하는 것만큼, 개선된 피부를 지키는 것도 중요합니다.</strong></p>
@@ -63,13 +66,16 @@
             </div>
           </div>
         </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">02 — SCIENCE &amp; PROOF</span>
+        </h3>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">피뿌리풀(Stellera)은 무엇이며, 왜 사용하였나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>오랜 역사를 지닌 약용식물, 바이오 피부과학이 다시 주목한 피뿌리풀.</strong></p>
@@ -83,12 +89,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">두 제품을 함께 사용했을 때 어떤 피부 변화가 확인되었나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">바이오 엘릭서와 선베일을 2주간 병행 사용한 인체적용시험에서 <strong>자외선 노출로 손상된 피부의 변화를 5가지 지표를 통해 확인했습니다.</strong></p>
@@ -98,13 +104,16 @@
             </div>
           </div>
         </article>
+        <h3 class="pdc-set-faq-group">
+          <span class="pdc-set-faq-group__label pdc__eyebrow">03 — HOW TO USE &amp; SAFETY</span>
+        </h3>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">두 제품은 어떤 순서로 사용하나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>LAYER → WEAR.</strong><br>먼저 바이오 엘릭서로 케어하고, 필요한 부위에 선베일을 착용합니다.</p>
@@ -116,12 +125,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">메이크업 위에도 함께 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>메이크업을 했다고 해서 스킨케어가 끝나는 것은 아닙니다.</strong></p>
@@ -133,12 +142,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">외출하거나 운동할 때도 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>피부를 위해 일상을 멈출 필요는 없으니까.</strong></p>
@@ -151,12 +160,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">민감성 피부도 두 제품을 함께 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">두 제품 모두 민감성 피부를 대상으로 피부 자극에 대한 안전성 평가를 진행했습니다.</p>
@@ -167,12 +176,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">기존 스킨케어 제품과 함께 사용해도 되나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m"><strong>좋은 피부를 위해, 지금의 루틴을 바꿀 필요는 없습니다.</strong></p>
