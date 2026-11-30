@@ -1,10 +1,31 @@
 <!-- Sun Veil 상세 — pdc 체계 · 상품 관리 > 상세 설명(HTML)에 이 파일 내용 전체를 붙여 넣는다 · 이 파일을 직접 고친다 -->
 <!-- 공통: /css/module/product/pdc.css · pdc.js(스킨 product/detail.html이 불러옴) · 제품: pdc-sun-veil.css(아래 link) · pdc-sun-veil.js(pdc.js가 불러옴) -->
 <!-- CSS · JS를 고치면 ?ver= 와 data-pdc-ver 를 함께 올린다 · 규칙: 스킨 레포 docs/pdc-convention.md · 이미지는 CDN 절대경로 -->
-<link rel="stylesheet" href="/css/module/product/pdc-sun-veil.css?ver=20261112000006">
-<div class="pdc pdc--sun-veil" data-pdc data-pdc-product="sun-veil" data-pdc-ver="20261112000006" itemscope itemtype="https://schema.org/Product">
+<link rel="stylesheet" href="/css/module/product/pdc-sun-veil.css?ver=20261201000001">
+<div class="pdc pdc--sun-veil" data-pdc data-pdc-product="sun-veil" data-pdc-ver="20261201000001" itemscope itemtype="https://schema.org/Product">
   <h1 class="visually-hidden" itemprop="name">에이로우 리버스 AG 코드 선베일</h1>
   <p class="visually-hidden" itemprop="description">에이로우 선베일은 0.004mm 초박막 나노 섬유 구조로 눈가 아래와 광대 부위를 보이지 않게 보호하는 무점착 패치형 선케어 제품입니다.</p>
+  <!-- 0. DECEMBER REWARD — 12월 포토 후기 리워드(12.01 – 12.31) 한정 배너(2026-12-01 Figma 6341:2) · 모양: 공통 블록 pdc-reward(pdc.css)
+       pdc-sun-veil.js가 상세 밖 갤러리(.product-detail__gallery) 아래 · 포토 리뷰(크리마) 위로 옮긴다(data-pdc-reward-move). 기간이 끝나면 이 section을 통째로 지운다 -->
+  <section class="pdc__section pdc__section--full pdc-reward" data-pdc-section="reward" data-pdc-reward-move>
+    <div class="pdc-reward__panel">
+      <div class="pdc-reward__panel-inner" data-scroll-reveal data-scroll-direction="none">
+        <p class="pdc-reward__label heading-xl">DECEMBER REWARD</p>
+        <p class="pdc-reward__amount type-display">5,000원</p>
+        <p class="pdc-reward__type heading-xl">포토 후기 적립금</p>
+        <p class="pdc-reward__period heading-xl">12.01 - 12.31</p>
+      </div>
+    </div>
+    <div class="pdc-reward__body">
+      <div class="pdc-reward__body-inner" data-scroll-reveal data-scroll-direction="none">
+        <p class="pdc-reward__eyebrow heading-xl">AYROW PHOTO REVIEW</p>
+        <h2 class="pdc-reward__title type-display">사진 한 장으로 남기는<br>나만의 에이로우.</h2>
+        <p class="pdc-reward__lead body-xxl">구매하신 제품의 포토 후기를 작성해 주세요.</p>
+        <p class="pdc-reward__note body-xxl">작성 고객 중 추첨을 통해 적립금 5,000원 지급</p>
+      </div>
+    </div>
+  </section>
+
   <section class="pdc__section pdc__section--contained pdc-banner" id="pdc-banner" data-pdc-section="banner">
     <div class="container container--md">
       <figure class="pdc-banner__figure">
@@ -825,13 +846,16 @@
         <div class="swiper-pagination pdc-swiper-pagination" data-pdc-swiper-pagination></div>
       </div>
       <div class="pdc-full-faq__accordion" data-pdc-faq>
+        <h3 class="pdc-faq-group">
+          <span class="pdc-faq-group__label pdc__eyebrow">01 — CONCEPT</span>
+        </h3>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-1-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-1-panel">
               <span class="pdc-full-faq__text heading-m">선베일은 정확히 어떤 제품인가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-1-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-1-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m">선베일은 <strong>UV차단층과</strong> 스킨케어 성분을 담은 <strong>케어층</strong>이 결합된 <br class="sm--hide"><strong>반건식(hybrid dry-to-wet) 구조의 이중 레이어 패치형 제품</strong>입니다.</p>
@@ -842,12 +866,54 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
+            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-3-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-3-panel">
+              <span class="pdc-full-faq__text heading-m">일반 필름형 선패치와 무엇이 다른가요?</span>
+              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-full-faq__panel" id="pdc-full-faq-3-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-3-button">
+            <div class="pdc-full-faq__answer body-m">
+              <p class="body-m">일반 투명 선패치는 필름 형태로 피부를 <strong>덮고 가두는 구조입니다.</strong> <br class="sm--hide">대부분의 필름형 선패치는 <strong>사실상 ‘차단막(occlusive film)’에 가깝습니다.</strong></p>
+              <p class="body-m">이로 인해 공기 흐름이 차단되고, 열·습기가 내부에 머물러 <br class="sm--hide">장시간 사용 시 답답함이나 자극이 발생할 수 있습니다.</p>
+              <p class="body-m">선베일은 나노 섬유 기반 멤브레인 구조로 피부를 <strong>가두지 않고 밀착됩니다.</strong></p>
+              <p class="body-m">공기와 수분 흐름을 유지하면서도 자외선은 차단하도록 설계되어, <br class="sm--hide"><strong>붙여도 피부가 계속 숨 쉴 수 있습니다.</strong></p>
+            </div>
+          </div>
+        </article>
+        <article class="pdc-full-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-full-faq__question heading-m">
+            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-11-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-11-panel">
+              <span class="pdc-full-faq__text heading-m">왜 선베일을 사용해야 하나요?</span>
+              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-full-faq__panel" id="pdc-full-faq-11-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-11-button">
+            <div class="pdc-full-faq__answer body-m">
+              <p class="body-m">눈가 아래·광대 부위는 <strong>자외선 노출이 높으면서도 <br class="sm--hide">피부가 얇고 민감해, 보호가 가장 까다로운 영역입니다.</strong></p>
+              <p class="body-m">또한, <strong>기미·잡티와 잔주름이 쉽게 드러나는 부위</strong>이기 때문에 <br class="sm--hide">보다 섬세한 방식의 보호가 필요합니다.</p>
+              <p class="body-m"><strong>선크림 등 기존 도포형 제형</strong>은 물리적 지워짐 또는 땀 등으로 인해 <strong>덧바르는 과정이 필요하고,</strong> 필름형 패치는 피부를 답답하게 만들고 자극을 줄 수 있습니다.</p>
+              <p class="body-m">선베일은</p>
+              <ul>
+                <li class="body-m"><strong>클린 무점착 밀착 구조</strong>로 피부 자극과 잔류 부담을 최소화하고,</li>
+                <li class="body-m">피부 위에 얹히는 <strong>초박막 나노 섬유 구조</strong>로, 바르지 않아도 자외선이 먼저 차단되는 방식의 보호를 구현합니다.</li>
+                <li class="body-m">동시에, <strong>반건식 듀얼 레이어 설계</strong>를 통해 외부 자극으로부터 흔들린 피부 컨디션을 <strong>보이지 않게 케어하는 것</strong>까지 함께 고려했습니다.</li>
+              </ul>
+              <p class="body-m"><strong>투명하게, 느껴지지 않게.</strong> <br>일상 속 어디서든 부담 없이 이어지는 보호</p>
+              <p class="body-m">선베일은 <br>선케어의 방식을 재정의한 Aesthetic Guard입니다.</p>
+            </div>
+          </div>
+        </article>
+        <h3 class="pdc-faq-group">
+          <span class="pdc-faq-group__label pdc__eyebrow">02 — SCIENCE &amp; PROOF</span>
+        </h3>
+        <article class="pdc-full-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-2-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-2-panel">
               <span class="pdc-full-faq__text heading-m">투명한데 자외선 차단이 가능한가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-2-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-2-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>네, 투명하지만 차단됩니다.</strong></p>
@@ -862,28 +928,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
-            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-3-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-3-panel">
-              <span class="pdc-full-faq__text heading-m">일반 필름형 선패치와 무엇이 다른가요?</span>
-              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-full-faq__panel" id="pdc-full-faq-3-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-3-button">
-            <div class="pdc-full-faq__answer body-m">
-              <p class="body-m">일반 투명 선패치는 필름 형태로 피부를 <strong>덮고 가두는 구조입니다.</strong> <br class="sm--hide">대부분의 필름형 선패치는 <strong>사실상 ‘차단막(occlusive film)’에 가깝습니다.</strong></p>
-              <p class="body-m">이로 인해 공기 흐름이 차단되고, 열·습기가 내부에 머물러 <br class="sm--hide">장시간 사용 시 답답함이나 자극이 발생할 수 있습니다.</p>
-              <p class="body-m">선베일은 나노 섬유 기반 멤브레인 구조로 피부를 <strong>가두지 않고 밀착됩니다.</strong></p>
-              <p class="body-m">공기와 수분 흐름을 유지하면서도 자외선은 차단하도록 설계되어, <br class="sm--hide"><strong>붙여도 피부가 계속 숨 쉴 수 있습니다.</strong></p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-4-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-4-panel">
               <span class="pdc-full-faq__text heading-m">점착 성분 없이 어떻게 밀착되나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-4-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-4-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>선베일은 별도의 점착제를 사용하지 않습니다.</strong></p>
@@ -902,12 +952,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-5-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-5-panel">
               <span class="pdc-full-faq__text heading-m">왜 점착제를 사용하지 않았나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-5-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-5-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m">일반적인 점착 패치는 제거 과정에서</p>
@@ -921,28 +971,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
-            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-6-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-6-panel">
-              <span class="pdc-full-faq__text heading-m">피부과 시술 후에도 사용할 수 있나요?</span>
-              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-full-faq__panel" id="pdc-full-faq-6-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-6-button">
-            <div class="pdc-full-faq__answer body-m">
-              <p class="body-m">선베일은 자극을 최소화한 무점착 초박막 구조를 기반으로, <br class="sm--hide">민감한 피부 환경에서도 부담을 줄이는 방향으로 설계되었습니다.</p>
-              <p class="body-m">피부과 시술 후에는 자외선 노출과 외부 자극에 더욱 민감해질 수 있기 때문에, <br class="sm--hide">선베일을 피부 보호 가드처럼 사용할 수 있도록 고려했습니다.</p>
-              <p class="body-m">또한, 독일 Dermatest®에서 민감 피부 대상 첩포 시험 및 2주 임상 시험 결과 피부 자극 및 <strong>알레르기 반응이 관찰되지 않았으며 EXCELLENT (매우 우수)</strong> 등급을 받았습니다.</p>
-              <p class="body-m">자극을 최소화한 <strong>무점착·초박막 구조</strong>로 장시간 사용이나 시술 직후 예민해진 피부, 민감 피부에도 <strong>부담 없이 사용</strong>할 수 있습니다.</p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-7-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-7-panel">
               <span class="pdc-full-faq__text heading-m">UPF와 SPF의 차이는 무엇인가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-7-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-7-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>SPF</strong>는 자외선 차단제를 피부에 바른 후, <br class="sm--hide">주로 <strong>UVB로부터 피부를 얼마나 보호하는지를 나타내는 지표</strong>입니다.</p>
@@ -957,13 +991,32 @@
             </div>
           </div>
         </article>
+        <h3 class="pdc-faq-group">
+          <span class="pdc-faq-group__label pdc__eyebrow">03 — HOW TO USE &amp; SAFETY</span>
+        </h3>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
+            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-6-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-6-panel">
+              <span class="pdc-full-faq__text heading-m">피부과 시술 후에도 사용할 수 있나요?</span>
+              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-full-faq__panel" id="pdc-full-faq-6-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-6-button">
+            <div class="pdc-full-faq__answer body-m">
+              <p class="body-m">선베일은 자극을 최소화한 무점착 초박막 구조를 기반으로, <br class="sm--hide">민감한 피부 환경에서도 부담을 줄이는 방향으로 설계되었습니다.</p>
+              <p class="body-m">피부과 시술 후에는 자외선 노출과 외부 자극에 더욱 민감해질 수 있기 때문에, <br class="sm--hide">선베일을 피부 보호 가드처럼 사용할 수 있도록 고려했습니다.</p>
+              <p class="body-m">또한, 독일 Dermatest®에서 민감 피부 대상 첩포 시험 및 2주 임상 시험 결과 피부 자극 및 <strong>알레르기 반응이 관찰되지 않았으며 EXCELLENT (매우 우수)</strong> 등급을 받았습니다.</p>
+              <p class="body-m">자극을 최소화한 <strong>무점착·초박막 구조</strong>로 장시간 사용이나 시술 직후 예민해진 피부, 민감 피부에도 <strong>부담 없이 사용</strong>할 수 있습니다.</p>
+            </div>
+          </div>
+        </article>
+        <article class="pdc-full-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-8-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-8-panel">
               <span class="pdc-full-faq__text heading-m">촉감이 어떤가요? 붙어 있는 게 느껴지나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-8-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-8-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>0.004mm의 두께</strong>로 촉감이 거의 느껴지지 않으며, <br class="sm--hide">시간이 지나면 <strong>붙어 있는 사실조차 잊을 만큼 편안한 착용감</strong>을 구현했습니다.</p>
@@ -971,12 +1024,12 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-9-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-9-panel">
               <span class="pdc-full-faq__text heading-m">부착 후 표정을 지을 때 어색하거나 불편하지 않나요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-9-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-9-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m">웃고 말하는 순간에도 <strong>이질감 없이 자연스럽게 따라 움직이며,</strong> <br class="sm--hide">피부 움직임을 방해하지 않는 <strong>편안한 착용감</strong>을 구현했습니다.</p>
@@ -986,38 +1039,15 @@
           </div>
         </article>
         <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
+          <h4 class="pdc-full-faq__question heading-m">
             <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-10-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-10-panel">
               <span class="pdc-full-faq__text heading-m">거울 없이도 부착 가능한가요?</span>
               <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-full-faq__panel" id="pdc-full-faq-10-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-10-button">
             <div class="pdc-full-faq__answer body-m">
               <p class="body-m"><strong>L/R 방향 구분이 표시된 직관적 디자인</strong>으로 <br class="sm--hide">손끝 감각만으로도 <strong>비교적 쉽게 부착</strong>할 수 있습니다.</p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-full-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-full-faq__question heading-m">
-            <button class="pdc-full-faq__button" type="button" id="pdc-full-faq-11-button" data-pdc-faq-button aria-expanded="false" aria-controls="pdc-full-faq-11-panel">
-              <span class="pdc-full-faq__text heading-m">왜 선베일을 사용해야 하나요?</span>
-              <span class="pdc-full-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-full-faq__panel" id="pdc-full-faq-11-panel" data-pdc-faq-panel hidden aria-labelledby="pdc-full-faq-11-button">
-            <div class="pdc-full-faq__answer body-m">
-              <p class="body-m">눈가 아래·광대 부위는 <strong>자외선 노출이 높으면서도 <br class="sm--hide">피부가 얇고 민감해, 보호가 가장 까다로운 영역입니다.</strong></p>
-              <p class="body-m">또한, <strong>기미·잡티와 잔주름이 쉽게 드러나는 부위</strong>이기 때문에 <br class="sm--hide">보다 섬세한 방식의 보호가 필요합니다.</p>
-              <p class="body-m"><strong>선크림 등 기존 도포형 제형</strong>은 물리적 지워짐 또는 땀 등으로 인해 <strong>덧바르는 과정이 필요하고,</strong> 필름형 패치는 피부를 답답하게 만들고 자극을 줄 수 있습니다.</p>
-              <p class="body-m">선베일은</p>
-              <ul>
-                <li class="body-m"><strong>클린 무점착 밀착 구조</strong>로 피부 자극과 잔류 부담을 최소화하고,</li>
-                <li class="body-m">피부 위에 얹히는 <strong>초박막 나노 섬유 구조</strong>로, 바르지 않아도 자외선이 먼저 차단되는 방식의 보호를 구현합니다.</li>
-                <li class="body-m">동시에, <strong>반건식 듀얼 레이어 설계</strong>를 통해 외부 자극으로부터 흔들린 피부 컨디션을 <strong>보이지 않게 케어하는 것</strong>까지 함께 고려했습니다.</li>
-              </ul>
-              <p class="body-m"><strong>투명하게, 느껴지지 않게.</strong> <br>일상 속 어디서든 부담 없이 이어지는 보호</p>
-              <p class="body-m">선베일은 <br>선케어의 방식을 재정의한 Aesthetic Guard입니다.</p>
             </div>
           </div>
         </article>

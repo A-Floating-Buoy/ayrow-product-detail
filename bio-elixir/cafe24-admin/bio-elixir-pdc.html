@@ -2,8 +2,8 @@
 <!-- 공통: /css/module/product/pdc.css · pdc.js(스킨 product/detail.html이 불러옴) · 제품: pdc-elixir.css(아래 link) · pdc-elixir.js(pdc.js가 불러옴) · CSS · JS 수정 후 ?ver= 와 data-pdc-ver 를 함께 올린다 -->
 <!-- 이미지: 관리자 /web/src/bio-elixir/ 업로드 · HTML에는 CDN 절대경로 · CSS mask는 CDN이 CORS를 막아 data URI -->
 <!-- 원본: bio-elixir-pdp.html 에서 이름을 변환했다(tools/pdc-convert/elixir-pass1.py). 이제 이 파일을 직접 고친다 -->
-<link rel="stylesheet" href="/css/module/product/pdc-elixir.css?ver=20261115000002">
-<div class="pdc pdc--elixir" data-pdc data-pdc-product="elixir" data-pdc-ver="20261115000002" itemscope itemtype="https://schema.org/Product">
+<link rel="stylesheet" href="/css/module/product/pdc-elixir.css?ver=20261201000001">
+<div class="pdc pdc--elixir" data-pdc data-pdc-product="elixir" data-pdc-ver="20261201000001" itemscope itemtype="https://schema.org/Product">
   <h1 class="visually-hidden" itemprop="name">에이로우 바이오 엘릭서</h1>
   <p class="visually-hidden" itemprop="description">에이로우 바이오 엘릭서는 피뿌리풀수 74%를 베이스로 설계해 쉽게 뿌리고, 얇게 쌓고, 필요한 순간 다시 레이어링하는 스킨 롱제비티 컨센트레이트입니다.</p>
 
@@ -21,22 +21,22 @@
     </div>
   </section>
 
-  <!-- 1-1. LAUNCH SPECIAL — 런칭 기간(11.15 – 11.30) 한정 배너. 기간이 끝나면 이 section을 통째로 지운다 · 모양: 공통 블록 pdc-launch(pdc.css) -->
-  <section class="pdc__section pdc__section--full pdc-launch" data-pdc-section="launch">
-    <div class="container container--md">
-      <div class="pdc-launch__inner" data-scroll-reveal data-scroll-direction="none">
-        <p class="pdc-launch__products heading-xl">BIO ELIXIR</p>
-        <h2 class="pdc-launch__title type-display">LAUNCH SPECIAL SALE</h2>
-        <p class="pdc-launch__period body-mega">11.15 - 11.30</p>
-        <div class="pdc-launch__offer">
-          <p class="pdc-launch__rate heading-xxxl">20<span class="pdc-launch__unit">%</span> OFF</p>
-          <p class="pdc-launch__detail body-xl">런칭 기념 10% + 회원 추가 10%</p>
-        </div>
-        <div class="pdc-launch__extra">
-          <img class="pdc-launch__icon" src="https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set/kit-launch-icon.svg" alt="" width="43" height="63" loading="eager">
-          <p class="pdc-launch__detail body-xl">카카오톡 채널 친구 3,000원 쿠폰</p>
-          <p class="pdc-launch__note body-l">신규 · 기존 회원 동일 혜택</p>
-        </div>
+  <!-- 1-1. DECEMBER REWARD — 12월 포토 후기 리워드(12.01 – 12.31) 한정 배너 · 런칭 배너 자리를 이어받음(2026-12-01 Figma 6341:2). 기간이 끝나면 이 section을 통째로 지운다 · 모양: 공통 블록 pdc-reward(pdc.css) -->
+  <section class="pdc__section pdc__section--full pdc-reward" data-pdc-section="reward">
+    <div class="pdc-reward__panel">
+      <div class="pdc-reward__panel-inner" data-scroll-reveal data-scroll-direction="none">
+        <p class="pdc-reward__label heading-xl">DECEMBER REWARD</p>
+        <p class="pdc-reward__amount type-display">5,000원</p>
+        <p class="pdc-reward__type heading-xl">포토 후기 적립금</p>
+        <p class="pdc-reward__period heading-xl">12.01 - 12.31</p>
+      </div>
+    </div>
+    <div class="pdc-reward__body">
+      <div class="pdc-reward__body-inner" data-scroll-reveal data-scroll-direction="none">
+        <p class="pdc-reward__eyebrow heading-xl">AYROW PHOTO REVIEW</p>
+        <h2 class="pdc-reward__title type-display">사진 한 장으로 남기는<br>나만의 에이로우.</h2>
+        <p class="pdc-reward__lead body-xxl">구매하신 제품의 포토 후기를 작성해 주세요.</p>
+        <p class="pdc-reward__note body-xxl">작성 고객 중 추첨을 통해 적립금 5,000원 지급</p>
       </div>
     </div>
   </section>
@@ -698,13 +698,16 @@
         <h2 class="pdc-faq__title heading-xxxl">FAQ</h2>
       </header>
       <div class="pdc-faq__list" data-pdc-faq>
+        <h3 class="pdc-faq-group">
+          <span class="pdc-faq-group__label pdc__eyebrow">01 — CONCEPT</span>
+        </h3>
         <article class="pdc-faq__item is-open" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">바이오 엘릭서는 미스트인가요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">분사해서 사용하지만, <strong>피부에 수분을 더하는 일반적인 미스트와는 사용 목적이 다릅니다.</strong></p>
@@ -713,13 +716,66 @@
             </div>
           </div>
         </article>
+        <h3 class="pdc-faq-group">
+          <span class="pdc-faq-group__label pdc__eyebrow">02 — SCIENCE &amp; PROOF</span>
+        </h3>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
+            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
+              <span class="pdc-faq__text heading-m">피뿌리풀(Stellera)은 무엇이며, 왜 사용하였나요?</span>
+              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
+            <div class="pdc-faq__answer body-m">
+              <p class="body-m"><strong>오랜 역사를 지닌 약용식물, 바이오 피부과학이 다시 주목한 피뿌리풀.</strong></p>
+              <p class="body-m">피뿌리풀(Stellera)은 몽골의 척박한 초원에서 자라는 강인한 생명력의 약용식물로, 뿌리가 핏빛을 띤다고 하여 붙여진 이름입니다. 몽골에서는 예로부터 상처를 돌보는 데 사용해 온 식물이기도 합니다.</p>
+              <p class="body-m">피뿌리풀의 과학적 가치는 한국과학기술연구원(KIST)의 연구를 통해 재조명되었으며, 항산화, 콜라겐 합성, 주름 유발 효소 억제 등 피부노화와 관련된 다양한 생리활성이 연구되고 있습니다.</p>
+              <p class="body-m">AYROW가 피뿌리풀에 주목한 이유도 여기에 있습니다. 단순한 피부 진정을 넘어, 피부노화를 다각도로 관리할 수 있는 원료로서의 가능성 때문입니다.</p>
+              <p class="body-m">AYROW는 피뿌리풀 고유의 세포 수분과 유효성분을 두 단계의 추출 공법으로 각각 얻어내어, 바이오 엘릭서에 피뿌리풀수 74%와 피뿌리풀추출물 4%, 총 78%의 피뿌리풀 유래 원료를 담았습니다.</p>
+              <p class="body-m">이것이 약용식물의 잠재력을 스킨 롱제비티 솔루션으로 재해석한 AYROW의 독자적인 원료 설계, <strong>STECHA<span class="pdc__tm">™</span></strong>입니다.</p>
+              <p class="pdc__note body-xs">* 상기 생리활성에 관한 내용은 원료적 특성에 한합니다.</p>
+            </div>
+          </div>
+        </article>
+        <article class="pdc-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-faq__question heading-m">
+            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
+              <span class="pdc-faq__text heading-m">피뿌리풀수 74%와 피뿌리풀추출물 4%는 무엇이 다른가요?</span>
+              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
+            <div class="pdc-faq__answer body-m">
+              <p class="body-m"><strong>피뿌리풀수는 포뮬러의 바탕을 이루는 Botanical Water(식물 세포수)이고,<br class="sm--hide"> 피뿌리풀추출물은 피뿌리풀에서 추출한 액티브 원료입니다.</strong></p>
+              <p class="body-m">74%와 4%는 각각의 원료가 처방에 투입된 함량을 기준으로 한 수치입니다.</p>
+            </div>
+          </div>
+        </article>
+        <article class="pdc-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-faq__question heading-m">
+            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
+              <span class="pdc-faq__text heading-m">Reverse AG Code<span class="pdc-tm">™</span>는 무엇인가요?</span>
+              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
+            </button>
+          </h4>
+          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
+            <div class="pdc-faq__answer body-m">
+              <p class="body-m"><strong>Reverse AG Code<span class="pdc-tm">™</span>는 장수과학(Longevity Science)에서 영감을 받아 설계한 AYROW의 독자적인 Science Platform입니다.</strong></p>
+              <p class="body-m">NMN, Resveratrol, Pterostilbene을 비롯한 성분 연구와 자체 기술을 바탕으로 하며,<br class="sm--hide"> 자세한 연구 배경은 <a class="pdc-link" href="https://www.ayrow.co/reverse-ag-code/index.html">Reverse AG Code<span class="pdc-tm">™</span> 페이지</a>에서 확인하실 수 있습니다.</p>
+            </div>
+          </div>
+        </article>
+        <h3 class="pdc-faq-group">
+          <span class="pdc-faq-group__label pdc__eyebrow">03 — HOW TO USE &amp; SAFETY</span>
+        </h3>
+        <article class="pdc-faq__item" data-pdc-faq-item>
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">스킨케어 어느 단계에서 사용하나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">세안 후 <strong>첫 단계에 사용하면 피부 컨디션을 정돈해 다음 스킨케어를 편안하게 이어갈 수 있습니다.</strong></p>
@@ -728,12 +784,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">메이크업 위에도 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">네. <strong>메이크업 전후 모두 사용할 수 있습니다.</strong></p>
@@ -742,12 +798,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">하루에 몇 번 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">정해진 사용 횟수 없이 피부가 필요로 할 때마다 사용할 수 있습니다.</p>
@@ -757,12 +813,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">민감성 피부도 사용할 수 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">네, 민감성 피부도 사용하실 수 있습니다.</p>
@@ -772,12 +828,12 @@
           </div>
         </article>
         <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
+          <h4 class="pdc-faq__question heading-m">
             <button class="pdc-faq__button" type="button" data-pdc-faq-button>
               <span class="pdc-faq__text heading-m">향이 첨가되어 있나요?</span>
               <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
             </button>
-          </h3>
+          </h4>
           <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
             <div class="pdc-faq__answer body-m">
               <p class="body-m">매일 여러 번 레이어링하는 제품인 만큼, 향에 대한 부담을 덜고 스킨케어 자체에 집중하기 위해 별도의 향료를 더하지 않았습니다.</p>
@@ -785,37 +841,88 @@
             </div>
           </div>
         </article>
-        <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
-            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
-              <span class="pdc-faq__text heading-m">피뿌리풀수 74%와 피뿌리풀추출물 4%는 무엇이 다른가요?</span>
-              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
-            <div class="pdc-faq__answer body-m">
-              <p class="body-m"><strong>피뿌리풀수는 포뮬러의 바탕을 이루는 Botanical Water(식물 세포수)이고,<br class="sm--hide"> 피뿌리풀추출물은 피뿌리풀에서 추출한 액티브 원료입니다.</strong></p>
-              <p class="body-m">74%와 4%는 각각의 원료가 처방에 투입된 함량을 기준으로 한 수치입니다.</p>
-            </div>
-          </div>
-        </article>
-        <article class="pdc-faq__item" data-pdc-faq-item>
-          <h3 class="pdc-faq__question heading-m">
-            <button class="pdc-faq__button" type="button" data-pdc-faq-button>
-              <span class="pdc-faq__text heading-m">Reverse AG Code<span class="pdc-tm">™</span>는 무엇인가요?</span>
-              <span class="pdc-faq__icon heading-m" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="pdc-faq__panel" data-pdc-faq-panel hidden>
-            <div class="pdc-faq__answer body-m">
-              <p class="body-m"><strong>Reverse AG Code<span class="pdc-tm">™</span>는 장수과학(Longevity Science)에서 영감을 받아 설계한 AYROW의 독자적인 Science Platform입니다.</strong></p>
-              <p class="body-m">NMN, Resveratrol, Pterostilbene을 비롯한 성분 연구와 자체 기술을 바탕으로 하며,<br class="sm--hide"> 자세한 연구 배경은 <a class="pdc-link" href="https://www.ayrow.co/reverse-ag-code/index.html">Reverse AG Code<span class="pdc-tm">™</span> 페이지</a>에서 확인하실 수 있습니다.</p>
-            </div>
-          </div>
-        </article>
       </div>
     </div>
   </section>
-
-
+  <script type="application/ld+json" data-pdc-faq-jsonld>
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://ayrow.co/#bio-elixir-faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "바이오 엘릭서는 미스트인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "분사해서 사용하지만, 피부에 수분을 더하는 일반적인 미스트와는 사용 목적이 다릅니다. 바이오 엘릭서는 분사 방식의 편의성과 컨센트레이트의 스킨케어 가치를 결합해 피부 관리가 필요한 순간 언제든 사용할 수 있도록 설계한 페이스 컨센트레이트입니다. 스킨케어 단계에서는 물론, 메이크업 전후나 피부 컨디션이 떨어지는 순간에도 간편하게 분사해 일상 속에서 고기능 스킨케어를 이어갈 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "피뿌리풀(Stellera)은 무엇이며, 왜 사용하였나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "오랜 역사를 지닌 약용식물, 바이오 피부과학이 다시 주목한 피뿌리풀. 피뿌리풀(Stellera)은 몽골의 척박한 초원에서 자라는 강인한 생명력의 약용식물로, 뿌리가 핏빛을 띤다고 하여 붙여진 이름입니다. 몽골에서는 예로부터 상처를 돌보는 데 사용해 온 식물이기도 합니다. 피뿌리풀의 과학적 가치는 한국과학기술연구원(KIST)의 연구를 통해 재조명되었으며, 항산화, 콜라겐 합성, 주름 유발 효소 억제 등 피부노화와 관련된 다양한 생리활성이 연구되고 있습니다. AYROW가 피뿌리풀에 주목한 이유도 여기에 있습니다. 단순한 피부 진정을 넘어, 피부노화를 다각도로 관리할 수 있는 원료로서의 가능성 때문입니다. AYROW는 피뿌리풀 고유의 세포 수분과 유효성분을 두 단계의 추출 공법으로 각각 얻어내어, 바이오 엘릭서에 피뿌리풀수 74%와 피뿌리풀추출물 4%, 총 78%의 피뿌리풀 유래 원료를 담았습니다. 이것이 약용식물의 잠재력을 스킨 롱제비티 솔루션으로 재해석한 AYROW의 독자적인 원료 설계, STECHA™입니다. * 상기 생리활성에 관한 내용은 원료적 특성에 한합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "피뿌리풀수 74%와 피뿌리풀추출물 4%는 무엇이 다른가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "피뿌리풀수는 포뮬러의 바탕을 이루는 Botanical Water(식물 세포수)이고, 피뿌리풀추출물은 피뿌리풀에서 추출한 액티브 원료입니다. 74%와 4%는 각각의 원료가 처방에 투입된 함량을 기준으로 한 수치입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Reverse AG Code™는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reverse AG Code™는 장수과학(Longevity Science)에서 영감을 받아 설계한 AYROW의 독자적인 Science Platform입니다. NMN, Resveratrol, Pterostilbene을 비롯한 성분 연구와 자체 기술을 바탕으로 하며, 자세한 연구 배경은 Reverse AG Code™ 페이지에서 확인하실 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "스킨케어 어느 단계에서 사용하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "세안 후 첫 단계에 사용하면 피부 컨디션을 정돈해 다음 스킨케어를 편안하게 이어갈 수 있습니다. 피부 상태에 따라 집중적인 스킨케어가 필요하거나 피부 컨디션의 변화가 느껴지는 순간에도 덧뿌려 사용할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "메이크업 위에도 사용할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 메이크업 전후 모두 사용할 수 있습니다. 충분한 거리를 두고 얼굴 전체에 고르게 분사한 뒤 자연스럽게 밀착되도록 기다려 주세요. 메이크업 위에서는 한 번에 많은 양을 사용하기보다 얇게 분사하고 필요한 만큼 레이어링하는 것을 권장합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "하루에 몇 번 사용할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "정해진 사용 횟수 없이 피부가 필요로 할 때마다 사용할 수 있습니다. 아침과 저녁의 기본 스킨케어는 물론, 낮 동안 건조함이나 피부 컨디션 변화가 느껴질 때 수시로 덧사용해 보세요. 가볍게, 필요한 순간 반복하는 것이 바이오 엘릭서의 사용법입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "민감성 피부도 사용할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 민감성 피부도 사용하실 수 있습니다. 민감성 피부를 가진 성인 남녀 31명을 대상으로 한 피부 일차자극 시험에서 피부자극지수 0.00으로 비(무)자극성 판정을 받았으며, 민감성 피부에 사용 적합한 것으로 평가되었습니다. 다만 피부 컨디션에는 개인차가 있으므로, 유난히 예민한 날에는 작은 부위에 먼저 사용해 보시는 것을 권장합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "향이 첨가되어 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "매일 여러 번 레이어링하는 제품인 만큼, 향에 대한 부담을 덜고 스킨케어 자체에 집중하기 위해 별도의 향료를 더하지 않았습니다. 사용 중 은은하게 느껴지는 향은 포뮬러에 담긴 원료 고유의 향입니다."
+        }
+      }
+    ]
+  }
+  </script>
 </div>

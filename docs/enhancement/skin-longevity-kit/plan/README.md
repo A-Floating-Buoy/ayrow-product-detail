@@ -9,6 +9,7 @@ Notion 내보내기 원문은 내용을 고치지 않고, 폴더 이름이 바�
 | 02 | 2026-11-17 | 키트 상세 수정사항 | [02-revisions-2026-11-17/plan.md](02-revisions-2026-11-17/plan.md) |
 | 03 | 2026-11-25 | 임상 섹션 개편 ver 1.2(Clinical Section Renewal) | [03-clinical-renewal-v1.2-2026-11-25/plan.md](03-clinical-renewal-v1.2-2026-11-25/plan.md) |
 | 04 | 2026-11-26 | 임상 개편 ver 1.2 수정사항 · 레디 키트 FAQ 개편 | [04-clinical-renewal-v1.2-revisions-2026-11-26/brief.md](04-clinical-renewal-v1.2-revisions-2026-11-26/brief.md) — 정리 + 원문 |
+| 05 | 2026-12-01 | 임상 비교 사진 새 원본(무도포 · 사용 합친 한 장 — 적용 보류) · 12월 포토 리뷰 배너(Figma 6341:2) | [05-clinical-photo-banner-2026-12-01/img/](05-clinical-photo-banner-2026-12-01/img/) |
 
 ## source/ — 공통 원본 (git에 올리지 않음)
 
