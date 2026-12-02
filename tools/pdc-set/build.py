@@ -14,7 +14,7 @@ Run:  python3 tools/pdc-set/build.py [--variant=b] [--full] [--no-banner] [--out
 
 구성 (2026-11-14 — docs/enhancement/skin-longevity-kit/brief.md)
   1 KIT HERO · 2 TWO FORMS      sections/concept.html (1은 2026-11-26 Figma Hero로 바꿈 — 이전 KIT CONCEPT)
-    DECEMBER REWARD             sections/reward.html (12월 포토 후기 리워드 — 1과 2 사이 · 2026-12-01. 이전 런칭 배너 sections/launch.html은 남김)
+    DECEMBER REWARD             sections/reward.html (12월 포토 후기 리워드 — 2 다음 · 포토 리뷰 앞 · 2026-12-01. 이전 런칭 배너 sections/launch.html은 남김)
   3 CLINICAL PROOF              sections/clinical.html
   4 엘릭서      hero(구간 표지) · concentrate(2026-11-15에 되살림) · clinical · origin · botanical · ltve · harmony
   5 선베일      hero(구간 표지) · film-membrane · film-membrane-standard · how-it-works · how-it-bonds ·
@@ -39,7 +39,7 @@ from faq_jsonld import faq_jsonld  # noqa: E402
 
 PLANNING = Path(__file__).resolve().parent.parent.parent
 flags = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[1:] if a.startswith("--"))
-VER = flags.get("ver", "20261201000001")
+VER = flags.get("ver", "20261201000002")
 FULL = "full" in flags
 IMG = "https://ecimg.cafe24img.com/pg2475b11771033004/ayrow/web/src/set"
 SECTIONS = Path(__file__).resolve().parent / "sections"
@@ -160,7 +160,7 @@ head = f"""<!-- SKIN LONGEVITY READY KIT 상세 — tools/pdc-set/build.py로 �
 <link rel="stylesheet" href="/css/module/product/pdc-set.css?ver={VER}">
 <div class="pdc pdc--set" data-pdc data-pdc-product="elixir sun-veil set" data-pdc-ver="{VER}">
 """
-# 기간 한정 배너는 01 KIT HERO 아래 · 02 TWO FORMS 위에 놓는다(2026-11-15 런칭 → 2026-12-01 12월 리워드)
+# 기간 한정 배너: 2026-11-15 런칭은 01 KIT HERO 아래 → 2026-12-01 12월 리워드는 02 TWO FORMS 다음(포토 리뷰 앞)
 concept, forms = part("concept.html").split("  <!-- 02. TWO FORMS -->\n")
 launch = "" if {"no-banner", "no-launch"} & set(flags) else part("reward.html") + "\n"
 
@@ -170,7 +170,7 @@ def bare(html):
     return re.sub(r"[ \t]*<!--.*?-->[ \t]*\n?", "", html, flags=re.S)
 
 
-body = bare(concept) + bare(launch) + "  <!-- 02. TWO FORMS -->\n" + bare(forms) + "".join("\n  <!-- %s -->\n%s" % (label, bare("".join(parts))) for label, parts in chapters)
+body = bare(concept) + "  <!-- 02. TWO FORMS -->\n" + bare(forms) + bare(launch) + "".join("\n  <!-- %s -->\n%s" % (label, bare("".join(parts))) for label, parts in chapters)
 OUT.parent.mkdir(parents=True, exist_ok=True)
 body += faq_jsonld(part("faq-kit.html"), "https://ayrow.co/#skin-longevity-ready-kit-faq")
 OUT.write_text(head + body + "</div>\n", encoding="utf-8")
