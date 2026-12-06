@@ -22,7 +22,7 @@ python3 tools/naver-elixir/compare.py 3   # 3번: 서식 HTML → 같은 방법
 
 - 1 반응형: Hero는 코드 안 `<video>`(Vimeo 주소)라 따로 할 일 없음. 모바일은 네이버가 축소 미리보기를 먼저 보여 줘 「원본보기」를 눌러야 제대로 보인다 — 비교할 때 이 상태 그대로 본다.
 - 2 SE ONE 기본 서식: 맨 위 Hero 자리(01-hero.jpg)를 지우고 에디터 「동영상」으로 `../video/01-hero-loop.mp4`를 올린다.
-- 3 하이브리드: 맨 위에 Hero가 두 장 — 정지판(00-hero-still.jpg, 108KB) 위 · GIF(00-hero.gif, 19MB) 아래. 비교할 때 쓸 것 하나만 남기고 지운다.
+- 3 하이브리드: Hero는 GIF(00-hero.gif, 19MB) 한 장으로 확정(2026-12-07) — 따로 할 일 없음.
 
 ## 비교할 때 볼 것
 

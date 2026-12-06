@@ -6,9 +6,12 @@
   · 조각마다 대체텍스트 = 그 높이에 있는 글 · 이미지 alt를 위에서 아래 순서로 이어 붙임
   · 결과: bio-elixir/naver/images/se-one/design/NN.jpg|gif · design/alts.json
           bio-elixir/naver/se-one-design.html = Hero GIF(00-hero.gif) + 조각(alt) + se-one-design-text.html(검색 · AI용 글 · FAQ)
+  · 리뷰 구간(2026-12-07): CONCENTRATE 소개 글 다음 · 「One Formula, Three Timepoints」 앞에 제목 + 리뷰 캡처
+          그 사이가 한 조각(03)에 들어 있어 흰 띠에서 둘로 나눈다(03 · 03b) — write_html이 매번 확인
 
 실행: python3 tools/naver-elixir/se-design.py <1단계 작업 폴더>
       python3 tools/naver-elixir/se-design.py --html   이미지 그대로, html만 다시
+      python3 tools/naver-elixir/se-design.py --reviews  리뷰 이미지(images/reviews → design/r00~)를 다시 만들고 html도 다시
 """
 import html
 import json
@@ -44,6 +47,10 @@ def load_full(work, L):
 
 
 def main():
+    if sys.argv[1] == '--reviews':
+        make_reviews()
+        write_html(json.load(open(os.path.join(OUT, 'alts.json'), encoding='utf-8')))
+        return
     if sys.argv[1] == '--html':  # 이미지는 그대로 두고 se-one-design.html만 다시(텍스트 블록 · Hero 수정 뒤)
         write_html(json.load(open(os.path.join(OUT, 'alts.json'), encoding='utf-8')))
         return
@@ -256,12 +263,123 @@ HEAD = '''<!DOCTYPE html>
 '''
 
 
+REVIEW_SRC = os.path.join(NAVER, 'images/reviews/larger-text')  # 2026-12-07 글자 키운 캡처로 교체(모바일 가독성) — 처음 캡처는 images/reviews/
+REVIEW_TRIM_TOP = 0  # 맨 위 2줄 연회색 선 = 리뷰 사이 경계선(사용자가 일부러 넣어 캡처, 2026-12-07) — 자르지 않음
+REVIEW_TITLE = ('REVIEW', '실제 사용 후기')
+CLINICAL_HEAD = 'One Formula, Three Timepoints'  # 리뷰는 이 글로 시작하는 조각 바로 앞
+# 리뷰 캡처(자사몰 리뷰, 사용자 캡처 2026-12-07) — 순서대로. alt는 캡처 오른쪽 정보 + 첫 문장
+REVIEWS = [
+    ('ayrow-bio-elixir-review-01.png', '별점 5점 · 복합성 · 30대 — 리뷰 진짜 안쓰는데 이건 꼭 남겨야할 것 같아서 남겨요! 쓰면 쓸 수록 피부 컨디션이 말도 안되게 좋아지고 어려지는 느낌을 받았고'),
+    ('ayrow-bio-elixir-review-02.png', '별점 5점 · 복합성 · 40대 이상 · 민감성 — 너무 애정하게 된 제품. 일단 속건조 잡아주는 게 정말 최고입니다'),
+    ('ayrow-bio-elixir-review-03.png', '재구매 · 별점 5점 · 복합성 · 40대 이상 · 민감성 — 벌써 재재구매중입니다. 얼굴이 광이나고 촉촉해요'),
+    ('ayrow-bio-elixir-review-04.png', '별점 5점 · 복합성 · 30대 · 각질 — 시간지나면 고영양 크림바른것 처럼 피부가 속이 촉촉하고 피부결이 부드러워져요'),
+    ('ayrow-bio-elixir-review-05.png', '재구매 · 별점 5점 · 건성 · 40대 이상 — 촉촉함이 오래 지속되고 끈적이지 않으면서 부드러운 촉촉함이에요'),
+    ('ayrow-bio-elixir-review-06.png', '별점 5점 · 건성 · 30대 · 민감성 — 레이어링하고나면 건조함 없고 완전 스킨케어 다 한거처럼 쫀쫀해져요'),
+]
+
+
+# 리뷰 사진 속 얼굴 흐림(2026-12-07): 파일 → [(사진 칸 x0, y0, x1, y1), (흐릴 곳 x0, y0, x1, y1)] — 캡처 원본(1680) 좌표
+#   눈썹~눈 밑 띠만, 가장자리를 부드럽게(검은 띠 · 모자이크는 쓰지 않음). 피부 광 · 결이 보이는 볼 · 코는 남김
+#   좌표는 REVIEW_SRC 캡처 기준(자르기 전) — 글자 키운 캡처에서 사진 칸이 348px 아래로(픽셀 대조로 확인)
+FACE_BLUR = {
+    'ayrow-bio-elixir-review-04.png': [((376, 1144, 696, 1464), (498, 1180, 696, 1278))],
+}
+FACE_BLUR_RADIUS = 9   # 흐림 세기(px, 사진 칸 320px 기준)
+FACE_BLUR_FEATHER = 8  # 경계 부드럽게
+
+
+def blur_faces(im, name):
+    from PIL import ImageFilter
+    for box, area in FACE_BLUR.get(name, []):
+        tile = im.crop(box)  # 사진 칸 안에서만 흐림 — 칸 밖 흰 바탕이 번져 들어오지 않게
+        blurred = tile.filter(ImageFilter.GaussianBlur(FACE_BLUR_RADIUS))
+        mask = Image.new('L', tile.size, 0)
+        x0, y0, x1, y1 = (area[0] - box[0], area[1] - box[1], area[2] - box[0], area[3] - box[1])
+        ImageDraw.Draw(mask).rounded_rectangle((x0, y0, x1, y1), radius=(y1 - y0) // 2, fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(FACE_BLUR_FEATHER))
+        im.paste(Image.composite(blurred, tile, mask), box[:2])
+    return im
+
+
+def save_jpg(im, path):
+    # 글자 캡처라 색 번짐이 없게 4:4:4 · 높은 품질
+    im.convert('RGB').save(path, 'JPEG', quality=90, subsampling=0, optimize=True)
+
+
+def make_reviews():
+    # 제목(r00) + 캡처(r01~): 폭을 조각과 같은 1720으로(양옆 흰 여백 덧댐 — 캡처는 1680, 줄이거나 늘리지 않음)
+    W = 1720
+    tmp = os.path.join(tempfile.mkdtemp(), 'title.png')
+    subprocess.run(['node', os.path.join(ROOT, 'tools/naver-elixir/se-review-title.mjs'), tmp, *REVIEW_TITLE], check=True)
+    ims = [Image.open(tmp)] + [blur_faces(Image.open(os.path.join(REVIEW_SRC, f)).convert('RGB'), f) for f, _ in REVIEWS]
+    for k, im in enumerate(ims):
+        im = im.convert('RGB')
+        if k > 0 and REVIEW_TRIM_TOP:
+            im = im.crop((0, REVIEW_TRIM_TOP, im.width, im.height))
+        if im.width > W:
+            im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+        canvas = Image.new('RGB', (W, im.height), 'white')
+        canvas.paste(im, ((W - im.width) // 2, 0))
+        path = os.path.join(OUT, f'r{k:02d}.jpg')
+        save_jpg(canvas, path)
+        print(f'r{k:02d}.jpg  {canvas.width}×{canvas.height}  {os.path.getsize(path) / 1e6:.2f}MB')
+
+
+def split_for_reviews(result):
+    # 리뷰 자리(CONCENTRATE 소개 글 ↔ One Formula 사이)가 조각 하나 안이면 가장 긴 흰 띠 가운데에서 둘로 나눈다. 이미 나눴으면 그대로
+    for i, r in enumerate(result):
+        alt = r['alt']
+        if alt.startswith(CLINICAL_HEAD):
+            return result
+        k = alt.find(CLINICAL_HEAD)
+        if k <= 0:
+            continue
+        path = os.path.join(NAVER, 'images/se-one', r['file'])
+        im = Image.open(path).convert('RGB')
+        white = np.asarray(im).min(axis=(1, 2)) >= WHITE
+        best, run, start = (0, 0), 0, 0
+        for y, w in enumerate(white):
+            if w:
+                if run == 0:
+                    start = y
+                run += 1
+                if run > best[1]:
+                    best = (start, run)
+            else:
+                run = 0
+        cut = best[0] + best[1] // 2
+        stem, ext = os.path.splitext(r['file'])
+        top, bottom = dict(r), dict(r)
+        top['alt'], bottom['alt'] = alt[:k].strip(), alt[k:].strip()
+        bottom['file'] = stem + 'b' + ext
+        scale = im.height / r['h']
+        top['h'], bottom['h'] = cut / scale, (im.height - cut) / scale
+        bottom['y'] = r['y'] + top['h']
+        save_jpg(im.crop((0, 0, im.width, cut)), path)
+        save_jpg(im.crop((0, cut, im.width, im.height)), os.path.join(NAVER, 'images/se-one', bottom['file']))
+        top['bytes'] = os.path.getsize(path)
+        bottom['bytes'] = os.path.getsize(os.path.join(NAVER, 'images/se-one', bottom['file']))
+        result = result[:i] + [top, bottom] + result[i + 1:]
+        json.dump(result, open(os.path.join(OUT, 'alts.json'), 'w'), ensure_ascii=False, indent=1)
+        print(f'나눔: {r["file"]} → {top["file"]}(위 {cut}px) · {bottom["file"]}(아래 {im.height - cut}px)')
+        return result
+    return result
+
+
 def write_html(result):
     img = '<p style="text-align:center;"><img src="images/{}" alt="{}"></p>'
-    # Hero 두 가지를 다 넣음(2026-12-04): 정지판(108KB) 위 · GIF(19MB) 아래 — 에디터에서 쓸 것 하나만 남기고 지운다
-    body = [img.format('se-one/design/00-hero-still.jpg', html.escape(HERO_ALT)),
-            img.format('se-one/design/00-hero.gif', html.escape(HERO_ALT))]
-    body += [img.format('se-one/' + r['file'], html.escape(r['alt'])) for r in result]
+    result = split_for_reviews(result)
+    # Hero는 GIF로 확정(2026-12-07) — 정지판(00-hero-still.jpg)은 뺌
+    body = [img.format('se-one/design/00-hero.gif', html.escape(HERO_ALT))]
+    reviews = []
+    if os.path.exists(os.path.join(OUT, 'r00.jpg')):
+        reviews = [img.format('se-one/design/r00.jpg', html.escape(' · '.join(REVIEW_TITLE)))]
+        reviews += [img.format(f'se-one/design/r{k:02d}.jpg', html.escape('바이오 엘릭서 구매 리뷰 — ' + a))
+                    for k, (_, a) in enumerate(REVIEWS, 1)]
+    for r in result:
+        if r['alt'].startswith(CLINICAL_HEAD):
+            body += reviews
+        body.append(img.format('se-one/' + r['file'], html.escape(r['alt'])))
     text = open(os.path.join(NAVER, 'se-one-design-text.html'), encoding='utf-8').read()
     out = HEAD + '\n'.join(body) + '\n<p><br></p>\n<p><br></p>\n<p><br></p>\n\n' + text + '\n</div>\n</body>\n</html>\n'
     path = os.path.join(NAVER, 'se-one-design.html')
