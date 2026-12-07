@@ -40,7 +40,7 @@ body{margin:0;background:#fff;}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .stars{display:flex;gap:1px;flex:none;}
 .tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;}
-.tag{font-size:13px;line-height:1;font-weight:700;color:#14161A;background:#E7E8E8;border-radius:4px;padding:5px 6px 4px;white-space:nowrap;}
+.tag{font-size:13px;line-height:1;font-weight:400;color:#474B52;background:#F0F1F1;border-radius:4px;padding:5px 6px 4px;white-space:nowrap;}
 .who{margin-top:9px;font-size:15px;line-height:1.4;}
 .who b{font-weight:700;color:#14161A;}
 .who span{color:#A1A7B3;font-weight:400;}

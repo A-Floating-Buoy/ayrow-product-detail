@@ -21,44 +21,39 @@ sec-origin.jpg	https://shop-phinf.pstatic.net/20261204_300/1796352670057Mu0iR_JP
 sec-ltve.jpg	https://shop-phinf.pstatic.net/20261204_54/1796352670516CJcUK_JPEG/sec-ltve.jpg
 sec-ritual.jpg	https://shop-phinf.pstatic.net/20261204_222/1796352670320Hxk6X_JPEG/sec-ritual.jpg
 # 디자인 우선판 조각(se-design.py, 2026-12-04) — 올린 뒤 주소 채우기
-design/00-hero-still.jpg	https://shop-phinf.pstatic.net/20261207_146/17965749922857g151_JPEG/00-hero-still.jpg
-design/00-hero.gif	https://shop-phinf.pstatic.net/20261207_191/1796574995279sWPuw_GIF/00-hero.gif
-design/01.jpg	https://shop-phinf.pstatic.net/20261207_300/1796574992302SX1PP_JPEG/01.jpg
-design/02.gif	https://shop-phinf.pstatic.net/20261207_250/17965749923516ELX9_GIF/02.gif
+design/00-hero-still.jpg	https://shop-phinf.pstatic.net/20261207_277/17966257021346KJg7_JPEG/00-hero-still.jpg
+design/00-hero.gif	https://shop-phinf.pstatic.net/20261207_169/17966257091212h8gV_GIF/00-hero.gif
+design/01.jpg	https://shop-phinf.pstatic.net/20261207_85/179662570252557wPd_JPEG/01.jpg
+design/02.gif	https://shop-phinf.pstatic.net/20261207_2/17966257031550sGjN_GIF/02.gif
 # 2026-12-07 03.jpg를 리뷰 자리에서 둘로 나눔(03 · 03b) — 2026-12-07 design 33장 전부 다시 올림(verify-urls 통과). 예전 주소: https://shop-phinf.pstatic.net/20261204_150/1796350844812vNTNB_JPEG/03.jpg
-design/03.jpg	https://shop-phinf.pstatic.net/20261207_17/1796574992277kpJGf_JPEG/03.jpg
-design/03b.jpg	https://shop-phinf.pstatic.net/20261207_38/17965749922952GVeY_JPEG/03b.jpg
+design/03.jpg	https://shop-phinf.pstatic.net/20261207_123/1796625703116JEzA7_JPEG/03.jpg
+design/03b.jpg	https://shop-phinf.pstatic.net/20261207_281/1796625703322O4yFe_JPEG/03b.jpg
 # 리뷰 구간(se-design.py --reviews, 2026-12-07) — 제목 r00 · 캡처 r01~r06
-design/r00.jpg	https://shop-phinf.pstatic.net/20261207_206/1796574994103ms3AP_JPEG/r00.jpg
-# design/r01.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_253/1796574994097YxRQa_JPEG/r01.jpg
-design/r01.jpg	
-# design/r02.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_90/1796574994249LEEoR_JPEG/r02.jpg
-design/r02.jpg	
-# design/r03.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_107/1796574994373IoYWs_JPEG/r03.jpg
-design/r03.jpg	
-# design/r04.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_230/17965749946666rU2o_JPEG/r04.jpg
-design/r04.jpg	
-# design/r05.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_147/1796574994474M3ENG_JPEG/r05.jpg
-design/r05.jpg	
-# design/r06.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_139/17965749945419tXHP_JPEG/r06.jpg
-design/r06.jpg	
-design/04.gif	https://shop-phinf.pstatic.net/20261207_51/1796574992620852fn_GIF/04.gif
-design/05.gif	https://shop-phinf.pstatic.net/20261207_67/17965749929682TDWk_GIF/05.gif
-design/06.gif	https://shop-phinf.pstatic.net/20261207_299/1796574992839e8CKJ_GIF/06.gif
-design/07.jpg	https://shop-phinf.pstatic.net/20261207_250/1796574992682DqdRh_JPEG/07.jpg
-design/08.gif	https://shop-phinf.pstatic.net/20261207_194/17965749928493TiTE_GIF/08.gif
-design/09.jpg	https://shop-phinf.pstatic.net/20261207_19/17965749928144Rh1E_JPEG/09.jpg
-design/10.gif	https://shop-phinf.pstatic.net/20261207_296/1796574993084MR0Xr_GIF/10.gif
-design/11.gif	https://shop-phinf.pstatic.net/20261207_119/1796574993170igUzJ_GIF/11.gif
-design/12.gif	https://shop-phinf.pstatic.net/20261207_104/1796574993272mwuzn_GIF/12.gif
-design/13.gif	https://shop-phinf.pstatic.net/20261207_35/1796574993358iBuJO_GIF/13.gif
-design/14.jpg	https://shop-phinf.pstatic.net/20261207_19/1796574993351vhtJm_JPEG/14.jpg
-design/15.jpg	https://shop-phinf.pstatic.net/20261207_251/1796574993353ulbkL_JPEG/15.jpg
-design/16.jpg	https://shop-phinf.pstatic.net/20261207_225/1796574993333FtJ3a_JPEG/16.jpg
-design/17.gif	https://shop-phinf.pstatic.net/20261207_239/1796574994756WOpXd_GIF/17.gif
-design/18.jpg	https://shop-phinf.pstatic.net/20261207_169/1796574993433sXuJD_JPEG/18.jpg
-design/19.jpg	https://shop-phinf.pstatic.net/20261207_186/1796574993694r0lsm_JPEG/19.jpg
-design/20.jpg	https://shop-phinf.pstatic.net/20261207_126/1796574993526yucN4_JPEG/20.jpg
-design/21.jpg	https://shop-phinf.pstatic.net/20261207_251/1796574993844K60kk_JPEG/21.jpg
-design/22.jpg	https://shop-phinf.pstatic.net/20261207_271/1796574994010KJpsc_JPEG/22.jpg
-design/23.jpg	https://shop-phinf.pstatic.net/20261207_296/1796574994462koTOu_JPEG/23.jpg
+design/r00.jpg	https://shop-phinf.pstatic.net/20261207_218/1796625705166uQVGj_JPEG/r00.jpg
+design/r01.jpg	https://shop-phinf.pstatic.net/20261207_291/17966257052208KurQ_JPEG/r01.jpg
+design/r02.jpg	https://shop-phinf.pstatic.net/20261207_42/17966257024429IvCP_JPEG/r02.jpg
+design/r03.jpg	https://shop-phinf.pstatic.net/20261207_37/1796625702450djVaW_JPEG/r03.jpg
+design/r04.jpg	https://shop-phinf.pstatic.net/20261207_185/17966257024521epFX_JPEG/r04.jpg
+design/r05.jpg	https://shop-phinf.pstatic.net/20261207_249/1796625702110c9AKi_JPEG/r05.jpg
+design/r06.jpg	https://shop-phinf.pstatic.net/20261207_12/1796625702134Wprss_JPEG/r06.jpg
+design/04.gif	https://shop-phinf.pstatic.net/20261207_61/1796625703289gEGPv_GIF/04.gif
+design/05.gif	https://shop-phinf.pstatic.net/20261207_272/1796625703624YA1XN_GIF/05.gif
+design/06.gif	https://shop-phinf.pstatic.net/20261207_297/1796625703853L21uJ_GIF/06.gif
+design/07.jpg	https://shop-phinf.pstatic.net/20261207_65/1796625703204miPb1_JPEG/07.jpg
+design/08.gif	https://shop-phinf.pstatic.net/20261207_191/1796625703764ms6CK_GIF/08.gif
+design/09.jpg	https://shop-phinf.pstatic.net/20261207_129/1796625703970Kt5ym_JPEG/09.jpg
+design/10.gif	https://shop-phinf.pstatic.net/20261207_276/17966257038629KJ29_GIF/10.gif
+design/11.gif	https://shop-phinf.pstatic.net/20261207_190/1796625704004Aul0e_GIF/11.gif
+design/12.gif	https://shop-phinf.pstatic.net/20261207_265/1796625704088PdspP_GIF/12.gif
+design/13.gif	https://shop-phinf.pstatic.net/20261207_184/17966257049263Wz3P_GIF/13.gif
+design/14.jpg	https://shop-phinf.pstatic.net/20261207_233/1796625704163Yzesu_JPEG/14.jpg
+design/15.jpg	https://shop-phinf.pstatic.net/20261207_257/1796625705097D6uDO_JPEG/15.jpg
+design/16.jpg	https://shop-phinf.pstatic.net/20261207_15/1796625702135KP9IJ_JPEG/16.jpg
+design/17.gif	https://shop-phinf.pstatic.net/20261207_220/17966257022277nyV7_GIF/17.gif
+design/18.jpg	https://shop-phinf.pstatic.net/20261207_110/1796625702167Dk0OJ_JPEG/18.jpg
+design/19.jpg	https://shop-phinf.pstatic.net/20261207_202/1796625704254mAz7g_JPEG/19.jpg
+design/20.jpg	https://shop-phinf.pstatic.net/20261207_294/1796625704493SJNPI_JPEG/20.jpg
+design/21.jpg	https://shop-phinf.pstatic.net/20261207_214/17966257045499Dy59_JPEG/21.jpg
+design/22.jpg	https://shop-phinf.pstatic.net/20261207_173/17966257047554bduX_JPEG/22.jpg
+design/23.gif	https://shop-phinf.pstatic.net/20261207_122/1796625705082xGcW2_GIF/23.gif
+design/24.jpg	https://shop-phinf.pstatic.net/20261207_256/17966257051337KiIB_JPEG/24.jpg

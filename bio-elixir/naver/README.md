@@ -14,7 +14,7 @@
 | `se-one-full.html` | **스마트에디터 ONE 붙여넣기용 전체 상세**(하이브리드 — 글은 텍스트, 배치가 내용인 부분만 이미지) |
 | `se-one-probe.html` | SE ONE 허용 범위 시험(S01~S16) |
 | `image-urls-se-one.tsv` | `images/se-one/` 이미지 주소 |
-| `images/se-one/` | SE ONE용 이미지 — 연하늘 바탕 그래프 GIF · 여백 로고 · 여백 GIF(03 · 15) · Ritual 2×2 · 아이콘 줄 · STECHA |
+| `images/se-one/` | SE ONE용 이미지 — 연하늘 바탕 그래프 GIF · 여백 로고 · 여백 GIF(03 · 15) · Ritual 2×2 · 아이콘 줄 · STECHA · 하이브리드용 `orbs/`(그림자 지운 Harmony 구슬) · `how-to-steps.gif`(How to Use 단계 GIF) |
 | `images/` | 업로드할 이미지 33장(업로드 순서 = 파일 이름 순서) |
 | `video/01-hero-loop.mp4` | Hero 영상(1240×1520 · 8.8초 반복 · 2.5MB) — 회사 CDN에 올린다 |
 
