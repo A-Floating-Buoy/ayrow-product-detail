@@ -264,6 +264,7 @@ HEAD = '''<!DOCTYPE html>
 
 
 REVIEW_SRC = os.path.join(NAVER, 'images/reviews/larger-text')  # 2026-12-07 글자 키운 캡처로 교체(모바일 가독성) — 처음 캡처는 images/reviews/
+REVIEW_W = 1696  # 리뷰 캡처 결과 폭 = 848 × 2
 REVIEW_TRIM_TOP = 0  # 맨 위 2줄 연회색 선 = 리뷰 사이 경계선(사용자가 일부러 넣어 캡처, 2026-12-07) — 자르지 않음
 REVIEW_TITLE = ('REVIEW', '실제 사용 후기')
 CLINICAL_HEAD = 'One Formula, Three Timepoints'  # 리뷰는 이 글로 시작하는 조각 바로 앞
@@ -307,13 +308,15 @@ def save_jpg(im, path):
 
 
 def make_reviews():
-    # 제목(r00) + 캡처(r01~): 폭을 조각과 같은 1720으로(양옆 흰 여백 덧댐 — 캡처는 1680, 줄이거나 늘리지 않음)
-    W = 1720
+    # 제목(r00): 조각과 같은 1720(원본 제목과 같은 배율로 찍음)
+    # 캡처(r01~): 1696 = 네이버 PC 표시 폭 848의 2배 → 정확히 절반으로 줄어 글자가 또렷(2026-12-07, 1720이면 0.493배로 번짐)
+    #   캡처(1680 = 840×2)는 늘리지 않고 양옆에 흰 여백만 덧댐
     tmp = os.path.join(tempfile.mkdtemp(), 'title.png')
     subprocess.run(['node', os.path.join(ROOT, 'tools/naver-elixir/se-review-title.mjs'), tmp, *REVIEW_TITLE], check=True)
     ims = [Image.open(tmp)] + [blur_faces(Image.open(os.path.join(REVIEW_SRC, f)).convert('RGB'), f) for f, _ in REVIEWS]
     for k, im in enumerate(ims):
         im = im.convert('RGB')
+        W = 1720 if k == 0 else REVIEW_W
         if k > 0 and REVIEW_TRIM_TOP:
             im = im.crop((0, REVIEW_TRIM_TOP, im.width, im.height))
         if im.width > W:
