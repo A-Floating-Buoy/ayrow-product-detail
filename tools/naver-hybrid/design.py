@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""네이버 하이브리드 2단계 — 1단계 캡처(capture.mjs)를 이미지 조각 + 움직이는 GIF로 자르고 붙여넣기 html을 만든다(2026-12-07, 선베일 · 세트).
+
+엘릭서(tools/naver-elixir/se-design.py)와 같은 규칙
+  · JPG 조각: 캡처 폭 그대로(1720) · 1400css 이하 · 흰 줄에서만 자름(창 안 가장 긴 흰 띠 가운데) · 흰 줄뿐인 조각은 위아래에 반씩
+  · GIF: 폭 848(네이버 PC 상세가 받는 폭 ?type=w848) · 숨겨 찍은 바탕 위에 영상을 겹침 · 둥근 모서리는 덮개
+  · 조각마다 그 높이의 글 · 이미지 alt를 대체텍스트로
+엘릭서와 다른 점
+  · GIF 원본이 영상(mp4) — 영상 칸 모양(object-fit: cover)대로 잘라 맞춤. 영상은 <제품>/naver/video/에 받아 둠
+  · 영상 칸 위아래는 「단색 줄」(흰색만이 아니라 파란 띠 등)까지 넓혀 자름 — SE ONE은 이미지 사이에 간격을 넣지 않음(엘릭서 12-04 확인)
+  · 영상마다 GIF/정지(jpg) 고를 수 있음(VIDEO_MODE) · GIF가 20MB를 넘으면 fps · 색 수를 차례로 낮춤
+
+실행: python3 tools/naver-hybrid/design.py <제품> <1단계 작업 폴더>
+      python3 tools/naver-hybrid/design.py <제품> --html    이미지 그대로, html만 다시
+결과: <제품>/naver/images/design/NN.jpg|gif · alts.json · <제품>/naver/<제품>-design.html(+ <제품>-design-text.html)
+"""
+import hashlib
+import html
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+Image.MAX_IMAGE_PIXELS = None
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
+MAX_CSS = 1400
+MIN_CSS = 500
+WHITE = 250
+FLAT = 3          # 단색 줄: 줄 안 색 차이(채널별 최댓값 - 최솟값)가 이 이하
+GIF_W = 848
+GIF_LIMIT = 19.5e6  # 업로드 한도 20MB 안쪽
+# GIF 설정 사다리: (fps, 색 수) — 앞에서부터 시도해 한도 안에 드는 첫 설정
+LADDER = [(10, 128), (8, 128), (8, 96), (6, 96), (6, 64), (5, 64), (4, 64)]
+
+PRODUCTS = {
+    'sun-veil': {
+        'dir': 'sun-veil/naver',
+        'title': '리버스 AG 코드™ 선베일',
+        # 영상(구역 이름) → 'gif' | 'still'(정지 jpg — 영상 STILL_AT초 장면) — 2026-12-07 사용자: 전부 GIF로 만들어 보고 아니면 정지로
+        'video_mode': {'hero': 'gif', 'film-membrane-standard': 'gif', 'how-it-works': 'gif', 'reverse-ag-code-formula': 'gif', 'how-to-use': 'gif'},
+    },
+    'set': {
+        'dir': 'set/naver',
+        'title': '스킨 롱제비티 레디 키트',
+        'video_mode': {},
+    },
+}
+STILL_AT = 1.0
+
+
+def cfg(product):
+    c = dict(PRODUCTS[product])
+    c['base'] = os.path.join(ROOT, c['dir'])
+    c['out'] = os.path.join(c['base'], 'images/design')
+    c['video'] = os.path.join(c['base'], 'video')
+    return c
+
+
+def load_full(work):
+    p = os.path.join(work, 'full.png')
+    if not os.path.exists(p):
+        tiles = sorted(f for f in os.listdir(work) if f.startswith('tile-'))
+        ims = [Image.open(os.path.join(work, t)).convert('RGB') for t in tiles]
+        full = Image.new('RGB', (ims[0].width, sum(i.height for i in ims)), 'white')
+        y = 0
+        for i in ims:
+            full.paste(i, (0, y)); y += i.height
+        full.save(p)
+    return Image.open(p).convert('RGB')
+
+
+def fetch_video(c, v):
+    # 영상 주소(Vimeo progressive) → <제품>/naver/video/<구역>-<해시>.mp4 (이미 있으면 그대로)
+    os.makedirs(c['video'], exist_ok=True)
+    name = f"{v['section']}-{hashlib.md5(v['src'].split('?')[0].encode()).hexdigest()[:8]}.mp4"
+    path = os.path.join(c['video'], name)
+    if os.path.exists(path):
+        return path
+    for other in PRODUCTS.values():  # 다른 제품에서 이미 받은 같은 영상(세트 ↔ 선베일)이면 복사
+        o = os.path.join(ROOT, other['dir'], 'video', name)
+        if os.path.exists(o):
+            shutil.copyfile(o, path)
+            print(f'  영상 복사 {os.path.relpath(o, ROOT)}')
+            return path
+    req = urllib.request.Request(v['src'], headers={'User-Agent': 'Mozilla/5.0'})
+    for n in range(3):  # 연결이 끊기면 다시(2026-12-07 세트에서 Connection reset)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = r.read()
+            break
+        except (OSError, urllib.error.URLError) as e:
+            if n == 2:
+                raise
+            print(f'  영상 받기 실패({e}) — 다시')
+            time.sleep(3)
+    open(path + '.part', 'wb').write(data)
+    os.replace(path + '.part', path)  # 받다 끊겨도 반쪽 파일이 남지 않게
+    print(f'  영상 받음 {name} {len(data) / 1e6:.1f}MB')
+    return path
+
+
+def cover_filter(v, w, h):
+    # object-fit: cover(object-position 가운데 기준) — 영상을 칸 비율로 잘라 w×h로
+    vw, vh = v['vw'], v['vh']
+    box = v['img']['w'] / v['img']['h']
+    if vw / vh > box:
+        cw, ch = round(vh * box), vh
+    else:
+        cw, ch = vw, round(vw / box)
+    px, py = [float(s.rstrip('%')) / 100 if s.endswith('%') else 0.5 for s in (v.get('pos') or '50% 50%').split()[:2]]
+    cx, cy = round((vw - cw) * px), round((vh - ch) * py)
+    if v.get('fit') not in ('cover', None, ''):
+        cw, ch, cx, cy = vw, vh, 0, 0  # contain · fill은 늘려 맞춤(지금 선베일은 모두 cover)
+    return f'crop={cw}:{ch}:{cx}:{cy},scale={w}:{h}:flags=lanczos'
+
+
+def corner_cover(bg, gx, gy, gw, gh, r):
+    m = Image.new('L', (gw, gh), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, gw - 1, gh - 1), radius=r, fill=255)
+    cover = bg.crop((gx, gy, gx + gw, gy + gh)).convert('RGBA')
+    cover.putalpha(m.point(lambda a: 255 - a))
+    return cover
+
+
+def make_gif(bgpath, src, vf, gx, gy, cover, out, tmp):
+    for fps, colors in LADDER:
+        args = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(fps), '-i', bgpath, '-i', src]
+        fg = f'[1]fps={fps},{vf}[g];[0][g]overlay={gx}:{gy}:shortest=1'
+        if cover:
+            args += ['-i', cover]
+            fg += f'[v0];[v0][2]overlay={gx}:{gy}'
+        args += ['-filter_complex',
+                 f'{fg},split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];'
+                 f'[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', out]
+        subprocess.run(args, check=True)
+        size = os.path.getsize(out)
+        if size <= GIF_LIMIT:
+            return fps, colors, size
+        print(f'    {fps}fps · {colors}색 {size / 1e6:.1f}MB — 한도 넘음, 낮춤')
+    return fps, colors, size
+
+
+def main():
+    product = sys.argv[1]
+    c = cfg(product)
+    if sys.argv[2] == '--html':
+        write_html(c, json.load(open(os.path.join(c['out'], 'alts.json'), encoding='utf-8')))
+        return
+    work = sys.argv[2]
+    L = json.load(open(os.path.join(work, 'layout.json')))
+    d = L['dpr']
+    full = load_full(work)
+    arr = np.asarray(full).astype(np.int16)
+    white = arr.min(axis=(1, 2)) >= WHITE
+    flat = (arr.max(axis=1) - arr.min(axis=1)).max(axis=1) <= FLAT
+    H = len(white)
+
+    # 영상 칸 위아래: 가까운(NEAR css 안) 단색 줄까지 넓히고, 없으면 칸 가장자리에서 바로 자름
+    #   (사진 · 카드 글이 GIF에 들어가면 848폭 · 제한 색으로 떨어짐 — 칸 가장자리는 내용 경계라 이음매가 안 보임)
+    NEAR = int(24 * d)
+
+    def up(y):
+        k = y
+        while k > max(0, y - NEAR) and not flat[k - 1]:
+            k -= 1
+        return k if k > max(0, y - NEAR) or flat[k] else y
+
+    def down(y):
+        k = y
+        while k < min(H, y + NEAR) and not flat[k]:
+            k += 1
+        return k if k < min(H, y + NEAR) else y
+
+    units = []
+    for v in L['videos']:
+        top = up(int(v['img']['y'] * d))
+        bot = down(int(np.ceil((v['img']['y'] + v['img']['h']) * d)))
+        units.append((top, bot, v))
+    units.sort(key=lambda u: u[0])
+
+    def split(a, b):
+        out = []
+        while b - a > MAX_CSS * d:
+            lo, hi = a + int(MIN_CSS * d), a + int(MAX_CSS * d)
+            best, run_s = None, None
+            for y in range(lo, hi + 1):
+                if white[y] and run_s is None:
+                    run_s = y
+                if (not white[y] or y == hi) and run_s is not None:
+                    e = y if not white[y] else y + 1
+                    if best is None or e - run_s >= best[1] - best[0]:
+                        best = (run_s, e)
+                    run_s = None
+            if best is None:
+                # 흰 줄이 없으면 단색 줄 중 가장 긴 띠
+                for y in range(lo, hi + 1):
+                    if flat[y] and run_s is None:
+                        run_s = y
+                    if (not flat[y] or y == hi) and run_s is not None:
+                        e = y if not flat[y] else y + 1
+                        if best is None or e - run_s >= best[1] - best[0]:
+                            best = (run_s, e)
+                        run_s = None
+                print(f'  ! 흰 줄 없음 {a / d:.0f}~{hi / d:.0f}css — ' + ('단색 줄에서 자름' if best else '강제로 자름'))
+            cut = (best[0] + best[1]) // 2 if best else hi
+            out.append((a, cut)); a = cut
+        out.append((a, b))
+        return out
+
+    pieces, y = [], 0
+    for top, bot, v in units:
+        if top > y:
+            pieces += [('jpg', a, b, None) for a, b in split(y, top)]
+        kind = 'gif' if c['video_mode'].get(v['section'], 'gif') == 'gif' else 'still'
+        pieces.append((kind, top, bot, v)); y = bot
+    if y < H:
+        pieces += [('jpg', a, b, None) for a, b in split(y, H)]
+    merged = []
+    for i, p in enumerate(pieces):
+        if p[0] == 'jpg' and white[p[1]:p[2]].all():
+            mid = (p[1] + p[2]) // 2
+            if merged:
+                k, a0, _, u0 = merged[-1]; merged[-1] = (k, a0, mid, u0)
+            else:
+                mid = p[1]
+            if i + 1 < len(pieces):
+                k, _, b1, u1 = pieces[i + 1]; pieces[i + 1] = (k, mid, b1, u1)
+            elif merged:
+                k, a0, _, u0 = merged[-1]; merged[-1] = (k, a0, p[2], u0)
+            continue
+        merged.append(p)
+    pieces = merged
+
+    os.makedirs(c['out'], exist_ok=True)
+    for f in os.listdir(c['out']):
+        os.remove(os.path.join(c['out'], f))
+    items = sorted([(t['y'] * d, t['t']) for t in L['texts']] + [(a['y'] * d, a['t']) for a in L['alts']], key=lambda x: x[0])
+    tmp = tempfile.mkdtemp(prefix='naver-hybrid-gif-')
+    result = []
+    for n, (kind, a, b, v) in enumerate(pieces, 1):
+        ext = 'gif' if kind == 'gif' else 'jpg'
+        name = f'{n:02d}.{ext}'
+        path = os.path.join(c['out'], name)
+        crop = full.crop((0, a, full.width, b))
+        note = ''
+        if kind == 'jpg':
+            crop.save(path, quality=95, subsampling=0, optimize=True)
+        else:
+            src = fetch_video(c, v)
+            if kind == 'gif':
+                G = GIF_W / full.width
+                bg = crop.resize((GIF_W, round((b - a) * G)), Image.LANCZOS)
+            else:
+                G, bg = 1, crop
+            dg = d * G
+            gx, gy = round(v['img']['x'] * dg), round(v['img']['y'] * dg) - round(a * G)
+            gw, gh = round(v['img']['w'] * dg), round(v['img']['h'] * dg)
+            vf = cover_filter(v, gw, gh)
+            r = round(v['radius'] * dg)
+            # 영상 위에 얹는 층 = 둥근 모서리 덮개 + 영상 위 글(capture.mjs fg-NN.png)
+            over = corner_cover(bg, gx, gy, gw, gh, r) if r else Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
+            fgp = os.path.join(work, v.get('fg', '-'))
+            if os.path.exists(fgp):
+                fg = Image.open(fgp).convert('RGBA').resize((gw, gh), Image.LANCZOS)
+                if fg.getchannel('A').getextrema()[1] > 0:
+                    over = Image.alpha_composite(over, fg)
+                    note = ' · 영상 위 글'
+            has_over = over.getchannel('A').getextrema()[1] > 0
+            if kind == 'gif':
+                bgp = os.path.join(tmp, f'{n}.png'); bg.save(bgp)
+                cp = None
+                if has_over:
+                    cp = os.path.join(tmp, f'{n}-over.png'); over.save(cp)
+                fps, colors, size = make_gif(bgp, src, vf, gx, gy, cp, path, tmp)
+                note += f' · {fps}fps {colors}색'
+            else:
+                fr = os.path.join(tmp, f'{n}-frame.png')
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(STILL_AT), '-i', src, '-frames:v', '1', '-vf', vf, fr], check=True)
+                frame = Image.open(fr).convert('RGBA')
+                frame = Image.alpha_composite(frame, over)
+                bg.paste(frame.convert('RGB'), (gx, gy))
+                bg.save(path, quality=95, subsampling=0, optimize=True)
+        alt = ' '.join(t for y0, t in items if a <= y0 < b)
+        size = os.path.getsize(path)
+        result.append({'file': f'design/{name}', 'y': a / d, 'h': (b - a) / d, 'bytes': size, 'alt': alt,
+                       **({'video': v['section']} if v else {})})
+        print(f'{name}  {a / d:7.0f}~{b / d:7.0f}css  높이 {(b - a) / d:5.0f}  {size / 1e6:5.2f}MB  글 {len(alt)}자{note}')
+    json.dump(result, open(os.path.join(c['out'], 'alts.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f'{len(result)}장 → {os.path.relpath(c["out"], ROOT)} · 합계 {sum(r["bytes"] for r in result) / 1e6:.1f}MB')
+    write_html(c, result)
+
+
+def write_html(c, result):
+    img = '<p style="text-align:center;"><img src="images/{}" alt="{}"></p>'
+    body = [img.format(r['file'], html.escape(r['alt'])) for r in result]
+    text_path = os.path.join(c['base'], f"{os.path.basename(os.path.dirname(c['base']))}-design-text.html")
+    text = open(text_path, encoding='utf-8').read() if os.path.exists(text_path) else ''
+    head = f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{c['title']} — 네이버 스마트에디터 ONE 붙여넣기(하이브리드)</title>
+</head>
+<body style="margin:0;background:#ffffff;">
+<!-- 네이버 하이브리드(엘릭서와 같은 형식). 만들기: tools/naver-hybrid/capture.mjs → design.py — 이 파일은 손으로 고치지 않는다.
+     위: 자사몰 라이브 상세를 모바일 배치(폭 480)로 찍은 조각 이미지(JPG 1720 · GIF 848) — 조각마다 그 높이의 문구 전부를 alt로
+     아래: {os.path.basename(text_path)}(검색 · AI용 수치 요약 + FAQ) — 고칠 때는 그 파일을 고친 뒤 design.py --html
+     이미지 주소: tools/naver-hybrid/apply.py 가 image-urls.tsv 로 바꾼다. -->
+<div style="padding:0 0 24px;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;color:#0077BF;">
+
+'''
+    out = head + '\n'.join(body) + '\n<p><br></p>\n<p><br></p>\n<p><br></p>\n\n' + text + '\n</div>\n</body>\n</html>\n'
+    path = os.path.join(c['base'], f"{os.path.basename(os.path.dirname(c['base']))}-design.html")
+    open(path, 'w', encoding='utf-8').write(out)
+    print('만듦:', os.path.relpath(path, ROOT))
+
+
+if __name__ == '__main__':
+    main()

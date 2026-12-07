@@ -1,0 +1,241 @@
+// 네이버 하이브리드 1단계 — 자사몰 라이브 상세를 모바일 배치(폭 480)로 열어 찍는다(2026-12-07, 선베일 · 세트)
+//   엘릭서(tools/naver-elixir/se-design-capture.mjs)와 같은 규칙: 폭 480 · 결과 1720px(DPR 1720/480) · 타일 1992css
+//   엘릭서는 반응형 인라인 원본(bio-elixir-naver.html)을 찍었지만, 선베일 · 세트는 라이브 상세(스킨 CSS 그대로)를 바로 찍는다
+//   찍기 전 손질: 리워드 배너 · FAQ(아래 텍스트 블록) 뺌 · 펼침(아코디언 · details) 모두 열기 · 넘김(At a Glance) 세로로 풀기 ·
+//                 가로로 넘치는 비교표를 칸 안에 맞춤 · 움직임은 끝 상태로 · 영상은 숨기고 자리만 기록(2단계가 GIF로 겹침)
+//   결과: /tmp 아래 작업 폴더에 tile-NN.png · layout.json(영상 자리 · 글 위치 · alt)
+//   실행: node tools/naver-hybrid/capture.mjs <sun-veil|set> → 마지막 줄에 작업 폴더 경로
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const require = createRequire(path.join(import.meta.dirname, '../pdc-compare/package.json'));
+const puppeteer = require('puppeteer-core');
+
+const PRODUCTS = {
+  'sun-veil': { url: 'https://ayrow.co/product/detail.html?product_no=12' },
+  set: { url: 'https://ayrow.co/product/detail.html?product_no=19' },
+};
+const product = process.argv[2];
+if (!PRODUCTS[product]) throw new Error('제품: ' + Object.keys(PRODUCTS).join(' | '));
+const W = 480;
+const DPR = 1720 / 480;
+const TILE = 1992;
+const OUT = fs.mkdtempSync(path.join(os.tmpdir(), `naver-hybrid-${product}-`));
+
+const browser = await puppeteer.launch({
+  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  headless: 'new',
+  protocolTimeout: 600000,
+  args: ['--hide-scrollbars', '--force-color-profile=srgb', '--autoplay-policy=no-user-gesture-required'],
+});
+const page = await browser.newPage();
+await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36');
+await page.setViewport({ width: W, height: 900, deviceScaleFactor: DPR });
+for (let k = 0; ; k++) {
+  await page.goto(PRODUCTS[product].url, { waitUntil: 'networkidle2', timeout: 120000 });
+  // 연결이 불안정하면 CSS 파일이 빠진 채 열림(2026-12-07 세트 — 스타일 없는 화면이 찍힘) → 다시 열기
+  const missing = await page.evaluate(() => [...document.querySelectorAll('link[rel=stylesheet]')].filter((l) => !l.sheet).map((l) => l.href));
+  if (!missing.length) break;
+  console.log(`CSS ${missing.length}개 못 불러옴 — 다시 열기`, missing.slice(0, 3));
+  if (k === 2) throw new Error('CSS를 불러오지 못함 — 연결 확인 후 다시');
+}
+
+// 지연 로딩 · 스크롤 등장 효과가 모두 끝나게 끝까지 내려 본다
+await page.evaluate(async () => {
+  for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
+  scrollTo(0, 0);
+});
+await new Promise((r) => setTimeout(r, 2500));
+console.log('스크롤 끝 — 펼치기 · 측정');
+
+const layout = await page.evaluate(async () => {
+  const root = document.querySelector('[data-pdc]');
+  // 상세 밖(헤더 · 갤러리 · 플로팅 · 리뷰)은 찍히지 않게 숨긴다
+  const st = document.createElement('style');
+  st.textContent = `
+    #header, body > header, .site-header, .floating-stack, .product-actions, [class*="floating"], iframe, #ch-plugin, [id^="ch-plugin"],
+    .crema-popup, .top-banner { visibility: hidden !important; }
+    [data-pdc] *, [data-pdc] *::before, [data-pdc] *::after { transition: none !important; }
+    [data-pdc] [data-scroll-reveal], [data-pdc] .is-revealed { opacity: 1 !important; transform: none !important; }
+    /* 아코디언(이런 순간 · 그 밖) 펼침 */
+    [data-pdc] .accordion-ui__content { display: block !important; height: auto !important; max-height: none !important; opacity: 1 !important; visibility: visible !important; overflow: visible !important; }
+    /* 넘김(Swiper: At a Glance · 검증 데이터 카드) 세로로 풀기 */
+    [data-pdc] .swiper { overflow: visible !important; }
+    [data-pdc] .swiper-wrapper { flex-direction: column !important; transform: none !important; gap: 16px !important; height: auto !important; }
+    [data-pdc] .swiper-slide { width: 100% !important; margin-right: 0 !important; height: auto !important; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+    [data-pdc] .swiper-slide * { opacity: 1 !important; }
+    [data-pdc] .pdc-at-glance__copy { max-height: none !important; overflow: visible !important; opacity: 1 !important; transform: none !important; }
+    [data-pdc] .pdc-proof-data__slide::before { display: none !important; }
+    [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide + .pdc-proof-data__slide { padding-left: 0 !important; }
+    [data-pdc] .swiper-pagination, [data-pdc] .swiper-button-prev, [data-pdc] .swiper-button-next, [data-pdc] .swiper-notification { display: none !important; }
+    /* 엘릭서 임상 탭 패널: 모두 보이게 · 4주 그래프 줄은 세로로 */
+    [data-pdc] .pdc-timepoints__panels { display: block !important; }
+    [data-pdc] .pdc-timepoints__panel { display: block !important; opacity: 1 !important; visibility: visible !important; transform: none !important; margin-bottom: 32px !important; }
+    [data-pdc] .pdc-timepoints__row { display: flex !important; flex-direction: column !important; overflow: visible !important; gap: 16px !important; transform: none !important; }
+    [data-pdc] .pdc-timepoints__row > * { width: 100% !important; min-width: 0 !important; max-width: none !important; flex: none !important; opacity: 1 !important; }
+    [data-pdc] .naver-tp-head { margin: 0 0 16px; }
+    [data-pdc] .naver-tp-head > button { width: 100% !important; pointer-events: none; }
+    [data-pdc] .pdc-chart__value, [data-pdc] .pdc-chart__tick, [data-pdc] .pdc-chart__label, [data-pdc] .pdc-timepoints__card * { opacity: 1 !important; }
+    [data-pdc] [data-pdc-swiper-pagination], [data-pdc] .pdc-swiper-pagination { display: none !important; }
+    /* 엘릭서 「A New Way to MIST → CONCENTRATE」: 끝 상태(CONCENTRATE) · 74 + 4 수치(병 채우기 뒤에 나타남): 보이게 */
+    [data-pdc] .pdc-concentrate__title-old { opacity: 0 !important; animation: none !important; }
+    [data-pdc] .pdc-concentrate__title-main { opacity: 1 !important; filter: none !important; animation: none !important; }
+    [data-pdc] .pdc-botanical__stat > *, [data-pdc] .pdc-botanical__stats-kicker, [data-pdc] .pdc-botanical__stats-title, [data-pdc] .pdc-botanical__stats-note { opacity: 1 !important; animation: none !important; }
+    /* 키트 임상(set-proof): 돌아가며 한 장씩 보이는 카드 줄 → 모두 세로로 · 점 표시 숨김 */
+    [data-pdc] .pdc-set-proof__row { display: flex !important; flex-direction: column !important; gap: 16px !important; height: auto !important; }
+    [data-pdc] .pdc-set-proof__row > * { visibility: visible !important; opacity: 1 !important; position: relative !important; inset: auto !important; transform: none !important; grid-area: auto !important; width: 100% !important; }
+    [data-pdc] .pdc-set-proof__dots { display: none !important; }
+    /* 비교표: 가로 스크롤 대신 칸 안에 */
+    [data-pdc] .pdc-compare__cards { overflow: visible !important; }
+    [data-pdc] .pdc-compare__cards > *, [data-pdc] .pdc-compare__cards table { width: 100% !important; min-width: 0 !important; }
+    /* 선베일 웰니스 기프팅 배너: 아래 노란 띠(GIFT READY · 9회분 세트 구성 문구)는 빼고 사진만(2026-12-07 사용자) — 원본 1772×2763, 띠는 2374부터 */
+    [data-pdc] .pdc-banner__figure { overflow: hidden !important; aspect-ratio: 1772 / 2374 !important; height: auto !important; }
+    [data-pdc] .pdc-banner__image { width: 100% !important; height: auto !important; max-width: none !important; }
+    /* 영상 위 전체화면 단추 */
+    [data-pdc] .media-fullscreen-button { display: none !important; }
+  `;
+  document.head.appendChild(st);
+  document.body.style.margin = '0';
+
+  // 뺄 구역: 리워드 배너(기간 행사) · 전체 FAQ(아래 텍스트 블록으로)
+  root.querySelectorAll('[data-pdc-section$="reward"], .pdc-reward, [data-pdc-section*="faq"]').forEach((e) => e.remove());
+  // 「피부 변화 ↓」 같은 안쪽 이동 링크 · 바깥 링크
+  root.querySelectorAll('a[href^="#"]').forEach((a) => a.remove());
+  // 엘릭서 임상 탭(NOW · 24H · 4 WEEKS, 7초마다 자동 넘김): 복제로 바꿔 끼워 스크립트를 끊고 세 패널을 차례로 펼침
+  //   패널마다 앞에 그 탭 카드(활성 모양)를 제목처럼 둠 — 엘릭서 네이버판도 세 시점을 위에서 아래로 차례로 펼쳤음
+  root.querySelectorAll('[data-pdc-timepoints]').forEach((tp0) => {
+    const tp = tp0.cloneNode(true); tp0.replaceWith(tp);
+    const tabs = [...tp.querySelectorAll('.pdc-timepoints__tab')];
+    tp.querySelectorAll('.pdc-timepoints__panel').forEach((panel, i) => {
+      panel.hidden = false; panel.classList.add('is-active', 'is-drawn');
+      if (tabs[i]) {
+        const head = document.createElement('div'); head.className = 'naver-tp-head';
+        const t = tabs[i].cloneNode(true); t.classList.add('is-active'); t.removeAttribute('aria-controls');
+        head.appendChild(t); panel.prepend(head);
+      }
+    });
+    tp.querySelector('.pdc-timepoints__nav')?.remove();
+  });
+  root.querySelectorAll('.pdc-set-proof__row').forEach((r0) => { const r = r0.cloneNode(true); r0.replaceWith(r); r.classList.remove('is-rotating'); });
+  // 그래프: 그려진 상태로(수치 · 눈금은 is-drawn일 때 나타남)
+  root.querySelectorAll('svg.pdc-chart, [class*="__chart"], .pdc-timepoints__panel, .pdc-set-proof__chart').forEach((e) => e.classList.add('is-drawn'));
+  // 펼침
+  root.querySelectorAll('details').forEach((d) => { d.open = true; });
+  // 아코디언만 펼침(구슬 팝업 등 다른 [hidden] · aria-expanded는 그대로 — 2026-12-07 Harmony 팝업 7개가 한꺼번에 열렸음)
+  root.querySelectorAll('.accordion-ui__title[aria-expanded="false"]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
+  root.querySelectorAll('.accordion-ui__content[hidden]').forEach((e) => { e.hidden = false; });
+  // 스크롤 등장 요소: 등장 클래스를 붙임(엘릭서 병은 is-revealed일 때 병 · 수치 2단 배치가 됨)
+  root.querySelectorAll('[data-scroll-reveal], .pdc-botanical__bottle').forEach((e) => e.classList.add('is-revealed'));
+  // 넘김 점 표시: 스킨 CSS가 우선순위가 높아 인라인 !important로 숨김
+  root.querySelectorAll('.swiper-pagination, [data-pdc-swiper-pagination], .pdc-set-proof__dots').forEach((e) => e.style.setProperty('display', 'none', 'important'));
+  // 네이버에서 쓸 수 없는 것: 외부 링크(Reverse AG Code™ 더 알아보기) · 마우스 안내(엘릭서 네이버판과 같게 뺌)
+  root.querySelectorAll('.pdc-harmony__more, .pdc-harmony__hint').forEach((e) => e.remove());
+  // 넘김 카드: 활성 카드만 설명이 펼쳐짐 → 모두 활성으로
+  root.querySelectorAll('.swiper-slide').forEach((e) => e.classList.add('is-active', 'swiper-slide-active'));
+  // 숫자 올라가는 효과: 끝 값으로
+  root.querySelectorAll('[data-count-to]').forEach((e) => {
+    const v = Number(e.dataset.countTo), dec = Number(e.dataset.countDecimals || 0);
+    e.textContent = e.dataset.countGrouping === 'true' ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec);
+  });
+  // 스크롤에 따라 줄마다 켜지는 글(「필름막」을 버리고): 모든 줄 켬
+  root.querySelectorAll('[data-pdc-scroll-highlight] [class*="__line"]').forEach((e) => { e.classList.add('is-active'); e.style.setProperty('color', 'rgb(0, 119, 191)', 'important'); });
+  // 움직임: 한 번 도는 것은 끝으로, 계속 도는 것은 한 바퀴 끝 무렵에 멈춤
+  document.getAnimations().forEach((a) => {
+    const t = a.effect?.getTiming();
+    if (!t) return;
+    if (t.iterations === Infinity) { a.pause(); a.currentTime = (Number(t.delay) || 0) + Number(t.duration) * 0.999; } else a.finish();
+  });
+  // 카페24 지연 로딩: 실제 주소가 ec-data-src에, src는 1px 자리표시 → 되돌림
+  root.querySelectorAll('img[ec-data-src]').forEach((i) => { i.src = i.getAttribute('ec-data-src'); i.removeAttribute('ec-data-src'); });
+  await Promise.all([...root.querySelectorAll('img')].map((i) => { i.loading = 'eager'; return i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }); }));
+  await document.fonts.ready;
+  await new Promise((r) => setTimeout(r, 500));
+
+  const top = root.getBoundingClientRect().top + scrollY;
+  const rect = (e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY - top, w: r.width, h: r.height }; };
+  // 영상: 자리 · 둥근 모서리 · 주소. 영상 칸(object-fit)과 같은 모양으로 2단계가 잘라 맞춤
+  const videos = [...root.querySelectorAll('video')].map((v) => {
+    const box = v.closest('.fr-video')?.parentElement || v;
+    const cs = getComputedStyle(v);
+    let radius = parseFloat(cs.borderTopLeftRadius) || 0;
+    for (let p = v.parentElement; p && p !== root && !radius; p = p.parentElement) {
+      if (getComputedStyle(p).overflow === 'hidden') radius = parseFloat(getComputedStyle(p).borderTopLeftRadius) || 0;
+    }
+    return { src: v.currentSrc || v.querySelector('source')?.src, section: v.closest('[data-pdc-section]')?.dataset.pdcSection,
+      fit: cs.objectFit, pos: cs.objectPosition, vw: v.videoWidth, vh: v.videoHeight, radius, img: rect(v), unit: rect(v) };
+  });
+  // 글 위치(대체텍스트용)
+  const texts = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode());) {
+    const t = n.textContent.replace(/\s+/g, ' ').trim();
+    if (!t || n.parentElement.closest('.visually-hidden, script, style')) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    const b = r.getBoundingClientRect();
+    if (b.height) texts.push({ y: b.top + scrollY - top, t });
+  }
+  const alts = [...root.querySelectorAll('img[alt]')].filter((i) => i.alt && i.getBoundingClientRect().height).map((i) => ({ y: rect(i).y, t: i.alt }));
+  // 점검: 글이 있는데 안 보이는 요소(투명 · 숨김) · 아직 안 불러온 이미지 — layout.json에 남김
+  const unseen = [...root.querySelectorAll('*')].filter((e) => {
+    if (!e.textContent.trim() || e.closest('.visually-hidden')) return false;
+    const cs = getComputedStyle(e);
+    return +cs.opacity < 0.99 || cs.visibility === 'hidden';
+  }).map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} op=${getComputedStyle(e).opacity} ${e.textContent.trim().replace(/\s+/g, ' ').slice(0, 30)}`);
+  const dots = [...root.querySelectorAll('*')].filter((e) => /pagination|bullet|__dot/.test(e.className?.toString()) && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height).map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join('.')}`.slice(0, 120));
+  const unloaded = [...root.querySelectorAll('img')].filter((i) => i.naturalWidth < 2).map((i) => `${[...i.classList].join('.')} ${i.getAttribute('src')?.slice(0, 60)} ${JSON.stringify(i.dataset)}`);
+  root.querySelectorAll('video').forEach((v) => { v.pause(); v.style.visibility = 'hidden'; });
+  scrollTo(0, 0);
+  return { unseen, unloaded, dots, top, height: root.getBoundingClientRect().height, width: root.getBoundingClientRect().width, left: root.getBoundingClientRect().left, videos, texts, alts };
+});
+
+// 화면 높이(vh) 기준 크기 고정 — captureBeyondViewport가 찍는 동안 화면 높이를 타일 높이로 늘려
+// vh로 정한 요소(세트의 엘릭서 Hero 등)가 커지면 그 아래가 밀려 영상 자리와 어긋남(2026-12-07 세트에서 발견)
+// → 높이를 바꿔 재 보고, 달라지는 요소는 원래(900) 높이로 못 박는다
+console.log('측정 끝 — vh 고정');
+const H0 = 900;
+const measure = () => page.evaluate(() => {
+  const els = [...document.querySelectorAll('[data-pdc] *')];
+  window.__vhEls = els;
+  return els.map((e) => e.getBoundingClientRect().height);
+});
+const before = await measure();
+await page.setViewport({ width: W, height: TILE, deviceScaleFactor: DPR });
+const after = await page.evaluate(() => window.__vhEls.map((e) => e.getBoundingClientRect().height));
+const changed = before.map((h, i) => (Math.abs(h - after[i]) > 0.5 ? i : -1)).filter((i) => i >= 0);
+await page.evaluate((idx, hs) => {
+  idx.forEach((i) => { const s = window.__vhEls[i].style; ['height', 'min-height', 'max-height'].forEach((p) => s.setProperty(p, `${hs[i]}px`, 'important')); });
+}, changed, before);
+const rootH = await page.evaluate(() => document.querySelector('[data-pdc]').getBoundingClientRect().height);
+await page.setViewport({ width: W, height: H0, deviceScaleFactor: DPR });
+console.log(`화면 높이에 따라 바뀌는 요소 ${changed.length}개 고정 · 높이 ${Math.round(rootH)} (측정 ${Math.round(layout.height)})`);
+if (Math.abs(rootH - layout.height) > 1) console.log('  ! 고정 뒤에도 높이가 다름 — 결과 확인 필요');
+
+for (let y = 0, n = 0; y < layout.height; y += TILE, n++) {
+  const h = Math.min(TILE, layout.height - y);
+  await page.screenshot({ path: path.join(OUT, `tile-${String(n).padStart(2, '0')}.png`), clip: { x: layout.left, y: layout.top + y, width: layout.width, height: h }, captureBeyondViewport: true });
+}
+// 영상 위 글 층(Hero 문구 · Aeroflow™ 라벨 등): 영상과 그 조상 배경을 투명으로 두고 영상 칸만 투명 PNG로 → 2단계가 영상 위에 다시 얹는다
+for (let k = 0; k < layout.videos.length; k++) {
+  const v = layout.videos[k];
+  await page.evaluate((k) => {
+    const vid = document.querySelectorAll('[data-pdc] video')[k];
+    window.__fgSaved = [];
+    for (let e = vid.parentElement; e; e = e.parentElement) {
+      window.__fgSaved.push([e, e.style.getPropertyValue('background'), e.style.getPropertyPriority('background')]);
+      e.style.setProperty('background', 'transparent', 'important');
+    }
+  }, k);
+  await page.screenshot({ path: path.join(OUT, `fg-${String(k).padStart(2, '0')}.png`), omitBackground: true, captureBeyondViewport: true,
+    clip: { x: layout.left + v.img.x, y: layout.top + v.img.y, width: v.img.w, height: v.img.h } });
+  await page.evaluate(() => { window.__fgSaved.forEach(([e, val, pri]) => e.style.setProperty('background', val, pri)); });
+  v.fg = `fg-${String(k).padStart(2, '0')}.png`;
+}
+fs.writeFileSync(path.join(OUT, 'layout.json'), JSON.stringify({ product, ...layout, dpr: DPR, tile: TILE }, null, 1));
+await browser.close();
+if (layout.unseen.length) console.log('안 보이는 글:\n  ' + layout.unseen.join('\n  '));
+if (layout.dots.length) console.log('보이는 점 표시:\n  ' + [...new Set(layout.dots)].join('\n  '));
+if (layout.unloaded.length) console.log('안 불러온 이미지:\n  ' + layout.unloaded.join('\n  '));
+console.log(`높이 ${Math.round(layout.height)}px · 폭 ${Math.round(layout.width)} · 영상 ${layout.videos.length}개 · 글 ${layout.texts.length}조각`);
+console.log(OUT);
