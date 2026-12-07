@@ -30,12 +30,18 @@ design/03.jpg	https://shop-phinf.pstatic.net/20261207_17/1796574992277kpJGf_JPEG
 design/03b.jpg	https://shop-phinf.pstatic.net/20261207_38/17965749922952GVeY_JPEG/03b.jpg
 # 리뷰 구간(se-design.py --reviews, 2026-12-07) — 제목 r00 · 캡처 r01~r06
 design/r00.jpg	https://shop-phinf.pstatic.net/20261207_206/1796574994103ms3AP_JPEG/r00.jpg
-design/r01.jpg	https://shop-phinf.pstatic.net/20261207_253/1796574994097YxRQa_JPEG/r01.jpg
-design/r02.jpg	https://shop-phinf.pstatic.net/20261207_90/1796574994249LEEoR_JPEG/r02.jpg
-design/r03.jpg	https://shop-phinf.pstatic.net/20261207_107/1796574994373IoYWs_JPEG/r03.jpg
-design/r04.jpg	https://shop-phinf.pstatic.net/20261207_230/17965749946666rU2o_JPEG/r04.jpg
-design/r05.jpg	https://shop-phinf.pstatic.net/20261207_147/1796574994474M3ENG_JPEG/r05.jpg
-design/r06.jpg	https://shop-phinf.pstatic.net/20261207_139/17965749945419tXHP_JPEG/r06.jpg
+# design/r01.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_253/1796574994097YxRQa_JPEG/r01.jpg
+design/r01.jpg	
+# design/r02.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_90/1796574994249LEEoR_JPEG/r02.jpg
+design/r02.jpg	
+# design/r03.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_107/1796574994373IoYWs_JPEG/r03.jpg
+design/r03.jpg	
+# design/r04.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_230/17965749946666rU2o_JPEG/r04.jpg
+design/r04.jpg	
+# design/r05.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_147/1796574994474M3ENG_JPEG/r05.jpg
+design/r05.jpg	
+# design/r06.jpg 예전 주소(리뷰 화면 캡처판): https://shop-phinf.pstatic.net/20261207_139/17965749945419tXHP_JPEG/r06.jpg
+design/r06.jpg	
 design/04.gif	https://shop-phinf.pstatic.net/20261207_51/1796574992620852fn_GIF/04.gif
 design/05.gif	https://shop-phinf.pstatic.net/20261207_67/17965749929682TDWk_GIF/05.gif
 design/06.gif	https://shop-phinf.pstatic.net/20261207_299/1796574992839e8CKJ_GIF/06.gif
