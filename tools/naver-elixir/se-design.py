@@ -304,7 +304,8 @@ HEAD = '''<!DOCTYPE html>
 # 리뷰(2026-12-07 카드로 교체): 자사몰 크리마 리뷰 원문 bio-elixir/naver/reviews.json 을 se-review-cards.mjs 가
 #   크리마 디자인 그대로 배치 · 크기만 바꿔 1696px(848 × 2) 카드로 찍는다. 이전 방식(리뷰 화면 캡처 images/reviews/)은 쓰지 않음
 REVIEW_JSON = os.path.join(NAVER, 'reviews.json')
-REVIEW_TITLE = ('REVIEW', '실제 사용 후기')
+REVIEW_TITLE = ('REVIEW', '실제 사용 후기', 'AYROW 공식 온라인 스토어 고객 리뷰')  # 셋째 = 제목 아래 출처 표기(2026-12-08)
+REVIEW_DISCLAIMER = '※ 개인의 사용 경험에 따른 후기이며, 사용 결과는 개인에 따라 다를 수 있습니다.'  # 마지막 카드 아래(se-review-cards.mjs와 같은 문구)
 CLINICAL_HEAD = 'One Formula, Three Timepoints'  # 리뷰는 이 글로 시작하는 조각 바로 앞
 def review_alts():
     # 카드마다 alt = 태그 · 작성자 — 본문(하이라이트 표시 뺌)
@@ -314,7 +315,9 @@ def review_alts():
         if r['concern'] != '해당없음':
             tags.append(r['concern'])
         text = re.sub(r'\s+', ' ', r['body'].replace('[[', '').replace(']]', '')).strip()
-        out.append(f"별점 5점 · {' · '.join(tags)} · {r['author']} — {text}")
+        out.append(f"별점 5점 · {' · '.join(tags)} · {r['author']} — {text.replace('[br]', ' ')}")
+    if out:
+        out[-1] += ' ' + REVIEW_DISCLAIMER
     return out
 
 
