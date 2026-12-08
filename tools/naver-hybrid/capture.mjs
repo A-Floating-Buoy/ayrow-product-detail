@@ -136,6 +136,10 @@ const layout = await page.evaluate(async () => {
     /* 선베일 웰니스 기프팅 배너: 아래 노란 띠(GIFT READY · 9회분 세트 구성 문구)는 빼고 사진만(2026-12-07 사용자) — 원본 1772×2763, 띠는 2374부터 */
     [data-pdc] .pdc-banner__figure { overflow: hidden !important; aspect-ratio: 1772 / 2374 !important; height: auto !important; }
     [data-pdc] .pdc-banner__image { width: 100% !important; height: auto !important; max-width: none !important; }
+    /* LEARN ABOUT LTVE™ · VIEW THE STUDY 펼침 +/− 아이콘: 펼친 채 정지 화면이라 뺌(2026-12-08 사용자, 세트) */
+    [data-pdc] .pdc-disclosure__icon { display: none !important; }
+    /* 엘릭서 Hero 영상 아래 CONCENTRATE 사진: 사진 층이 섹션 위 여백으로 튀어나오게(병 -80px · 카드 -40px) 짜여 있어 Hero GIF에 붙어 보임 → 48px 내림(2026-12-08 사용자, 세트) */
+    [data-pdc] .pdc-concentrate__visual { margin-top: 48px !important; }
     /* 영상 위 전체화면 단추 */
     [data-pdc] .media-fullscreen-button { display: none !important; }
   `;
@@ -203,11 +207,26 @@ const layout = await page.evaluate(async () => {
     const box = v.closest('.fr-video')?.parentElement || v;
     const cs = getComputedStyle(v);
     let radius = parseFloat(cs.borderTopLeftRadius) || 0;
+    // 둥근 모서리: 영상 자체면 네 모서리 모두, 감싼 칸(overflow hidden)이면 영상 가장자리가 칸 가장자리와 맞닿은 모서리만
+    //   (2026-12-08 세트 Reverse AG Code 포뮬러 — 영상이 카드 위쪽만 채우는데 아래 모서리까지 둥글게 덮어 카드 왼쪽 경계가 흰 선으로 비쳤음)
+    let corners = [true, true, true, true];
     for (let p = v.parentElement; p && p !== root && !radius; p = p.parentElement) {
       if (getComputedStyle(p).overflow === 'hidden') radius = parseFloat(getComputedStyle(p).borderTopLeftRadius) || 0;
     }
+    // 둥근 모서리는 색 있는 카드 가장자리에 맞닿은 모서리만(2026-12-08 세트 Reverse AG Code 포뮬러 — 영상이 파란 카드 위쪽만 채우는데
+    //   아래 모서리까지 둥글게 바탕을 덮어, 영상보다 1px 안쪽인 카드 왼쪽 경계가 하단 좌측에 흰 선으로 비쳤음). 흰 · 연회색 바탕 위면 네 모서리 모두
+    if (radius) {
+      for (let p = v.parentElement; p && p !== root; p = p.parentElement) {
+        const m = getComputedStyle(p).backgroundColor.match(/\d+(\.\d+)?/g)?.map(Number) || [];
+        if (m.length >= 3 && (m[3] ?? 1) > 0.9 && !(m[0] > 240 && m[1] > 240 && m[2] > 240)) {
+          const a = v.getBoundingClientRect(), b = p.getBoundingClientRect(), near = (x, y) => Math.abs(x - y) < 1.5;
+          corners = [near(a.top, b.top), near(a.top, b.top), near(a.bottom, b.bottom), near(a.bottom, b.bottom)];
+          break;
+        }
+      }
+    }
     return { src: v.currentSrc || v.querySelector('source')?.src, section: v.closest('[data-pdc-section]')?.dataset.pdcSection,
-      fit: cs.objectFit, pos: cs.objectPosition, vw: v.videoWidth, vh: v.videoHeight, radius, img: rect(v), unit: rect(v) };
+      fit: cs.objectFit, pos: cs.objectPosition, vw: v.videoWidth, vh: v.videoHeight, radius, corners, img: rect(v), unit: rect(v) };
   });
   // 글 위치(대체텍스트용)
   const texts = [];
@@ -231,7 +250,9 @@ const layout = await page.evaluate(async () => {
   root.querySelectorAll('video').forEach((v) => { v.pause(); v.style.visibility = 'hidden'; });
   scrollTo(0, 0);
   return { unseen, unloaded, dots, top, height: root.getBoundingClientRect().height, width: root.getBoundingClientRect().width, left: root.getBoundingClientRect().left, videos, texts, alts,
-    sections: [...root.querySelectorAll('[data-pdc-section]')].map((e) => ({ name: e.dataset.pdcSection, ...rect(e) })) };
+    sections: [...root.querySelectorAll('[data-pdc-section]')].map((e) => ({ name: e.dataset.pdcSection, ...rect(e) })),
+    // 2단계가 조각을 나눌 기준 요소(세트 Harmony Ratio를 엘릭서 네이버판 조각으로 바꿔 끼울 때 그리드 끝)
+    marks: Object.fromEntries(['.pdc-harmony__stage'].map((q) => [q, root.querySelector(q) && rect(root.querySelector(q))]).filter((e) => e[1])) };
 });
 
 // 화면 높이(vh) 기준 크기 고정 — captureBeyondViewport가 찍는 동안 화면 높이를 타일 높이로 늘려
@@ -303,6 +324,72 @@ for (let k = 0; k < layout.videos.length; k++) {
   }
   console.log(`단계 카드 ${info.times.length}장면 (${v.section}: ${info.times.join(' · ')}초)`);
 }
+// 움직임 GIF(2026-12-08 사용자, 세트): Hero 「피부에 깊이를 더하는 · 피부 위에 보호를 더하는」 반짝임 · 임상 비교 슬라이더 · 그래프
+//   자리마다 프레임을 찍어 두고 2단계(design.py)가 GIF로 만든다. 규칙은 엘릭서 네이버판(tools/naver-elixir/capture.mjs)과 같다
+//   반짝임: 라이브 애니메이션(pdc-set-hero-shine 4.8초 반복, 두 줄이 반 바퀴 어긋남) 시간을 옮겨 가며 10fps
+//   비교: 시작 위치(--pdc-compare) 기준 사인 곡선 6.5초 한 바퀴 · 손잡이가 BEFORE/AFTER 표시를 넘지 않는 폭(붉은기 사진은 왼쪽 상처 자국 때문에 25%까지)
+//   그래프: 완성 상태 3.5초 → 빈 그래프 0.5초 → 선 1.4초(1.7배 느리게) · 시작점은 0.15초, 끝점 · 수치는 0.9초부터 나타남
+const anims = await page.evaluate(() => {
+  const root = document.querySelector('[data-pdc]');
+  const top = root.getBoundingClientRect().top + scrollY;
+  const rect = (e, pad = 0) => { const r = e.getBoundingClientRect(); return { x: r.left - pad, y: r.top + scrollY - top - pad, w: r.width + pad * 2, h: r.height + pad * 2 }; };
+  const vis = (e) => e.getBoundingClientRect().height > 0;
+  const out = [];
+  root.querySelectorAll('.pdc-set-hero__pair').forEach((e, i) => { e.dataset.nvAnim = `shine-${i}`; out.push({ id: e.dataset.nvAnim, kind: 'shine', rect: rect(e, 4) }); });
+  [...root.querySelectorAll('[data-pdc-compare]')].filter(vis).forEach((e, i) => {
+    e.dataset.nvAnim = `compare-${i}`;
+    const r = e.getBoundingClientRect(), pct = (x) => ((x - r.left) / r.width) * 100;
+    let lo = 0, hi = 100;
+    const b = e.querySelector('.pdc-timepoints__ba--before'), a = e.querySelector('.pdc-timepoints__ba--after');
+    if (b) lo = pct(b.getBoundingClientRect().right + 8);
+    if (a) hi = pct(a.getBoundingClientRect().left - 8);
+    if (e.querySelector('[class*="--redness-"]')) lo = Math.max(lo, 25);
+    const mid = parseFloat(getComputedStyle(e).getPropertyValue('--pdc-compare')) || 50;
+    out.push({ id: e.dataset.nvAnim, kind: 'compare', rect: rect(e), mid, amp: Math.max(0, Math.min(mid - lo, hi - mid) - 2) });
+  });
+  [...root.querySelectorAll('svg.pdc-chart')].filter(vis).forEach((e, i) => { e.dataset.nvAnim = `chart-${i}`; out.push({ id: e.dataset.nvAnim, kind: 'chart', rect: rect(e, 6) }); });
+  return out;
+});
+const SLOW = 1.7;
+const seq = (end, fps) => { const o = []; for (let t = 0; t < end; t += 1000 / fps) o.push(t); return o; };
+for (const a of anims) {
+  const fps = a.kind === 'shine' ? 10 : 12;
+  let times = a.kind === 'shine' ? seq(4800, fps) : a.kind === 'compare' ? seq(6500, fps) : null;
+  if (a.kind === 'chart') {
+    const end = 1400 * SLOW, step = 1000 / fps;
+    times = [];
+    for (let t = 0; t < 3500; t += step) times.push(end);
+    for (let t = 0; t < 500; t += step) times.push(0);
+    for (let t = 0; t <= end; t += step) times.push(t);
+    times = times.map((t) => t / SLOW);
+  }
+  const dir = `anim-${a.id}`;
+  fs.mkdirSync(path.join(OUT, dir));
+  for (let i = 0; i < times.length; i++) {
+    await page.evaluate((a, t) => {
+      const e = document.querySelector(`[data-nv-anim="${a.id}"]`);
+      if (a.kind === 'shine') {
+        e.querySelectorAll('.pdc-set-hero__role').forEach((r) => r.getAnimations().forEach((an) => { an.pause(); an.currentTime = t; }));
+      } else if (a.kind === 'compare') {
+        e.style.setProperty('--pdc-compare', (a.mid + a.amp * Math.sin((t / 6500) * Math.PI * 2)).toFixed(2) + '%');
+      } else {
+        const ease = (p) => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 4);
+        const set = (el, k, v) => el.style.setProperty(k, v, 'important');
+        e.querySelectorAll('.pdc-chart__line').forEach((l) => { if (!l.getAttribute('pathLength')) l.setAttribute('pathLength', '1'); set(l, 'stroke-dasharray', '1'); set(l, 'stroke-dashoffset', String(1 - ease(t / 1400))); });
+        e.querySelectorAll('.pdc-chart__dot, .pdc-chart__value, .pdc-set-proof__bracket').forEach((m) => {
+          const early = m.classList.contains('pdc-chart__dot--open') || m.getAttribute('text-anchor') === 'start';
+          const t0 = early ? 150 : 900;
+          set(m, 'opacity', String(ease((t - t0) / 420)));
+        });
+      }
+    }, a, times[i]);
+    await page.screenshot({ path: path.join(OUT, dir, `f${String(i).padStart(4, '0')}.png`), captureBeyondViewport: true,
+      clip: { x: layout.left + a.rect.x, y: layout.top + a.rect.y, width: a.rect.w, height: a.rect.h } });
+  }
+  a.frames = { dir, n: times.length, fps };
+  console.log(`움직임 ${a.id} ${times.length}프레임 · ${fps}fps${a.kind === 'compare' ? ` · ${(a.mid - a.amp).toFixed(1)}–${(a.mid + a.amp).toFixed(1)}%` : ''}`);
+}
+layout.anims = anims;
 fs.writeFileSync(path.join(OUT, 'layout.json'), JSON.stringify({ product, ...layout, dpr: DPR, tile: TILE }, null, 1));
 await browser.close();
 if (layout.unseen.length) console.log('안 보이는 글:\n  ' + layout.unseen.join('\n  '));

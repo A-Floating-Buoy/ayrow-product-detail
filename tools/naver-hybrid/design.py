@@ -58,6 +58,13 @@ PRODUCTS = {
         'dir': 'set/naver',
         'title': '스킨 롱제비티 레디 키트',
         'video_mode': {},
+        # 리뷰(2026-12-08 사용자): 「Two Products, Two Weeks」(set-clinical) 앞. 임상 띠가 연하늘이라 띠 위 흰 여백 가운데에서 자름(cut: above)
+        'reviews': {'json': 'set/naver/reviews.json', 'photos': 'set/naver/images/reviews/cards',
+                    'before_section': 'set-clinical', 'cut': 'above', 'label': '에이로우 구매 리뷰'},
+        # Harmony Ratio(2026-12-08 사용자 「엘릭서 상세 페이지와 같게」): 섹션 전체를 엘릭서 네이버판 조각 19 · 20으로 바꿔 끼움
+        #   (가운데 정렬 소개 · 7성분 그리드 · CORE ENGINE · SUPPORTING ACTIVES · FORMULA SUPPORT 2×2 · 비건 — 글은 세트와 같음)
+        'replace': [{'section': 'harmony',
+                     'images': ['bio-elixir/naver/images/se-one/design/19.jpg', 'bio-elixir/naver/images/se-one/design/20.jpg']}],
     },
 }
 STILL_AT = 1.0
@@ -150,9 +157,9 @@ def cover_filter(v, w, h):
     return f'crop={cw}:{ch}:{cx}:{cy},scale={w}:{h}:flags=lanczos'
 
 
-def corner_cover(bg, gx, gy, gw, gh, r):
+def corner_cover(bg, gx, gy, gw, gh, r, corners=(True, True, True, True)):
     m = Image.new('L', (gw, gh), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, gw - 1, gh - 1), radius=r, fill=255)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, gw - 1, gh - 1), radius=r, fill=255, corners=tuple(corners))
     cover = bg.crop((gx, gy, gx + gw, gy + gh)).convert('RGBA')
     cover.putalpha(m.point(lambda a: 255 - a))
     return cover
@@ -209,6 +216,33 @@ def make_gif(bgpath, src, vf, gx, gy, cover, out, tmp, layers=()):
     return fps, colors, size
 
 
+def make_anim_gif(work, v, crop, a, d, full_w, out, tmp, n):
+    # 움직임 GIF: 조각 바탕 위 자리(rect)에 capture.mjs가 찍은 프레임을 차례로 얹음
+    #   반짝임(Hero 문구 — 사진 위 넓은 띠)은 JPG와 같은 1720폭(이음매에서 선명도가 안 달라지게), 나머지는 848폭
+    G = 1 if v['kind'] == 'shine' else GIF_W / full_w
+    bg = crop if G == 1 else crop.resize((round(crop.width * G), round(crop.height * G)), Image.LANCZOS)
+    r = v['rect']
+    x0, y0 = round(r['x'] * d * G), round(r['y'] * d * G) - round(a * G)
+    w, h = round(r['w'] * d * G), round(r['h'] * d * G)
+    src = os.path.join(work, v['frames']['dir'])
+    fdir = os.path.join(tmp, f'{n}-anim')
+    os.makedirs(fdir, exist_ok=True)
+    for i, f in enumerate(sorted(os.listdir(src))):
+        fr = Image.open(os.path.join(src, f)).convert('RGB').resize((w, h), Image.LANCZOS)
+        cv = bg.copy(); cv.paste(fr, (x0, y0)); cv.save(os.path.join(fdir, f'f{i:04d}.png'))
+    fps = v['frames']['fps']
+    dither = 'bayer:bayer_scale=3' if v['kind'] == 'compare' else 'none'  # 사진은 디더링(엘릭서 비교 GIF와 같음)
+    for colors in (256, 128, 64):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(fdir, 'f%04d.png'),
+                        '-vf', f'split[a][b];[a]palettegen=max_colors={colors}:stats_mode=full[p];[b][p]paletteuse=dither={dither}:diff_mode=rectangle',
+                        '-loop', '0', out], check=True)
+        size = os.path.getsize(out)
+        if size <= GIF_LIMIT:
+            break
+        print(f'    {colors}색 {size / 1e6:.1f}MB — 한도 넘음, 낮춤')
+    return size, fps, colors
+
+
 def main():
     product = sys.argv[1]
     c = cfg(product)
@@ -248,7 +282,18 @@ def main():
             r = v['steps']['rect']
             bot = down(int(np.ceil((r['y'] + r['h']) * d)))
         units.append((top, bot, v))
+    for an in L.get('anims', []):  # 움직임 GIF 자리(반짝임 · 비교 · 그래프) — 자리 가장자리에서 바로 자름
+        r = an['rect']
+        units.append((max(0, int(r['y'] * d)), min(H, int(np.ceil((r['y'] + r['h']) * d))), an))
     units.sort(key=lambda u: u[0])
+    # 움직임 자리 사이 좁은 틈(비교 사진과 그래프 사이 2css 등)은 앞 GIF에 붙임 — 실 같은 JPG 조각이 생기지 않게
+    for i in range(len(units) - 1):
+        (t0, b0, u0), (t1, _, _) = units[i], units[i + 1]
+        if u0.get('frames') and 0 < t1 - b0 < 12 * d:
+            units[i] = (t0, t1, u0)
+    for (t0, b0, u0), (t1, b1, u1) in zip(units, units[1:]):
+        if t1 < b0:
+            raise SystemExit(f"움직임 · 영상 자리가 겹침: {u0.get('id', u0.get('section'))} · {u1.get('id', u1.get('section'))}")
 
     def split(a, b):
         out = []
@@ -283,7 +328,7 @@ def main():
     for top, bot, v in units:
         if top > y:
             pieces += [('jpg', a, b, None) for a, b in split(y, top)]
-        kind = 'gif' if c['video_mode'].get(v['section'], 'gif') == 'gif' else 'still'
+        kind = 'anim' if v.get('frames') else 'gif' if c['video_mode'].get(v['section'], 'gif') == 'gif' else 'still'
         pieces.append((kind, top, bot, v)); y = bot
     if y < H:
         pieces += [('jpg', a, b, None) for a, b in split(y, H)]
@@ -303,26 +348,73 @@ def main():
         merged.append(p)
     pieces = merged
 
-    # 리뷰 자리: 기준 섹션(before_section) 맨 위 여백(섹션 경계 구분선 바로 아래 흰 띠) 가운데에서 조각을 나누고 그 사이에 리뷰 이미지를 끼움
-    #   구분선 위로 넣으면 리뷰 끝 디스클레이머 아래에 카드 테두리 · 구분선이 두 줄로 겹쳐 보였음(2026-12-08)
-    if c.get('reviews'):
-        sec = [x for x in L.get('sections', []) if x['name'] == c['reviews']['before_section']]
-        if not sec:
-            raise SystemExit(f"리뷰 기준 섹션을 못 찾음: {c['reviews']['before_section']}")
-        ay = int(sec[0]['y'] * d)
-        y = min(ay, H - 1)
-        while y < H and not white[y]:  # 섹션 경계선(흰 줄 아닌 줄)을 지나
-            y += 1
-        e = y
-        while e < H and white[e]:  # 섹션 위 여백(흰 띠) 끝까지
-            e += 1
-        cut = (y + e) // 2
+    def run_mid(y, down=False):
+        # y가 흰 줄이면 그 흰 띠, 아니면 위(down이면 아래)로 가장 가까운 흰 띠의 가운데
+        while 0 < y < H - 1 and not white[y]:
+            y += 1 if down else -1
+        s0, e0 = y, y
+        while s0 > 0 and white[s0 - 1]:
+            s0 -= 1
+        while e0 < H and white[e0]:
+            e0 += 1
+        return (s0 + e0) // 2, (e0 - s0) / d
+
+    def split_at(pieces, cut):
         k = next(i for i, p in enumerate(pieces) if p[1] <= cut < p[2])
-        kind, a0, b0, v0 = pieces[k]
-        assert kind == 'jpg', '리뷰 자리가 영상 조각 안에 있음'
-        revs = [('img', cut, cut, {'path': p_, 'alt': a_}) for p_, a_ in make_reviews(c, full.width)]
-        pieces = pieces[:k] + [p for p in [('jpg', a0, cut, None)] if p[2] - p[1] > 2 * d] + revs + [('jpg', cut, b0, None)] + pieces[k + 1:]
-        print(f'리뷰 {len(revs) - 1}개 + 제목 → {cut / d:.0f}css(흰 띠 {(e - y) / d:.0f}css 가운데)')
+        kind, a0, b0, _ = pieces[k]
+        assert kind == 'jpg', f'나눌 자리({cut / d:.0f}css)가 영상 · 움직임 조각 안에 있음'
+        return pieces[:k] + [p for p in [('jpg', a0, cut, None), ('jpg', cut, b0, None)] if p[2] - p[1] > 2 * d] + pieces[k + 1:]
+
+    def insert_at(pieces, cut, imgs):
+        pieces = split_at(pieces, cut)
+        k = next((i for i, p in enumerate(pieces) if p[1] >= cut), len(pieces))
+        return pieces[:k] + [('img', cut, cut, {'path': p_, 'alt': a_}) for p_, a_ in imgs] + pieces[k:]
+
+    sec = {x['name']: x for x in L.get('sections', [])}
+
+    # 바꿔 끼우기(세트 Harmony Ratio → 엘릭서 네이버판 조각): 섹션 위 흰 띠 ~ 기준 요소 아래 흰 띠 사이를 들어내고 그 자리에 이미지
+    for rp in c.get('replace', []):
+        s_ = sec[rp['section']]
+        m_ = L['marks'][rp['until']] if rp.get('until') else s_  # until 없으면 섹션 끝까지
+        c0, _ = run_mid(int(s_['y'] * d))
+        c1, _ = run_mid(int(np.ceil((m_['y'] + m_['h']) * d)), down=True)
+        pieces = split_at(split_at(pieces, c0), c1)
+        ealts = {}
+        for img in rp['images']:
+            aj = os.path.join(ROOT, os.path.dirname(img), 'alts.json')
+            ealts.update({os.path.join(os.path.dirname(img), os.path.basename(x['file'])): x['alt'] for x in json.load(open(aj, encoding='utf-8'))})
+        k = next(i for i, p in enumerate(pieces) if p[1] >= c0)
+        pieces = [p for p in pieces if not (c0 <= p[1] and p[2] <= c1)]
+        pieces[k:k] = [('img', c0, c0, {'path': os.path.join(ROOT, img), 'alt': ealts.get(img, ''), 'replace': rp['section']}) for img in rp['images']]
+        print(f"바꿔 끼움 {rp['section']} {c0 / d:.0f}~{c1 / d:.0f}css → {len(rp['images'])}장")
+
+    # 리뷰 자리: 기준 섹션(before_section) 위 · 아래 흰 띠 가운데에서 조각을 나누고 그 사이에 리뷰 이미지를 끼움
+    #   below(기본, 선베일): 섹션 경계 구분선 바로 아래 흰 띠 — 구분선 위로 넣으면 디스클레이머 아래에 카드 테두리 · 구분선이 두 줄로 겹쳐 보였음(2026-12-08)
+    #   above(세트): 섹션이 색 띠라 띠 바로 위 흰 여백 가운데
+    if c.get('reviews'):
+        rv = c['reviews']
+        if rv['before_section'] not in sec:
+            raise SystemExit(f"리뷰 기준 섹션을 못 찾음: {rv['before_section']}")
+        ay = min(int(sec[rv['before_section']]['y'] * d), H - 1)
+        if rv.get('cut') == 'above':
+            cut, run = run_mid(ay - 1)
+        else:
+            y = ay
+            while y < H and not white[y]:  # 섹션 경계선(흰 줄 아닌 줄)을 지나
+                y += 1
+            cut, run = run_mid(y)
+        revs = make_reviews(c, full.width)
+        pieces = insert_at(pieces, cut, revs)
+        print(f'리뷰 {len(revs) - 1}개 + 제목 → {cut / d:.0f}css(흰 띠 {run:.0f}css 가운데)')
+
+    # 나누기 · 끼우기로 생긴 짧은 흰 JPG 조각(120css 미만)은 앞(없으면 뒤) JPG 조각에 붙임
+    out_ = []
+    for p in pieces:
+        if p[0] == 'jpg' and p[2] - p[1] < 120 * d and white[p[1]:p[2]].all() and out_ and out_[-1][0] == 'jpg' and out_[-1][2] == p[1]:
+            out_[-1] = ('jpg', out_[-1][1], p[2], None)
+            continue
+        out_.append(p)
+    pieces = out_
 
     os.makedirs(c['out'], exist_ok=True)
     for f in os.listdir(c['out']):
@@ -331,7 +423,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix='naver-hybrid-gif-')
     result = []
     for n, (kind, a, b, v) in enumerate(pieces, 1):
-        ext = 'gif' if kind == 'gif' else 'jpg'
+        ext = 'gif' if kind in ('gif', 'anim') else 'jpg'
         name = f'{n:02d}.{ext}'
         path = os.path.join(c['out'], name)
         note = ''
@@ -341,12 +433,16 @@ def main():
                 im = im.resize((full.width, round(im.height * full.width / im.width)), Image.LANCZOS)
             im.save(path, quality=92, subsampling=0, optimize=True)
             size = os.path.getsize(path)
-            result.append({'file': f'design/{name}', 'y': a / d, 'h': im.height / d, 'bytes': size, 'alt': v['alt'], 'review': True})
-            print(f'{name}  리뷰            높이 {im.height / d:5.0f}  {size / 1e6:5.2f}MB')
+            result.append({'file': f'design/{name}', 'y': a / d, 'h': im.height / d, 'bytes': size, 'alt': v['alt'],
+                           **({'replace': v['replace']} if v.get('replace') else {'review': True})})
+            print(f"{name}  {'바꿔 끼움 ' + v['replace'] if v.get('replace') else '리뷰':14s} 높이 {im.height / d:5.0f}  {size / 1e6:5.2f}MB")
             continue
         crop = full.crop((0, a, full.width, b))
         if kind == 'jpg':
             crop.save(path, quality=95, subsampling=0, optimize=True)
+        elif kind == 'anim':
+            size, fps, colors = make_anim_gif(work, v, crop, a, d, full.width, path, tmp, n)
+            note = f" · {v['kind']} {v['frames']['n']}프레임 {fps}fps {colors}색"
         else:
             src = fetch_video(c, v)
             if kind == 'gif':
@@ -360,7 +456,7 @@ def main():
             vf = cover_filter(v, gw, gh)
             r = round(v['radius'] * dg)
             # 영상 위에 얹는 층 = 둥근 모서리 덮개 + 영상 위 글(capture.mjs fg-NN.png)
-            over = corner_cover(bg, gx, gy, gw, gh, r) if r else Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
+            over = corner_cover(bg, gx, gy, gw, gh, r, v.get('corners', (True,) * 4)) if r else Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
             fgp = os.path.join(work, v.get('fg', '-'))
             if os.path.exists(fgp):
                 fg = Image.open(fgp).convert('RGBA').resize((gw, gh), Image.LANCZOS)
@@ -399,7 +495,7 @@ def main():
         alt = ' '.join(t for y0, t in items if a <= y0 < b)
         size = os.path.getsize(path)
         result.append({'file': f'design/{name}', 'y': a / d, 'h': (b - a) / d, 'bytes': size, 'alt': alt,
-                       **({'video': v['section']} if v else {})})
+                       **({'anim': v['id']} if kind == 'anim' else {'video': v['section']} if v else {})})
         print(f'{name}  {a / d:7.0f}~{b / d:7.0f}css  높이 {(b - a) / d:5.0f}  {size / 1e6:5.2f}MB  글 {len(alt)}자{note}')
     json.dump(result, open(os.path.join(c['out'], 'alts.json'), 'w'), ensure_ascii=False, indent=1)
     print(f'{len(result)}장 → {os.path.relpath(c["out"], ROOT)} · 합계 {sum(r["bytes"] for r in result) / 1e6:.1f}MB')
