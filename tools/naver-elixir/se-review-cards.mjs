@@ -5,7 +5,8 @@
 //   하이라이트: 브랜드 크림 #F7F1A0 반투명 + multiply
 //   원문: bio-elixir/naver/reviews.json ([[ ]] = 하이라이트 · [br] = 문단 안 줄바꿈)
 //   마지막 카드 아래: 디스클레이머(DISCLAIMER, 12px · 행간 1.6 회색 — 원본 임상 각주와 같은 크기, 2026-12-08) · 사진: bio-elixir/naver/images/reviews/cards/photo-NN.jpg
-//   실행: node tools/naver-elixir/se-review-cards.mjs <결과 폴더> → card-01.png ~ (se-design.py --reviews 가 부름)
+//   실행: node tools/naver-elixir/se-review-cards.mjs <결과 폴더> [reviews.json] [사진 폴더] [폭px] → card-01.png ~ (se-design.py --reviews 가 부름)
+//   다른 제품(2026-12-08 선베일): 셋째 · 넷째 · 다섯째 인자로 원문 · 사진 · 폭(하이브리드 조각과 같은 1720)을 준다. 사진이 null이면 글만, 피부 정보가 없으면 그 태그만 뺌
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,11 +15,11 @@ const require = createRequire(path.join(import.meta.dirname, '../pdc-compare/pac
 const puppeteer = require('puppeteer-core');
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'bio-elixir/naver/reviews.json'), 'utf8')).reviews;
-const PHOTOS = path.join(ROOT, 'bio-elixir/naver/images/reviews/cards');
-const out = process.argv[2];
+const [out, dataArg, photosArg, widthArg] = process.argv.slice(2);
+const DATA = JSON.parse(fs.readFileSync(path.resolve(dataArg || path.join(ROOT, 'bio-elixir/naver/reviews.json')), 'utf8')).reviews;
+const PHOTOS = path.resolve(photosArg || path.join(ROOT, 'bio-elixir/naver/images/reviews/cards'));
 const W = 480;
-const DPR = 1696 / W;
+const DPR = Number(widthArg || 1696) / W;
 
 // 크리마 별(icons.svg #icon-star) · 색
 const STAR = '<svg viewBox="0 0 14 14" width="18" height="18" style="display:block;fill:#3375B9;"><path d="M6.882.584L4.95 4.681l-4.33.662c-.112.017-.167.193-.07.291l3.12 3.18-.736 4.487c-.023.142.097.234.189.183L7 11.35l3.877 2.134c.092.05.212-.04.19-.183l-.736-4.487 3.119-3.18c.097-.098.042-.274-.07-.291L9.05 4.68 7.118.584c-.053-.112-.183-.112-.236 0z" fill-rule="evenodd"/></svg>';
@@ -29,7 +30,8 @@ export const DISCLAIMER = '※ 개인의 사용 경험에 따른 후기이며, �
 const tags = (r) => {
   const t = [];
   if (r.repurchase) t.push('재구매');
-  t.push(`${r.skin_type} 피부`, r.age);
+  if (r.skin_type) t.push(`${r.skin_type} 피부`);
+  if (r.age) t.push(r.age);
   if (r.concern && r.concern !== '해당없음') t.push(r.concern === '민감성' ? '민감성 피부' : `${r.concern} 고민`);
   return t.map((x) => `<span class="tag">${esc(x)}</span>`).join('');
 };
@@ -70,7 +72,7 @@ for (const [k, r] of DATA.entries()) {
 <div id="c"><div class="card${last}">
   <div class="top"><div class="stars">${STAR.repeat(5)}</div><div class="tags">${tags(r)}</div></div>
   <div class="who"><b>${esc(r.author)}</b><i>·</i><span>${esc(r.date)}</span></div>
-  <div class="main"><div class="text">${body(r.body)}</div><img class="photo" src="file://${path.join(PHOTOS, r.photo)}"></div>
+  <div class="main"><div class="text">${body(r.body)}</div>${r.photo ? `<img class="photo" src="file://${path.join(PHOTOS, r.photo)}">` : ''}</div>
 </div>${last ? `<p class="note">${esc(DISCLAIMER)}</p>` : ''}</div></body></html>`;
   const tmp = path.join(out, `card-${String(k + 1).padStart(2, '0')}.html`);
   fs.writeFileSync(tmp, html);

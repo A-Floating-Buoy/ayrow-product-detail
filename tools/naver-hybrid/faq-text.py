@@ -23,7 +23,11 @@ def clean(s):
 
 
 def paras(block):
-    return [clean(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', block, re.S)]
+    # 문단과 목록 항목을 원본 순서대로. 목록(<ul><li>)은 「• 」 붙인 문단으로(2026-12-08: 예전엔 목록 문장이 빠졌음)
+    out = []
+    for m in re.finditer(r'<p[^>]*>(.*?)</p>|<li[^>]*>(.*?)</li>', block, re.S):
+        out.append(clean(m.group(1)) if m.group(1) is not None else '• ' + clean(m.group(2)))
+    return out
 
 
 Q = '<p style="font-size:19px;line-height:1.5;color:#0077BF;"><strong>Q. {}</strong></p>'

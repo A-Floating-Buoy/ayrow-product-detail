@@ -17,6 +17,7 @@
 import hashlib
 import html
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -38,6 +39,7 @@ FLAT = 3          # 단색 줄: 줄 안 색 차이(채널별 최댓값 - 최솟�
 GIF_W = 848
 GIF_LIMIT = 19.5e6  # 업로드 한도 20MB 안쪽
 # GIF 설정 사다리: (fps, 색 수) — 앞에서부터 시도해 한도 안에 드는 첫 설정
+RESERVE = 10  # 단계 카드 GIF에서 카드 색으로 따로 남기는 색 수
 LADDER = [(10, 128), (8, 128), (8, 96), (6, 96), (6, 64), (5, 64), (4, 64)]
 
 PRODUCTS = {
@@ -46,6 +48,11 @@ PRODUCTS = {
         'title': '리버스 AG 코드™ 선베일',
         # 영상(구역 이름) → 'gif' | 'still'(정지 jpg — 영상 STILL_AT초 장면) — 2026-12-07 사용자: 전부 GIF로 만들어 보고 아니면 정지로
         'video_mode': {'hero': 'gif', 'film-membrane-standard': 'gif', 'how-it-works': 'gif', 'reverse-ag-code-formula': 'gif', 'how-to-use': 'gif'},
+        # 리뷰(2026-12-08 사용자): Aeroflow · Invisible · Seamless · Gentle(hero) 다음 = 모델 사진(problem 섹션) 앞
+        #   처음엔 모델 사진 다음(「선케어가 가장 먼저 무너지는 자리」 앞)이었으나 사진이 problem 섹션의 대표 이미지라 섹션째 뒤로
+        #   카드는 엘릭서 도구(se-review-cards.mjs)로 1720폭
+        'reviews': {'json': 'sun-veil/naver/reviews.json', 'photos': 'sun-veil/naver/images/reviews/cards',
+                    'before_section': 'problem', 'label': '선베일 구매 리뷰'},
     },
     'set': {
         'dir': 'set/naver',
@@ -54,6 +61,27 @@ PRODUCTS = {
     },
 }
 STILL_AT = 1.0
+REVIEW_TITLE = ('REVIEW', '실제 사용 후기', 'AYROW 공식 온라인 스토어 고객 리뷰')  # 엘릭서와 같은 제목 · 출처
+REVIEW_DISCLAIMER = '※ 개인의 사용 경험에 따른 후기이며, 사용 결과는 개인에 따라 다를 수 있습니다.'  # se-review-cards.mjs가 마지막 카드 아래에 찍는 문구
+
+
+def make_reviews(c, W):
+    # 리뷰 제목 + 카드 이미지(폭 W)를 엘릭서 도구로 찍어 [(png 경로, alt)] 로
+    rv = c['reviews']
+    work = tempfile.mkdtemp(prefix='naver-reviews-')
+    title = os.path.join(work, 'title.png')
+    subprocess.run(['node', os.path.join(ROOT, 'tools/naver-elixir/se-review-title.mjs'), title, *REVIEW_TITLE], check=True)
+    subprocess.run(['node', os.path.join(ROOT, 'tools/naver-elixir/se-review-cards.mjs'), work,
+                    os.path.join(ROOT, rv['json']), os.path.join(ROOT, rv['photos']), str(W)], check=True)
+    cards = sorted(f for f in os.listdir(work) if f.startswith('card-') and f.endswith('.png'))
+    alts = []
+    for r in json.load(open(os.path.join(ROOT, rv['json']), encoding='utf-8'))['reviews']:
+        tags = (['재구매'] if r.get('repurchase') else []) + [t for t in (r.get('skin_type') and r['skin_type'] + ' 피부', r.get('age'),
+                                                                  r.get('concern') if r.get('concern') not in (None, '해당없음') else None) if t]
+        text = re.sub(r'\s+', ' ', r['body'].replace('[[', '').replace(']]', '').replace('[br]', ' ')).strip()
+        alts.append(f"{rv['label']} — 별점 5점 · {' · '.join(tags)} · {r['author']} — {text}")
+    alts[-1] += ' ' + REVIEW_DISCLAIMER
+    return [(title, ' · '.join(REVIEW_TITLE))] + [(os.path.join(work, f), a) for f, a in zip(cards, alts)]
 
 
 def cfg(product):
@@ -130,16 +158,49 @@ def corner_cover(bg, gx, gy, gw, gh, r):
     return cover
 
 
-def make_gif(bgpath, src, vf, gx, gy, cover, out, tmp):
+def make_gif(bgpath, src, vf, gx, gy, cover, out, tmp, layers=()):
+    # layers: (png, x, y, 시작초, 끝초) — 그 시간에만 얹는 층(영상과 맞물린 단계 카드)
     for fps, colors in LADDER:
         args = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(fps), '-i', bgpath, '-i', src]
         fg = f'[1]fps={fps},{vf}[g];[0][g]overlay={gx}:{gy}:shortest=1'
         if cover:
             args += ['-i', cover]
             fg += f'[v0];[v0][2]overlay={gx}:{gy}'
-        args += ['-filter_complex',
-                 f'{fg},split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];'
-                 f'[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', out]
+        n0 = 3 if cover else 2
+        for j, (lp, lx, ly, t0, t1) in enumerate(layers):
+            args += ['-i', lp]
+            fg += f"[l{j}];[l{j}][{n0 + j}]overlay={lx}:{ly}:enable='between(t,{t0},{t1})'"
+        if layers:
+            # 단계 카드가 있으면 색표를 둘로 나눠 만듦(2026-12-08): 영상 색은 움직이는 부분 기준(diff)으로 colors - RESERVE개,
+            #   카드 색(파랑 글자 · 크림 · 회색 · 흰색 등)은 카드 장면에서 RESERVE개를 따로 뽑아 합침
+            #   — full로 한 번에 뽑으면 넓은 카드 바탕이 색을 차지해 영상 화질이 떨어졌고, diff만 쓰면 카드 파랑이 회색이 됐음
+            pal = os.path.join(tmp, 'pal-video.png')
+            subprocess.run(args + ['-filter_complex', f'{fg},palettegen=max_colors={colors - RESERVE}:stats_mode=diff', '-update', '1', '-frames:v', '1', pal], check=True)
+            vids = list(dict.fromkeys(Image.open(pal).convert('RGB').getdata()))[:colors - RESERVE]
+            strip = Image.new('RGB', (sum(Image.open(l[0]).width for l in layers), max(Image.open(l[0]).height for l in layers)))
+            x = 0
+            for l in layers:
+                im = Image.open(l[0]).convert('RGB'); strip.paste(im, (x, 0)); x += im.width
+            # 카드 후보 64색 중에서 「영상 색표로 가장 못 나타내는 색」(픽셀 수 × 가장 가까운 색과의 거리²)부터 차례로 RESERVE개
+            #   — 많이 쓰인 순서로만 고르면 흰색 · 회색만 남고 면적이 작은 파란 글자가 빠졌음
+            q = strip.quantize(64, method=Image.Quantize.MEDIANCUT).convert('RGB')
+            cand = q.getcolors(64 * 4)
+            cols = list(dict.fromkeys(vids))
+            for _ in range(RESERVE):
+                d2 = lambda c_: min(sum((a_ - b_) ** 2 for a_, b_ in zip(c_, v_)) for v_ in cols)
+                n_, best = max(((n_ * d2(c_), c_) for n_, c_ in cand), key=lambda t: t[0])
+                if n_ == 0:
+                    break
+                cols.append(best)
+            cols += [cols[-1]] * (256 - len(cols))
+            pim = Image.new('RGB', (16, 16)); pim.putdata(cols[:256])
+            palp = os.path.join(tmp, 'pal.png'); pim.save(palp)
+            args += ['-i', palp, '-filter_complex',
+                     f'{fg}[x];[x][{n0 + len(layers)}]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', out]
+        else:
+            args += ['-filter_complex',
+                     f'{fg},split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];'
+                     f'[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', out]
         subprocess.run(args, check=True)
         size = os.path.getsize(out)
         if size <= GIF_LIMIT:
@@ -183,6 +244,9 @@ def main():
     for v in L['videos']:
         top = up(int(v['img']['y'] * d))
         bot = down(int(np.ceil((v['img']['y'] + v['img']['h']) * d)))
+        if v.get('steps'):  # 단계 카드까지 GIF에 넣음
+            r = v['steps']['rect']
+            bot = down(int(np.ceil((r['y'] + r['h']) * d)))
         units.append((top, bot, v))
     units.sort(key=lambda u: u[0])
 
@@ -239,6 +303,27 @@ def main():
         merged.append(p)
     pieces = merged
 
+    # 리뷰 자리: 기준 섹션(before_section) 맨 위 여백(섹션 경계 구분선 바로 아래 흰 띠) 가운데에서 조각을 나누고 그 사이에 리뷰 이미지를 끼움
+    #   구분선 위로 넣으면 리뷰 끝 디스클레이머 아래에 카드 테두리 · 구분선이 두 줄로 겹쳐 보였음(2026-12-08)
+    if c.get('reviews'):
+        sec = [x for x in L.get('sections', []) if x['name'] == c['reviews']['before_section']]
+        if not sec:
+            raise SystemExit(f"리뷰 기준 섹션을 못 찾음: {c['reviews']['before_section']}")
+        ay = int(sec[0]['y'] * d)
+        y = min(ay, H - 1)
+        while y < H and not white[y]:  # 섹션 경계선(흰 줄 아닌 줄)을 지나
+            y += 1
+        e = y
+        while e < H and white[e]:  # 섹션 위 여백(흰 띠) 끝까지
+            e += 1
+        cut = (y + e) // 2
+        k = next(i for i, p in enumerate(pieces) if p[1] <= cut < p[2])
+        kind, a0, b0, v0 = pieces[k]
+        assert kind == 'jpg', '리뷰 자리가 영상 조각 안에 있음'
+        revs = [('img', cut, cut, {'path': p_, 'alt': a_}) for p_, a_ in make_reviews(c, full.width)]
+        pieces = pieces[:k] + [p for p in [('jpg', a0, cut, None)] if p[2] - p[1] > 2 * d] + revs + [('jpg', cut, b0, None)] + pieces[k + 1:]
+        print(f'리뷰 {len(revs) - 1}개 + 제목 → {cut / d:.0f}css(흰 띠 {(e - y) / d:.0f}css 가운데)')
+
     os.makedirs(c['out'], exist_ok=True)
     for f in os.listdir(c['out']):
         os.remove(os.path.join(c['out'], f))
@@ -249,8 +334,17 @@ def main():
         ext = 'gif' if kind == 'gif' else 'jpg'
         name = f'{n:02d}.{ext}'
         path = os.path.join(c['out'], name)
-        crop = full.crop((0, a, full.width, b))
         note = ''
+        if kind == 'img':
+            im = Image.open(v['path']).convert('RGB')
+            if im.width != full.width:
+                im = im.resize((full.width, round(im.height * full.width / im.width)), Image.LANCZOS)
+            im.save(path, quality=92, subsampling=0, optimize=True)
+            size = os.path.getsize(path)
+            result.append({'file': f'design/{name}', 'y': a / d, 'h': im.height / d, 'bytes': size, 'alt': v['alt'], 'review': True})
+            print(f'{name}  리뷰            높이 {im.height / d:5.0f}  {size / 1e6:5.2f}MB')
+            continue
+        crop = full.crop((0, a, full.width, b))
         if kind == 'jpg':
             crop.save(path, quality=95, subsampling=0, optimize=True)
         else:
@@ -279,7 +373,21 @@ def main():
                 cp = None
                 if has_over:
                     cp = os.path.join(tmp, f'{n}-over.png'); over.save(cp)
-                fps, colors, size = make_gif(bgp, src, vf, gx, gy, cp, path, tmp)
+                layers = []
+                if v.get('steps'):
+                    r, shots = v['steps']['rect'], v['steps']['shots']
+                    # 바깥으로 1px씩 넓혀 덮음(반올림 틈으로 밑 장면의 활성 카드 색이 비치던 것)
+                    x0, y0 = int(r['x'] * dg) - 1, int(r['y'] * dg) - 1
+                    x1, y1 = int(np.ceil((r['x'] + r['w']) * dg)) + 1, int(np.ceil((r['y'] + r['h']) * dg)) + 1
+                    sx, sy, sw, sh = x0, y0 - round(a * G), x1 - x0, y1 - y0
+                    for i, sh_ in enumerate(shots):
+                        lp = os.path.join(tmp, f'{n}-step{i}.png')
+                        Image.open(os.path.join(work, sh_['file'])).convert('RGB').resize((sw, sh), Image.LANCZOS).save(lp)
+                        t0 = 0 if i == 0 else sh_['t']
+                        t1 = shots[i + 1]['t'] if i + 1 < len(shots) else 9999
+                        layers.append((lp, sx, sy, t0, t1))
+                    note += f' · 단계 카드 {len(shots)}장면'
+                fps, colors, size = make_gif(bgp, src, vf, gx, gy, cp, path, tmp, layers)
                 note += f' · {fps}fps {colors}색'
             else:
                 fr = os.path.join(tmp, f'{n}-frame.png')
@@ -299,7 +407,7 @@ def main():
 
 
 def write_html(c, result):
-    img = '<p style="text-align:center;"><img src="images/{}" alt="{}"></p>'
+    img = '<p style="margin:0;line-height:0;text-align:center;"><img src="images/{}" alt="{}" style="display:block;width:100%;height:auto;margin:0 auto;"></p>'  # 조각 사이 문단 여백 0 — 띠 안 이음매 안 보이게(2026-12-08 사용자)
     body = [img.format(r['file'], html.escape(r['alt'])) for r in result]
     text_path = os.path.join(c['base'], f"{os.path.basename(os.path.dirname(c['base']))}-design-text.html")
     text = open(text_path, encoding='utf-8').read() if os.path.exists(text_path) else ''

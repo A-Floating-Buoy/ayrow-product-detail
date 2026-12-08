@@ -60,6 +60,17 @@ const layout = await page.evaluate(async () => {
     [data-pdc] *, [data-pdc] *::before, [data-pdc] *::after { transition: none !important; }
     [data-pdc] [data-scroll-reveal], [data-pdc] .is-revealed { opacity: 1 !important; transform: none !important; }
     /* 아코디언(이런 순간 · 그 밖) 펼침 */
+    /* 아코디언 +/− 아이콘: 네이버는 펼친 채 정지 화면이라 뺌(2026-12-08 사용자) */
+    [data-pdc] .accordion-ui__title::before, [data-pdc] .accordion-ui__title::after { display: none !important; }
+    /* At a Glance 01 얼굴 위 패치 윤곽선: 그리는 애니메이션 대신 다 그려진 상태(라이브 동작 줄이기와 같음) */
+    [data-pdc] .pdc-at-glance__shape-mask-path { opacity: 1 !important; animation: none !important; stroke-dashoffset: 0 !important; }
+    /* Reverse AG Code 포뮬러 카드: 배경을 영상 배경색(#0076BF, mp4에서 잰 값)에 맞춤 — 원래 #0082C8이라 영상 칸과 경계가 보였음(2026-12-08 사용자) */
+    [data-pdc] .pdc-formula-code__hero { --pdc-formula-hero-bg: #0076BF !important; }
+    /* 포뮬러 하단 비건 성분 사진(모바일 480×599 칸에서 좌우 왕복): 네이버는 정지 — 포도송이 · 유리병 / 유리볼 · 장미가 2×2로 차게
+       높이 622px(원본의 0.4858배) · 왼쪽으로 593px: 포도송이는 왼쪽으로 흘러 나가고, 유리병 뚜껑이 오른쪽 끝에 맞닿고, 블루베리 · 유리돔은 빠짐(2026-12-08 사용자, section-preview로 맞춤) */
+    [data-pdc] .pdc-formula-code-banner__frame[data-pdc-scroll-pan] img { animation: none !important; height: 622px !important; transform: translate3d(-593px, 0, 0) !important; }
+    /* 리버스 AG 코드 선베일 카드: 닫힌 상태(다이어그램)만, 친절한 설명 버튼 · 펼친 글은 뺌(2026-12-08 사용자) */
+    [data-pdc] .pdc-standard-detail { display: none !important; }
     [data-pdc] .accordion-ui__content { display: block !important; height: auto !important; max-height: none !important; opacity: 1 !important; visibility: visible !important; overflow: visible !important; }
     /* 넘김(Swiper: At a Glance · 검증 데이터 카드) 세로로 풀기 */
     [data-pdc] .swiper { overflow: visible !important; }
@@ -69,6 +80,25 @@ const layout = await page.evaluate(async () => {
     [data-pdc] .pdc-at-glance__copy { max-height: none !important; overflow: visible !important; opacity: 1 !important; transform: none !important; }
     [data-pdc] .pdc-proof-data__slide::before { display: none !important; }
     [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide + .pdc-proof-data__slide { padding-left: 0 !important; }
+    /* 「데이터로 검증된 기술」 수치(투습도 · UVB …): 세로로 펼친 항목 사이 가로 구분선 — 라이브는 가로 넘김용 세로 선(2026-12-08 사용자) */
+    [data-pdc] .pdc-proof-data__swiper--metric .swiper-wrapper { gap: 0 !important; }
+    [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide { padding: 24px 0 !important; }
+    [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide + .pdc-proof-data__slide { border-top: 1px solid var(--pdc-proof-data-rule-color, #BFDDEF) !important; }
+    /* 검증 카드 4장(피부 적합성 · 물성 & 설계 · 숨 쉬는 구조 데이터 · 자외선 차단 성능) 2×2(2026-12-08 사용자, section-preview.mjs로 비교 후 결정)
+       항목 이름 위 · 값 아래(굵게, 괄호 설명은 같은 줄) · 항목은 위에서부터 · 각주는 카드 바닥에 한 줄(10.5px — em은 카드 글자 기준이라 커짐)
+       자외선 카드(4번째)는 값이 짧아 이름-값 좌우 한 줄 — 4항목이어도 옆 카드보다 길어지지 않게 */
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .swiper-wrapper { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; flex-direction: unset !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__slide { width: auto !important; min-width: 0 !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__card { display: flex !important; flex-direction: column !important; min-height: 0 !important; height: 100% !important; padding: 20px 14px !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__card h3 { padding-bottom: 12px !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__table { flex: none !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__row { display: block !important; padding-bottom: 10px !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__row dt { opacity: .75; margin-bottom: 2px !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__row dd { font-weight: 700 !important; }
+    [data-pdc] .pdc-proof-data__row dd br { display: none !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__footnote { margin-top: auto !important; padding-top: 16px !important; font-size: 10.5px !important; letter-spacing: -0.03em !important; white-space: nowrap !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__slide:nth-child(4) .pdc-proof-data__row { display: flex !important; justify-content: space-between !important; align-items: baseline !important; gap: 8px !important; }
+    [data-pdc] .pdc-proof-data__swiper:not(.pdc-proof-data__swiper--metric) .pdc-proof-data__slide:nth-child(4) .pdc-proof-data__row dt { margin-bottom: 0 !important; }
     [data-pdc] .swiper-pagination, [data-pdc] .swiper-button-prev, [data-pdc] .swiper-button-next, [data-pdc] .swiper-notification { display: none !important; }
     /* 엘릭서 임상 탭 패널: 모두 보이게 · 4주 그래프 줄은 세로로 */
     [data-pdc] .pdc-timepoints__panels { display: block !important; }
@@ -90,6 +120,19 @@ const layout = await page.evaluate(async () => {
     /* 비교표: 가로 스크롤 대신 칸 안에 */
     [data-pdc] .pdc-compare__cards { overflow: visible !important; }
     [data-pdc] .pdc-compare__cards > *, [data-pdc] .pdc-compare__cards table { width: 100% !important; min-width: 0 !important; }
+    /* 선베일 비교표: 2열(기존 선패치) · 3열(에이로우 선베일) 같은 폭 — 1열(항목)만 고정, 나머지를 반씩(2026-12-08 사용자) */
+    [data-pdc] .pdc-compare-table__col-ayrow { width: auto !important; }
+    /* 비교표 글자 크기(2026-12-08 사용자): 본문 14px · 인용 15px 한 줄 · 1열 64px · 줄바꿈은 균형 있게(형태 줄만 두 줄)
+       글자 크기가 안쪽 span.ml-ko에 따로 걸려 있어 그것까지 지정 */
+    [data-pdc] .pdc-compare-table__col-label { width: 64px !important; }
+    [data-pdc] .pdc-compare-table tbody th, [data-pdc] .pdc-compare-table tbody td, [data-pdc] .pdc-compare-table tbody th .ml-ko, [data-pdc] .pdc-compare-table tbody td .ml-ko { font-size: 14px !important; letter-spacing: -0.02em !important; }
+    [data-pdc] .pdc-compare-table tbody td { text-wrap: balance !important; }
+    /* 3열 넓힘(2026-12-08 사용자): 2열 폭 156px 고정 · 2열 오른쪽 여백 1.25em · 3열 왼쪽 12px → 3열 약 300px */
+    [data-pdc] .pdc-compare-table__col-standard { width: 156px !important; }
+    [data-pdc] .pdc-compare-table tr > :nth-child(2) { padding-right: 1.25em !important; }
+    [data-pdc] .pdc-compare-table th:last-child, [data-pdc] .pdc-compare-table td:last-child { padding-left: 12px !important; }
+    [data-pdc] .pdc-compare-table__check { left: -15px !important; } /* 왼쪽 여백 12px라 체크가 글자에 겹쳐 왼쪽으로 */
+    [data-pdc] .pdc-compare-table tbody tr.pdc-compare-table__quote-row td, [data-pdc] .pdc-compare-table tbody tr.pdc-compare-table__quote-row td .ml-ko { font-size: 15px !important; letter-spacing: -0.04em !important; white-space: nowrap !important; }
     /* 선베일 웰니스 기프팅 배너: 아래 노란 띠(GIFT READY · 9회분 세트 구성 문구)는 빼고 사진만(2026-12-07 사용자) — 원본 1772×2763, 띠는 2374부터 */
     [data-pdc] .pdc-banner__figure { overflow: hidden !important; aspect-ratio: 1772 / 2374 !important; height: auto !important; }
     [data-pdc] .pdc-banner__image { width: 100% !important; height: auto !important; max-width: none !important; }
@@ -122,7 +165,7 @@ const layout = await page.evaluate(async () => {
   // 그래프: 그려진 상태로(수치 · 눈금은 is-drawn일 때 나타남)
   root.querySelectorAll('svg.pdc-chart, [class*="__chart"], .pdc-timepoints__panel, .pdc-set-proof__chart').forEach((e) => e.classList.add('is-drawn'));
   // 펼침
-  root.querySelectorAll('details').forEach((d) => { d.open = true; });
+  root.querySelectorAll('details:not(.pdc-standard-detail)').forEach((d) => { d.open = true; });
   // 아코디언만 펼침(구슬 팝업 등 다른 [hidden] · aria-expanded는 그대로 — 2026-12-07 Harmony 팝업 7개가 한꺼번에 열렸음)
   root.querySelectorAll('.accordion-ui__title[aria-expanded="false"]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
   root.querySelectorAll('.accordion-ui__content[hidden]').forEach((e) => { e.hidden = false; });
@@ -187,7 +230,8 @@ const layout = await page.evaluate(async () => {
   const unloaded = [...root.querySelectorAll('img')].filter((i) => i.naturalWidth < 2).map((i) => `${[...i.classList].join('.')} ${i.getAttribute('src')?.slice(0, 60)} ${JSON.stringify(i.dataset)}`);
   root.querySelectorAll('video').forEach((v) => { v.pause(); v.style.visibility = 'hidden'; });
   scrollTo(0, 0);
-  return { unseen, unloaded, dots, top, height: root.getBoundingClientRect().height, width: root.getBoundingClientRect().width, left: root.getBoundingClientRect().left, videos, texts, alts };
+  return { unseen, unloaded, dots, top, height: root.getBoundingClientRect().height, width: root.getBoundingClientRect().width, left: root.getBoundingClientRect().left, videos, texts, alts,
+    sections: [...root.querySelectorAll('[data-pdc-section]')].map((e) => ({ name: e.dataset.pdcSection, ...rect(e) })) };
 });
 
 // 화면 높이(vh) 기준 크기 고정 — captureBeyondViewport가 찍는 동안 화면 높이를 타일 높이로 늘려
@@ -231,6 +275,33 @@ for (let k = 0; k < layout.videos.length; k++) {
     clip: { x: layout.left + v.img.x, y: layout.top + v.img.y, width: v.img.w, height: v.img.h } });
   await page.evaluate(() => { window.__fgSaved.forEach(([e, val, pri]) => e.style.setProperty('background', val, pri)); });
   v.fg = `fg-${String(k).padStart(2, '0')}.png`;
+}
+// 영상과 맞물린 단계 카드(How to Use 01 Ready · 02 Set · 03 Go): 영상 시간(data-pdc-usage-time)에 따라 활성 카드가 바뀜
+//   → 카드 묶음을 단계마다 하나씩 활성으로 찍어 두고, 2단계가 GIF에서 같은 시간에 바꿔 얹는다(2026-12-08 사용자)
+for (let k = 0; k < layout.videos.length; k++) {
+  const info = await page.evaluate((k) => {
+    const vid = document.querySelectorAll('[data-pdc] video')[k];
+    const g = vid.closest('[data-pdc-section]')?.querySelector('[data-pdc-usage-steps]');
+    if (!g) return null;
+    const top = document.querySelector('[data-pdc]').getBoundingClientRect().top + scrollY;
+    const r = g.getBoundingClientRect();
+    const steps = [...g.querySelectorAll('[data-pdc-usage-step]')];
+    return { rect: { x: r.left, y: r.top + scrollY - top, w: r.width, h: r.height }, times: steps.map((e) => Number(e.dataset.pdcUsageTime) || 0) };
+  }, k);
+  if (!info) continue;
+  const v = layout.videos[k];
+  v.steps = { rect: info.rect, shots: [] };
+  for (let i = 0; i < info.times.length; i++) {
+    await page.evaluate((k, i) => {
+      const g = document.querySelectorAll('[data-pdc] video')[k].closest('[data-pdc-section]').querySelector('[data-pdc-usage-steps]');
+      g.querySelectorAll('[data-pdc-usage-step]').forEach((e, j) => e.classList.toggle('is-active', j === i));
+    }, k, i);
+    const file = `steps-${String(k).padStart(2, '0')}-${i}.png`;
+    await page.screenshot({ path: path.join(OUT, file), captureBeyondViewport: true,
+      clip: { x: layout.left + info.rect.x, y: layout.top + info.rect.y, width: info.rect.w, height: info.rect.h } });
+    v.steps.shots.push({ file, t: info.times[i] });
+  }
+  console.log(`단계 카드 ${info.times.length}장면 (${v.section}: ${info.times.join(' · ')}초)`);
 }
 fs.writeFileSync(path.join(OUT, 'layout.json'), JSON.stringify({ product, ...layout, dpr: DPR, tile: TILE }, null, 1));
 await browser.close();
