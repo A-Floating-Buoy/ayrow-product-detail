@@ -1,43 +1,70 @@
 # set 네이버 하이브리드 이미지 주소 — 파일 이름<TAB>주소(스마트에디터에 올린 shop-phinf 주소, ?type= 꼬리 없이)
-design/01.jpg	
-design/02.jpg	
-design/03.jpg	
-design/04.jpg	
-design/05.jpg	
-design/06.jpg	
-design/07.jpg	
-design/08.jpg	
-design/09.gif	
-design/10.jpg	
-design/11.jpg	
-design/12.jpg	
-design/13.jpg	
-design/14.jpg	
-design/15.jpg	
-design/16.jpg	
-design/17.jpg	
-design/18.jpg	
-design/19.jpg	
-design/20.jpg	
-design/21.jpg	
-design/22.jpg	
-design/23.jpg	
-design/24.gif	
-design/25.jpg	
-design/26.jpg	
-design/27.gif	
-design/28.jpg	
-design/29.jpg	
-design/30.gif	
-design/31.jpg	
-design/32.jpg	
-design/33.gif	
-design/34.jpg	
-design/35.jpg	
-design/36.jpg	
-design/37.jpg	
-design/38.jpg	
-design/39.jpg	
-design/40.jpg	
-design/41.jpg	
-design/42.jpg	
+design/01.jpg	https://shop-phinf.pstatic.net/20261209_299/1796784735337l3o4k_JPEG/01.jpg
+design/02.gif	https://shop-phinf.pstatic.net/20261209_159/17967847384448WM3s_GIF/02.gif
+design/03.jpg	https://shop-phinf.pstatic.net/20261209_34/1796806512022zJiwH_JPEG/03.jpg
+design/04.jpg	https://shop-phinf.pstatic.net/20261209_188/1796784738730WpG8U_JPEG/04.jpg
+design/05.jpg	https://shop-phinf.pstatic.net/20261209_142/1796784739156L5vF0_JPEG/05.jpg
+design/06.jpg	https://shop-phinf.pstatic.net/20261209_271/1796806512301BNVE7_JPEG/06.jpg
+design/07.jpg	https://shop-phinf.pstatic.net/20261209_76/1796784737615vYgTc_JPEG/07.jpg
+design/08.jpg	https://shop-phinf.pstatic.net/20261209_166/1796806512369qnen0_JPEG/08.jpg
+design/09.jpg	https://shop-phinf.pstatic.net/20261209_93/17968065120012ymrA_JPEG/09.jpg
+design/10.jpg	https://shop-phinf.pstatic.net/20261209_19/1796806511976nGIQo_JPEG/10.jpg
+design/11.jpg	https://shop-phinf.pstatic.net/20261209_47/1796784737660PTwxX_JPEG/11.jpg
+design/12.jpg	https://shop-phinf.pstatic.net/20261209_138/1796806511992natFE_JPEG/12.jpg
+design/13.jpg	https://shop-phinf.pstatic.net/20261209_41/1796806512645hlRiq_JPEG/13.jpg
+design/14.gif	https://shop-phinf.pstatic.net/20261209_186/1796784738849KNk9B_GIF/14.gif
+design/15.gif	https://shop-phinf.pstatic.net/20261209_223/1796784738659gqkNQ_GIF/15.gif
+design/16.jpg	https://shop-phinf.pstatic.net/20261209_181/1796784736326xWByV_JPEG/16.jpg
+design/17.gif	https://shop-phinf.pstatic.net/20261209_127/17967847406471FB5a_GIF/17.gif
+design/18.jpg	https://shop-phinf.pstatic.net/20261209_115/1796784736510NDqGA_JPEG/18.jpg
+design/19.gif	https://shop-phinf.pstatic.net/20261209_99/1796784735336JGpGy_GIF/19.gif
+design/20.jpg	https://shop-phinf.pstatic.net/20261209_163/1796784735320diOd0_JPEG/20.jpg
+design/21.gif	https://shop-phinf.pstatic.net/20261209_214/1796784735294nfVJl_GIF/21.gif
+design/22.jpg	https://shop-phinf.pstatic.net/20261209_184/1796784735509BfxLG_JPEG/22.jpg
+design/23.gif	https://shop-phinf.pstatic.net/20261209_2/1796784736745GRFr4_GIF/23.gif
+design/24.gif	https://shop-phinf.pstatic.net/20261209_16/1796784735558IfQsO_GIF/24.gif
+design/25.jpg	https://shop-phinf.pstatic.net/20261209_175/1796784735624UtPSo_JPEG/25.jpg
+design/26.jpg	https://shop-phinf.pstatic.net/20261209_199/1796807969986OC6kX_JPEG/26.jpg
+design/27.gif	https://shop-phinf.pstatic.net/20261209_198/17967847403548TMhQ_GIF/27.gif
+design/28.jpg	https://shop-phinf.pstatic.net/20261209_73/1796784735886cM6j6_JPEG/28.jpg
+design/29.gif	https://shop-phinf.pstatic.net/20261209_176/1796784735241744za_GIF/29.gif
+design/30.jpg	https://shop-phinf.pstatic.net/20261209_74/1796784735237tYu6S_JPEG/30.jpg
+design/31.gif	https://shop-phinf.pstatic.net/20261209_268/1796784782715CRUxw_GIF/31.gif
+design/32.jpg	https://shop-phinf.pstatic.net/20261209_64/1796784778071YPO7I_JPEG/32.jpg
+design/33.gif	https://shop-phinf.pstatic.net/20261209_262/1796784778419MXukz_GIF/33.gif
+design/34.jpg	https://shop-phinf.pstatic.net/20261209_50/1796784778142fRlSt_JPEG/34.jpg
+design/35.gif	https://shop-phinf.pstatic.net/20261209_187/1796784778125NLLnc_GIF/35.gif
+design/36.jpg	https://shop-phinf.pstatic.net/20261209_156/1796784778144XCe4z_JPEG/36.jpg
+design/37.gif	https://shop-phinf.pstatic.net/20261209_56/1796784778123c8xcj_GIF/37.gif
+design/38.jpg	https://shop-phinf.pstatic.net/20261209_245/1796784778321Ge3Sp_JPEG/38.jpg
+design/39.gif	https://shop-phinf.pstatic.net/20261209_257/1796784778321EPVBz_GIF/39.gif
+design/40.jpg	https://shop-phinf.pstatic.net/20261209_262/1796784778504ePSox_JPEG/40.jpg
+design/41.gif	https://shop-phinf.pstatic.net/20261209_262/17967847785221nnor_GIF/41.gif
+design/42.jpg	https://shop-phinf.pstatic.net/20261209_141/1796784778646y673m_JPEG/42.jpg
+design/43.gif	https://shop-phinf.pstatic.net/20261209_214/1796784778631UDELh_GIF/43.gif
+design/44.jpg	https://shop-phinf.pstatic.net/20261209_88/1796784778713aFSYo_JPEG/44.jpg
+design/45.jpg	https://shop-phinf.pstatic.net/20261209_268/17967847787577Ra8B_JPEG/45.jpg
+design/46.jpg	https://shop-phinf.pstatic.net/20261209_137/1796784778833WXtJh_JPEG/46.jpg
+design/47.gif	https://shop-phinf.pstatic.net/20261209_174/1796784779167MFh0E_GIF/47.gif
+design/48.jpg	https://shop-phinf.pstatic.net/20261209_217/1796784778884Aht07_JPEG/48.jpg
+design/49.jpg	https://shop-phinf.pstatic.net/20261209_266/1796784779197ntVRu_JPEG/49.jpg
+design/50.jpg	https://shop-phinf.pstatic.net/20261209_171/1796784779262UKG0l_JPEG/50.jpg
+design/51.jpg	https://shop-phinf.pstatic.net/20261209_151/1796784779872fTQko_JPEG/51.jpg
+design/52.gif	https://shop-phinf.pstatic.net/20261209_209/1796784779503U6OuT_GIF/52.gif
+design/53.jpg	https://shop-phinf.pstatic.net/20261209_253/1796784779601aBDOY_JPEG/53.jpg
+design/54.jpg	https://shop-phinf.pstatic.net/20261209_160/1796784779330GzcOQ_JPEG/54.jpg
+design/55.gif	https://shop-phinf.pstatic.net/20261209_26/1796784784098FR2rJ_GIF/55.gif
+design/56.jpg	https://shop-phinf.pstatic.net/20261209_249/1796784779551ajkjb_JPEG/56.jpg
+design/57.gif	https://shop-phinf.pstatic.net/20261209_278/1796784928597P6tU9_GIF/57.gif
+design/58.jpg	https://shop-phinf.pstatic.net/20261209_179/1796784921657nMqND_JPEG/58.jpg
+design/59.jpg	https://shop-phinf.pstatic.net/20261209_275/1796784922735ad7nr_JPEG/59.jpg
+design/60.gif	https://shop-phinf.pstatic.net/20261209_210/1796784923649hgOK1_GIF/60.gif
+design/61.jpg	https://shop-phinf.pstatic.net/20261209_18/1796784921736MGoN2_JPEG/61.jpg
+design/62.jpg	https://shop-phinf.pstatic.net/20261209_126/17968065120103SNfr_JPEG/62.jpg
+design/63.jpg	https://shop-phinf.pstatic.net/20261209_222/1796806512293EWYli_JPEG/63.jpg
+design/64.jpg	https://shop-phinf.pstatic.net/20261209_245/1796806512010ltRbu_JPEG/64.jpg
+design/65.jpg	https://shop-phinf.pstatic.net/20261209_148/1796807738266VA2Yl_JPEG/65.jpg
+design/66.jpg	https://shop-phinf.pstatic.net/20261209_33/1796806512500hTRH4_JPEG/66.jpg
+design/67.jpg	https://shop-phinf.pstatic.net/20261209_194/1796784806787xSbNg_JPEG/67.jpg
+design/68.jpg	https://shop-phinf.pstatic.net/20261209_272/1796784806622MHlqo_JPEG/68.jpg
+design/69.jpg	https://shop-phinf.pstatic.net/20261209_241/1796806314820xcaDl_JPEG/69.jpg

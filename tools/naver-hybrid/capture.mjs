@@ -62,13 +62,24 @@ const layout = await page.evaluate(async () => {
     /* 아코디언(이런 순간 · 그 밖) 펼침 */
     /* 아코디언 +/− 아이콘: 네이버는 펼친 채 정지 화면이라 뺌(2026-12-08 사용자) */
     [data-pdc] .accordion-ui__title::before, [data-pdc] .accordion-ui__title::after { display: none !important; }
+    /* 「보호는 필요하지만, 드러나고 싶지 않을 때」 · 「피부가 예민해졌을 때는 더더욱」 칸 카드 글 전부 가운데(2026-12-09 사용자) — 라이브는 sm--left 왼쪽 */
+    [data-pdc] .pdc-why-intro__card .accordion-ui__title, [data-pdc] .pdc-why-intro__card .accordion-ui__content, [data-pdc] .pdc-why-intro__card .accordion-ui__content p,
+    [data-pdc] .pdc-why-intro__card li { text-align: center !important; justify-content: center !important; }
+    /* How to Use 단계 카드(01 Ready · 02 Set · 03 Go): 배치는 라이브 그대로(단계 이름 | 설명 두 칸), 글자만 키움(2026-12-09 사용자 — 모바일에서 너무 작음)
+       바이오 엘릭서 네이버판 본문 16px에 맞춤 · 단계 이름 20px(600) — 24px은 「01 · Ready」가 왼쪽 칸에 안 들어감 · 왼쪽 칸 100 → 118px
+       한글은 .ml-ko 칸에 따로 작은 글자 크기가 있어 안쪽까지 지정(안 하면 라틴만 커짐) */
+    [data-pdc] .pdc-usage__steps :is(article, button) { grid-template-columns: 118px 1fr !important; }
+    [data-pdc] .pdc-usage__steps :is(article, button) > strong, [data-pdc] .pdc-usage__steps :is(article, button) > strong * { font-size: 20px !important; line-height: 1.3 !important; }
+    [data-pdc] .pdc-usage__steps p, [data-pdc] .pdc-usage__steps p * { font-size: 16px !important; line-height: 1.6 !important; }
     /* At a Glance 01 얼굴 위 패치 윤곽선: 그리는 애니메이션 대신 다 그려진 상태(라이브 동작 줄이기와 같음) */
     [data-pdc] .pdc-at-glance__shape-mask-path { opacity: 1 !important; animation: none !important; stroke-dashoffset: 0 !important; }
     /* Reverse AG Code 포뮬러 카드: 배경을 영상 배경색(#0076BF, mp4에서 잰 값)에 맞춤 — 원래 #0082C8이라 영상 칸과 경계가 보였음(2026-12-08 사용자) */
     [data-pdc] .pdc-formula-code__hero { --pdc-formula-hero-bg: #0076BF !important; }
     /* 포뮬러 하단 비건 성분 사진(모바일 480×599 칸에서 좌우 왕복): 네이버는 정지 — 포도송이 · 유리병 / 유리볼 · 장미가 2×2로 차게
-       높이 622px(원본의 0.4858배) · 왼쪽으로 593px: 포도송이는 왼쪽으로 흘러 나가고, 유리병 뚜껑이 오른쪽 끝에 맞닿고, 블루베리 · 유리돔은 빠짐(2026-12-08 사용자, section-preview로 맞춤) */
-    [data-pdc] .pdc-formula-code-banner__frame[data-pdc-scroll-pan] img { animation: none !important; height: 622px !important; transform: translate3d(-593px, 0, 0) !important; }
+       높이 622px(원본의 0.4858배) · 왼쪽으로 593px: 포도송이는 왼쪽으로 흘러 나가고, 유리병 뚜껑이 오른쪽 끝에 맞닿고, 블루베리 · 유리돔은 빠짐(2026-12-08 사용자, section-preview로 맞춤)
+       593 → 548(2026-12-09 사용자, 후보 7개 비교 후 E안): 593은 오른쪽 끝에 유리돔 가장자리가 걸쳤음. 548은 맨 왼쪽 블루베리가 살짝 잘려 화면 밖으로 이어지고
+       포도송이 · 유리볼이 가운데 쪽으로, 위 칸 유리병은 오른쪽 벽이 잘려 4분의 3쯤 보임. 유리돔은 안 들어옴 */
+    [data-pdc] .pdc-formula-code-banner__frame[data-pdc-scroll-pan] img { animation: none !important; height: 622px !important; transform: translate3d(-548px, 0, 0) !important; }
     /* 리버스 AG 코드 선베일 카드: 닫힌 상태(다이어그램)만, 친절한 설명 버튼 · 펼친 글은 뺌(2026-12-08 사용자) */
     [data-pdc] .pdc-standard-detail { display: none !important; }
     [data-pdc] .accordion-ui__content { display: block !important; height: auto !important; max-height: none !important; opacity: 1 !important; visibility: visible !important; overflow: visible !important; }
@@ -150,6 +161,17 @@ const layout = await page.evaluate(async () => {
   root.querySelectorAll('[data-pdc-section$="reward"], .pdc-reward, [data-pdc-section*="faq"]').forEach((e) => e.remove());
   // 「피부 변화 ↓」 같은 안쪽 이동 링크 · 바깥 링크
   root.querySelectorAll('a[href^="#"]').forEach((a) => a.remove());
+  // 세트 TWO FORMS 선베일 설명: 「Reverse / AG Code™」로 갈라지던 것을 「Reverse AG Code™」 한 덩어리로(2026-12-09 사용자) — Reverse 앞에서 줄이 바뀜
+  root.querySelectorAll('.pdc-set-forms__desc p').forEach((p) => {
+    p.innerHTML = p.innerHTML.replace(/Reverse AG Code(<span class="pdc__tm">™<\/span>)?/, '<span style="white-space:nowrap">$&</span>');
+  });
+  // 선베일 「피부가 예민해졌을 때는 더더욱」 첫 카드: 「피부 시술 후,」 뒤 줄바꿈 대신 「중요하지만」 뒤에서 — 두 줄로 고르게(2026-12-09 사용자)
+  root.querySelectorAll('.pdc-why-intro__card li').forEach((li) => {
+    if (!li.textContent.startsWith('피부 시술 후,')) return;
+    // 라이브는 한글을 .ml-ko span으로 감싸 「후,</span><br>」 — 글자 패턴 대신 <br> 요소를 직접 공백으로 바꿈
+    li.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+    li.innerHTML = li.innerHTML.replace(/중요하지만\s*/, '중요하지만<br>');
+  });
   // 엘릭서 임상 탭(NOW · 24H · 4 WEEKS, 7초마다 자동 넘김): 복제로 바꿔 끼워 스크립트를 끊고 세 패널을 차례로 펼침
   //   패널마다 앞에 그 탭 카드(활성 모양)를 제목처럼 둠 — 엘릭서 네이버판도 세 시점을 위에서 아래로 차례로 펼쳤음
   root.querySelectorAll('[data-pdc-timepoints]').forEach((tp0) => {

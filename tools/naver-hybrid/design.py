@@ -44,6 +44,7 @@ LADDER = [(10, 128), (8, 128), (8, 96), (6, 96), (6, 64), (5, 64), (4, 64)]
 
 PRODUCTS = {
     'sun-veil': {
+        'text_gap': 0,  # 마지막 이미지(메이크업 루틴) → 텍스트 블록(데이터로 검증된 기술) 사이 빈 줄 없음(2026-12-09 사용자)
         'dir': 'sun-veil/naver',
         'title': '리버스 AG 코드™ 선베일',
         # 영상(구역 이름) → 'gif' | 'still'(정지 jpg — 영상 STILL_AT초 장면) — 2026-12-07 사용자: 전부 GIF로 만들어 보고 아니면 정지로
@@ -63,7 +64,13 @@ PRODUCTS = {
                     'before_section': 'set-clinical', 'cut': 'above', 'label': '에이로우 구매 리뷰'},
         # Harmony Ratio(2026-12-08 사용자 「엘릭서 상세 페이지와 같게」): 섹션 전체를 엘릭서 네이버판 조각 19 · 20으로 바꿔 끼움
         #   (가운데 정렬 소개 · 7성분 그리드 · CORE ENGINE · SUPPORTING ACTIVES · FORMULA SUPPORT 2×2 · 비건 — 글은 세트와 같음)
-        'replace': [{'section': 'harmony',
+        # Botanical Base | 피뿌리풀 LTVE™ + Low Temperature Vacuum Extraction(2026-12-09 사용자 「엘릭서 상세 페이지와 같게」): 두 섹션을 엘릭서 네이버판
+        #   조각 16 · 17 · 18로(병 일러스트 GIF · 74%/4% 카드 2단 · 아이콘 3단 가로). 엘릭서 18 한 장에 두 섹션이 걸쳐 있어 botanical 시작 ~ ltve 끝을 한 번에
+        #   바로 위 STECHA 섹션 피뿌리풀 사진이 경계까지 닿아 있어, 시작점을 위가 아니라 아래 흰 띠에서 자름(start_down — 위로 자르면 사진째 들려 나갔음)
+        'replace': [{'section': 'botanical', 'to_section': 'ltve', 'start_down': True,
+                     'images': ['bio-elixir/naver/images/se-one/design/16.jpg', 'bio-elixir/naver/images/se-one/design/17.gif',
+                                'bio-elixir/naver/images/se-one/design/18.jpg']},
+                    {'section': 'harmony',
                      'images': ['bio-elixir/naver/images/se-one/design/19.jpg', 'bio-elixir/naver/images/se-one/design/20.jpg']}],
     },
 }
@@ -157,6 +164,30 @@ def cover_filter(v, w, h):
     return f'crop={cw}:{ch}:{cx}:{cy},scale={w}:{h}:flags=lanczos'
 
 
+def detect_corners(bg, gx, gy, gw, gh, r):
+    # 둥근 모서리를 배경 그림으로 판정(2026-12-09): 영상을 숨기고 찍은 배경에서 모서리 끝 픽셀이 같은 변 가운데(칸 안쪽 색)와 다르면 둥근 모서리
+    #   capture.mjs의 corners(DOM 위치 비교)가 선베일 · 세트 How it Protects에서 넷 다 false로 나와(실제는 칸과 영상 위치가 같음) 네모로 얹혀 모서리가 칸 밖으로 튀었음
+    #   세트 포뮬러 카드처럼 영상이 카드 위쪽만 채우면 아래 모서리 끝은 카드 색 그대로라 false로 남음
+    px = bg.convert('RGB').load()
+    k = max(1, r // 6)
+    diff = lambda a, b: max(abs(x - y) for x, y in zip(a, b)) > 24
+    pts = [((gx + k, gy + k), (gx + gw // 2, gy + k)), ((gx + gw - 1 - k, gy + k), (gx + gw // 2, gy + k)),
+           ((gx + gw - 1 - k, gy + gh - 1 - k), (gx + gw // 2, gy + gh - 1 - k)), ((gx + k, gy + gh - 1 - k), (gx + gw // 2, gy + gh - 1 - k))]
+    W, H = bg.size
+    ok = lambda q: 0 <= q[0] < W and 0 <= q[1] < H
+    return [diff(px[c], px[m]) if ok(c) and ok(m) else True for c, m in pts]
+
+
+def snap_edges(bg, gx, gy, gw, gh):
+    # 영상 칸이 조각 위 · 아래 끝에서 2px 안쪽까지 닿으면 끝까지 늘림(2026-12-09): 반올림 틈 1~2줄에 영상 뒤 칸 바탕(연회색)이 드러나
+    #   이음매에 흰 선이 보였음(선베일 · 세트 How it Protects 아래 2줄, 포뮬러 · Aeroflow 위 1줄)
+    if 0 < gy <= 2:
+        gh += gy; gy = 0
+    if 0 < bg.height - (gy + gh) <= 2:
+        gh = bg.height - gy
+    return gx, gy, gw, gh
+
+
 def corner_cover(bg, gx, gy, gw, gh, r, corners=(True, True, True, True)):
     m = Image.new('L', (gw, gh), 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, gw - 1, gh - 1), radius=r, fill=255, corners=tuple(corners))
@@ -169,14 +200,16 @@ def make_gif(bgpath, src, vf, gx, gy, cover, out, tmp, layers=()):
     # layers: (png, x, y, 시작초, 끝초) — 그 시간에만 얹는 층(영상과 맞물린 단계 카드)
     for fps, colors in LADDER:
         args = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(fps), '-i', bgpath, '-i', src]
-        fg = f'[1]fps={fps},{vf}[g];[0][g]overlay={gx}:{gy}:shortest=1'
+        # overlay는 format=rgb(2026-12-09): 기본(yuv420)은 x를 짝수로 내림해 x=35 영상이 34에 얹혔음 — 카드가 아래 JPG 조각보다 1px(1720 기준 2px) 왼쪽으로
+        #   밀려 이음매에 세로 계단선이 보였음(선베일 · 세트 포뮬러 블루 카드). 좌우 20px 안쪽 영상(Aeroflow · How it Protects · 포뮬러 · How to Use) 모두 해당
+        fg = f'[1]fps={fps},{vf}[g];[0][g]overlay={gx}:{gy}:shortest=1:format=rgb'
         if cover:
             args += ['-i', cover]
-            fg += f'[v0];[v0][2]overlay={gx}:{gy}'
+            fg += f'[v0];[v0][2]overlay={gx}:{gy}:format=rgb'
         n0 = 3 if cover else 2
         for j, (lp, lx, ly, t0, t1) in enumerate(layers):
             args += ['-i', lp]
-            fg += f"[l{j}];[l{j}][{n0 + j}]overlay={lx}:{ly}:enable='between(t,{t0},{t1})'"
+            fg += f"[l{j}];[l{j}][{n0 + j}]overlay={lx}:{ly}:format=rgb:enable='between(t,{t0},{t1})'"
         if layers:
             # 단계 카드가 있으면 색표를 둘로 나눠 만듦(2026-12-08): 영상 색은 움직이는 부분 기준(diff)으로 colors - RESERVE개,
             #   카드 색(파랑 글자 · 크림 · 회색 · 흰색 등)은 카드 장면에서 RESERVE개를 따로 뽑아 합침
@@ -375,8 +408,8 @@ def main():
     # 바꿔 끼우기(세트 Harmony Ratio → 엘릭서 네이버판 조각): 섹션 위 흰 띠 ~ 기준 요소 아래 흰 띠 사이를 들어내고 그 자리에 이미지
     for rp in c.get('replace', []):
         s_ = sec[rp['section']]
-        m_ = L['marks'][rp['until']] if rp.get('until') else s_  # until 없으면 섹션 끝까지
-        c0, _ = run_mid(int(s_['y'] * d))
+        m_ = L['marks'][rp['until']] if rp.get('until') else sec[rp.get('to_section', rp['section'])]  # until 없으면 섹션(to_section이면 그 섹션) 끝까지
+        c0, _ = run_mid(int(s_['y'] * d), down=rp.get('start_down', False))
         c1, _ = run_mid(int(np.ceil((m_['y'] + m_['h']) * d)), down=True)
         pieces = split_at(split_at(pieces, c0), c1)
         ealts = {}
@@ -423,19 +456,24 @@ def main():
     tmp = tempfile.mkdtemp(prefix='naver-hybrid-gif-')
     result = []
     for n, (kind, a, b, v) in enumerate(pieces, 1):
-        ext = 'gif' if kind in ('gif', 'anim') else 'jpg'
+        ext = 'gif' if kind in ('gif', 'anim') or (kind == 'img' and v['path'].endswith('.gif')) else 'jpg'
         name = f'{n:02d}.{ext}'
         path = os.path.join(c['out'], name)
         note = ''
         if kind == 'img':
-            im = Image.open(v['path']).convert('RGB')
-            if im.width != full.width:
-                im = im.resize((full.width, round(im.height * full.width / im.width)), Image.LANCZOS)
-            im.save(path, quality=92, subsampling=0, optimize=True)
+            im = Image.open(v['path'])
+            h_full = round(im.height * full.width / im.width)  # 캡처 폭(1720) 기준 높이
+            if ext == 'gif':  # 끼우는 GIF(엘릭서 17 병 일러스트 등)는 움직임 그대로 복사 — 폭 848이라 네이버에서 다른 GIF와 같게 늘어남
+                shutil.copyfile(v['path'], path)
+            else:
+                im = im.convert('RGB')
+                if im.width != full.width:
+                    im = im.resize((full.width, h_full), Image.LANCZOS)
+                im.save(path, quality=92, subsampling=0, optimize=True)
             size = os.path.getsize(path)
-            result.append({'file': f'design/{name}', 'y': a / d, 'h': im.height / d, 'bytes': size, 'alt': v['alt'],
+            result.append({'file': f'design/{name}', 'y': a / d, 'h': h_full / d, 'bytes': size, 'alt': v['alt'],
                            **({'replace': v['replace']} if v.get('replace') else {'review': True})})
-            print(f"{name}  {'바꿔 끼움 ' + v['replace'] if v.get('replace') else '리뷰':14s} 높이 {im.height / d:5.0f}  {size / 1e6:5.2f}MB")
+            print(f"{name}  {'바꿔 끼움 ' + v['replace'] if v.get('replace') else '리뷰':14s} 높이 {h_full / d:5.0f}  {size / 1e6:5.2f}MB")
             continue
         crop = full.crop((0, a, full.width, b))
         if kind == 'jpg':
@@ -453,10 +491,13 @@ def main():
             dg = d * G
             gx, gy = round(v['img']['x'] * dg), round(v['img']['y'] * dg) - round(a * G)
             gw, gh = round(v['img']['w'] * dg), round(v['img']['h'] * dg)
+            gx, gy, gw, gh = snap_edges(bg, gx, gy, gw, gh)
             vf = cover_filter(v, gw, gh)
             r = round(v['radius'] * dg)
             # 영상 위에 얹는 층 = 둥근 모서리 덮개 + 영상 위 글(capture.mjs fg-NN.png)
-            over = corner_cover(bg, gx, gy, gw, gh, r, v.get('corners', (True,) * 4)) if r else Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
+            # 모서리: capture.mjs 판정과 배경 판정 중 하나라도 둥글면 둥글게(배경이 바깥과 같은 색인 칸은 배경으로 못 가려서 capture 쪽을 씀)
+            corners = [a_ or b_ for a_, b_ in zip(v.get('corners', (True,) * 4), detect_corners(bg, gx, gy, gw, gh, r))] if r else None
+            over = corner_cover(bg, gx, gy, gw, gh, r, corners) if r else Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
             fgp = os.path.join(work, v.get('fg', '-'))
             if os.path.exists(fgp):
                 fg = Image.open(fgp).convert('RGBA').resize((gw, gh), Image.LANCZOS)
@@ -521,7 +562,7 @@ def write_html(c, result):
 <div style="padding:0 0 24px;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;color:#0077BF;">
 
 '''
-    out = head + '\n'.join(body) + '\n<p><br></p>\n<p><br></p>\n<p><br></p>\n\n' + text + '\n</div>\n</body>\n</html>\n'
+    out = head + '\n'.join(body) + '\n' + '<p><br></p>\n' * c.get('text_gap', 3) + '\n' + text + '\n</div>\n</body>\n</html>\n'
     path = os.path.join(c['base'], f"{os.path.basename(os.path.dirname(c['base']))}-design.html")
     open(path, 'w', encoding='utf-8').write(out)
     print('만듦:', os.path.relpath(path, ROOT))
