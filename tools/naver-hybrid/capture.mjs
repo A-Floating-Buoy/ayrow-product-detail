@@ -50,6 +50,42 @@ await page.evaluate(async () => {
 await new Promise((r) => setTimeout(r, 2500));
 console.log('스크롤 끝 — 펼치기 · 측정');
 
+// 2026-12-10 클라이언트 QA(docs/qa/2026-12-10-ayrow-naver-smart-store/brief.md) — 찍기 전 손질
+//   8번(선베일 · 세트): 필름 vs 나노 섬유 표 마지막 줄 「피부가 숨 막히는 필름막」을 항목 이름 칸(「피부착용」 줄)에서 시작 — 빈 머리 칸을 빼고 두 칸 차지
+//   4번(세트): 임상 요약(2주 · 4주) 흰 박스 없앰(엘릭서 네이버판처럼 배경 위 글) · 「피부결을 / 종합적으로 평가한 …」로 줄바꿈
+//   9번(선베일): 「이런 순간」 아코디언 제목 옆 − 표시(펼친 상태 · 자사몰과 같은 가로선) — 위 공통 규칙은 +/− 둘 다 빼므로 가로선만 되살림
+//     크기 12 → 11px 길이(사용자): 네이버는 모바일 배치라 제목 글자가 PC보다 작아 − 가 글자 대비 커 보였음 → 자사몰 PC 비율(길이 ÷ 글자 높이 0.80)에 맞춤
+//     두께는 2px 그대로 — 1.8px처럼 소수 두께는 자리마다 픽셀 맞춤이 달라 4번째만 반 두께로 찍혔음(2026-12-10 「들쭉날쭉」)
+await page.evaluate((product) => {
+  const root = document.querySelector('[data-pdc]');
+  root.querySelectorAll('.pdc-compare-table__quote-row').forEach((tr) => {
+    const th = tr.querySelector('th'); const td = tr.querySelector('td');
+    if (th && td) { th.remove(); td.colSpan = 2; }
+  });
+  const st = document.createElement('style');
+  if (product === 'set') {
+    st.textContent = `
+      [data-pdc] .pdc-timepoints__summary { background: transparent !important; }`;
+    // 「종합적으로」 앞에서 줄바꿈 — 스킨 스크립트가 한글을 span(ml-ko)으로 감쌀 수 있어 글 노드를 찾아 그 앞에 <br>
+    root.querySelectorAll('.pdc-clinical__summary-note').forEach((p) => {
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const k = n.data.indexOf('종합적으로');
+        if (k < 0) continue;
+        const rest = n.splitText(k);
+        if (n.data.endsWith(' ')) n.data = n.data.trimEnd();
+        rest.parentNode.insertBefore(document.createElement('br'), rest);
+        break;
+      }
+    });
+  }
+  if (product === 'sun-veil') {
+    st.textContent = `
+      [data-pdc] .pdc-why-intro__accordion-title.accordion-ui__title::before { display: block !important; transition: none !important; width: 11px !important; height: 2px !important; }`;
+  }
+  document.head.appendChild(st);
+}, product);
+
 const layout = await page.evaluate(async () => {
   const root = document.querySelector('[data-pdc]');
   // 상세 밖(헤더 · 갤러리 · 플로팅 · 리뷰)은 찍히지 않게 숨긴다

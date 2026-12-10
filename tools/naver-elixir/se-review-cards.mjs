@@ -36,6 +36,14 @@ const tags = (r) => {
   return t.map((x) => `<span class="tag">${esc(x)}</span>`).join('');
 };
 
+// 사진: photo(한 장) 또는 photos(여러 장 — 2026-12-10 review-161 사진 2장) · 여러 장이면 오른쪽에 위아래로 쌓음
+const photoCol = (r) => {
+  const list = r.photos || (r.photo ? [r.photo] : []);
+  if (!list.length) return '';
+  const imgs = list.map((p) => `<img class="photo" src="file://${path.join(PHOTOS, p)}">`).join('');
+  return list.length > 1 ? `<div class="photos">${imgs}</div>` : imgs;
+};
+
 const css = `
 body{margin:0;background:#fff;}
 .card{width:${W}px;box-sizing:border-box;padding:28px 20px 30px;background:#fff;border-top:2px solid #EBEFF5;
@@ -57,6 +65,7 @@ mark{color:inherit;background:rgba(247,241,160,0.85);mix-blend-mode:multiply;pad
 .note{margin:0;padding:20px 20px 8px;font-size:12px;line-height:1.6;color:#7C7C7C;text-align:center;word-break:keep-all;letter-spacing:-0.01em;
   font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;background:#fff;}
 .photo{flex:none;width:96px;height:96px;border-radius:4px;object-fit:cover;display:block;}
+.photos{flex:none;display:flex;flex-direction:column;gap:6px;}
 `;
 
 const browser = await puppeteer.launch({
@@ -72,7 +81,7 @@ for (const [k, r] of DATA.entries()) {
 <div id="c"><div class="card${last}">
   <div class="top"><div class="stars">${STAR.repeat(5)}</div><div class="tags">${tags(r)}</div></div>
   <div class="who"><b>${esc(r.author)}</b><i>·</i><span>${esc(r.date)}</span></div>
-  <div class="main"><div class="text">${body(r.body)}</div>${r.photo ? `<img class="photo" src="file://${path.join(PHOTOS, r.photo)}">` : ''}</div>
+  <div class="main"><div class="text">${body(r.body)}</div>${photoCol(r)}</div>
 </div>${last ? `<p class="note">${esc(DISCLAIMER)}</p>` : ''}</div></body></html>`;
   const tmp = path.join(out, `card-${String(k + 1).padStart(2, '0')}.html`);
   fs.writeFileSync(tmp, html);
