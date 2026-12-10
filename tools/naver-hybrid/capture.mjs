@@ -95,6 +95,11 @@ const layout = await page.evaluate(async () => {
     [data-pdc] .pdc-proof-data__swiper--metric .swiper-wrapper { gap: 0 !important; }
     [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide { padding: 24px 0 !important; }
     [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide + .pdc-proof-data__slide { border-top: 1px solid var(--pdc-proof-data-rule-color, #BFDDEF) !important; }
+    /* 수치 묶음 상자(2026-12-09 사용자 「자사몰처럼 박스」 → 같은 날 「모바일처럼」): 자사몰 모바일과 같이 화면 끝에서 끝까지(전체 폭) 상자 — 네 변 테두리(좌우는 사용자 추가 요청) · 항목 사이 가로선
+       상자 안 글 · 제목 · 각주(FITI · 원단 기준 · Dermatest)는 모두 페이지 여백(20px) 선에 맞음 */
+    [data-pdc] .pdc-proof-data__swiper--metric { padding: 0 !important; border: 1px solid var(--pdc-proof-data-rule-color, #BFDDEF) !important; max-width: none !important; width: auto !important; margin-left: -20px !important; margin-right: -20px !important; }
+    [data-pdc] .pdc-proof-data__swiper--metric::before, [data-pdc] .pdc-proof-data__swiper--metric::after { display: none !important; }
+    [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide, [data-pdc] .pdc-proof-data__swiper--metric .pdc-proof-data__slide + .pdc-proof-data__slide { padding: 24px 20px !important; }
     /* 검증 카드 4장(피부 적합성 · 물성 & 설계 · 숨 쉬는 구조 데이터 · 자외선 차단 성능) 2×2(2026-12-08 사용자, section-preview.mjs로 비교 후 결정)
        항목 이름 위 · 값 아래(굵게, 괄호 설명은 같은 줄) · 항목은 위에서부터 · 각주는 카드 바닥에 한 줄(10.5px — em은 카드 글자 기준이라 커짐)
        자외선 카드(4번째)는 값이 짧아 이름-값 좌우 한 줄 — 4항목이어도 옆 카드보다 길어지지 않게 */
@@ -181,7 +186,7 @@ const layout = await page.evaluate(async () => {
       panel.hidden = false; panel.classList.add('is-active', 'is-drawn');
       if (tabs[i]) {
         const head = document.createElement('div'); head.className = 'naver-tp-head';
-        const t = tabs[i].cloneNode(true); t.classList.add('is-active'); t.removeAttribute('aria-controls');
+        const t = tabs[i].cloneNode(true); t.classList.add('is-active'); t.setAttribute('aria-selected', 'true'); t.removeAttribute('aria-controls'); // 세 시점 모두 선택 모양(크림 배경 · 채운 알약) — 세트는 aria-selected로 칠해 첫 탭만 크림이었음(2026-12-09 사용자)
         head.appendChild(t); panel.prepend(head);
       }
     });

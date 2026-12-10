@@ -6,7 +6,7 @@
 import re, sys, subprocess
 R='/Volumes/Workspace/Development/GitHub/ayrow-product-detail/sun-veil/naver/'
 s=open(R+'sun-veil-design.upload.html',encoding='utf-8').read()
-D32A='https://shop-phinf.pstatic.net/20261209_254/1796807023209HH6YF_JPEG/32a.jpg'
+D32A='https://shop-phinf.pstatic.net/20261209_234/1796823375890zI440_JPEG/32a.jpg'
 D32B='https://shop-phinf.pstatic.net/20261209_19/1796802135681AlwmX_JPEG/32b-how-to-use-title.jpg'
 D33S='https://shop-phinf.pstatic.net/20261209_297/1796808955404ORNCx_GIF/33-steps.gif'  # images/video-test/33-steps.gif(01 · 02 · 03 단계 활성 GIF) 주소 — 영상 아래(2026-12-09 사용자)
 u32a,u32b=[u.split('?')[0] for u in (sys.argv[1:3] if len(sys.argv)>2 else (D32A,D32B))]
