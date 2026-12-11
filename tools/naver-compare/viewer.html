@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자사몰 ↔ 네이버 비교</title>
+<style>
+  :root { --bg:#f4f5f7; --line:#dde1e6; --ink:#1d2430; --mute:#6b7380; --blue:#0077bf; --red:#d6453d; --amber:#b7791f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font:13px/1.45 -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; color:var(--ink); background:var(--bg); }
+  body { display:grid; grid-template-rows:auto 1fr; }
+  header { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:10px 14px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:14px; margin:0 6px 0 0; }
+  select, button { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+  button.preset { background:#eef5fb; border-color:#cfe3f2; }
+  button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  label { display:inline-flex; gap:4px; align-items:center; color:var(--mute); }
+  main { display:grid; grid-template-columns:300px 1fr 1fr; min-height:0; }
+  aside { border-right:1px solid var(--line); background:#fff; display:grid; grid-template-rows:auto 1fr; min-height:0; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); }
+  .tabs button { flex:1; border:0; border-radius:0; padding:8px; background:#fff; color:var(--mute); }
+  .tabs button.on { color:var(--blue); background:#fff; box-shadow: inset 0 -2px 0 var(--blue); }
+  .list { overflow:auto; padding:6px 0; }
+  .item { padding:5px 12px; cursor:pointer; border-left:3px solid transparent; }
+  .item:hover { background:#f2f6fa; }
+  .item .t { display:block; }
+  .item .m { color:var(--mute); font-size:11px; }
+  .item.ok { border-left-color:var(--blue); }
+  .item.onlyL, .item.onlyR { border-left-color:var(--red); }
+  .item.sec { color:var(--mute); font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding-top:10px; cursor:default; }
+  .item.sec:hover { background:none; }
+  .group { padding:10px 12px 4px; font-weight:600; font-size:12px; }
+  .pane { display:grid; grid-template-rows:auto 1fr; min-height:0; border-right:1px solid var(--line); }
+  .pane .head { padding:6px 10px; background:#fff; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:8px; }
+  .pane .head span { color:var(--mute); }
+  .scroll { overflow:auto; position:relative; }
+  .stage { position:relative; margin:0 auto; transform-origin:top left; }
+  .stage img { display:block; width:100%; }
+  .mark { position:absolute; left:0; right:0; height:0; border-top:1px dashed rgba(0,119,191,.55); pointer-events:none; }
+  .mark b { position:absolute; left:2px; top:-9px; font:600 10px/16px sans-serif; padding:0 4px; border-radius:3px; background:rgba(0,119,191,.9); color:#fff; max-width:92%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mark.miss { border-top-color:rgba(214,69,61,.8); }
+  .mark.miss b { background:rgba(214,69,61,.92); }
+  .mark.sec { border-top:1px solid rgba(0,0,0,.25); }
+  .mark.sec b { background:rgba(40,40,40,.75); left:auto; right:2px; }
+  .mark.flash { border-top:2px solid var(--amber); }
+  body.nomarks .mark { display:none; }
+  .empty { padding:40px; color:var(--mute); }
+  .note { padding:8px 12px; color:var(--mute); font-size:11px; border-bottom:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>자사몰 ↔ 네이버 비교</h1>
+  <span id="presets"></span>
+  <label>왼쪽 <select id="selL"></select></label>
+  <label>오른쪽 <select id="selR"></select></label>
+  <label>배율 <select id="zoom"><option value="0.5">50%</option><option value="0.75" selected>75%</option><option value="1">100%</option></select></label>
+  <label><input type="checkbox" id="sync" checked> 함께 스크롤</label>
+  <label><input type="checkbox" id="marks" checked> 표시</label>
+</header>
+<main>
+  <aside>
+    <div class="tabs"><button data-tab="titles" class="on">제목 맞춤</button><button data-tab="text">문구 차이</button></div>
+    <div class="list" id="list"></div>
+  </aside>
+  <section class="pane" id="paneL"><div class="head"><b></b><span></span></div><div class="scroll"><div class="stage"></div></div></section>
+  <section class="pane" id="paneR"><div class="head"><b></b><span></span></div><div class="scroll"><div class="stage"></div></div></section>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const S = Object.fromEntries((DATA || []).map((d) => [d.key, d]));
+const PRESETS = [
+  ['엘릭서', 'live-elixir', 'naver-elixir'],
+  ['선베일', 'live-sun-veil', 'naver-sun-veil'],
+  ['레디 키트', 'live-set', 'naver-set'],
+  ['키트 ↔ 엘릭서(네이버)', 'naver-set', 'naver-elixir'],
+  ['키트 ↔ 선베일(네이버)', 'naver-set', 'naver-sun-veil'],
+  ['키트 ↔ 엘릭서(자사몰)', 'live-set', 'live-elixir'],
+];
+const norm = (s) => s.toLowerCase().normalize('NFC').replace(/[^0-9a-zㄱ-ㆎ가-힣]/g, '');
+
+// 소스별 글 흐름: 조각을 위→아래로 이어 붙인 정규화 문자열 + 위치표
+function stream(src) {
+  if (src._st) return src._st;
+  let s = ''; const idx = [];
+  for (const c of src.chunks) {
+    const n = norm(c.t); if (!n) continue;
+    idx.push({ at: s.length, len: n.length, y: c.y, h: c.h, img: !!c.img });
+    s += n;
+  }
+  return (src._st = { s, idx });
+}
+function yAt(src, pos) {
+  const { idx } = stream(src);
+  let lo = 0, hi = idx.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (idx[m].at <= pos) lo = m; else hi = m - 1; }
+  const c = idx[lo]; if (!c) return 0;
+  return c.img ? Math.round(c.y + ((pos - c.at) / c.len) * c.h) : c.y;
+}
+// 기준 제목: 화면 글 제목이 많은 쪽(자사몰). 네이버끼리면 짝 자사몰 제목을 빌려 씀
+function anchorTitles(L, R) {
+  const pick = (src) => (src.titles.length >= 25 ? src : S[src.key.replace('naver-', 'live-')] || src);
+  const a = L.titles.length >= R.titles.length ? pick(L) : pick(R);
+  const out = a.titles.filter((t) => norm(t.t).length >= 4);
+  out.src = a;
+  return out;
+}
+// 한 소스에서 글 찾기: 나온 자리가 여럿이면 「앞 제목 다음」이면서 페이지 비율로 기대한 높이에 가까운 곳
+function locate(src, n, frac, ptr) {
+  const s = stream(src).s; const cands = [];
+  for (let i = s.indexOf(n); i >= 0 && cands.length < 30; i = s.indexOf(n, i + 1)) cands.push(i);
+  if (!cands.length) return null;
+  let best = null;
+  for (const i of cands) {
+    const y = yAt(src, i);
+    const cost = Math.abs(y / src.h - frac) + (i < ptr.p ? 0.25 : 0);
+    if (!best || cost < best.cost) best = { i, y, cost };
+  }
+  if (best.i >= ptr.p) ptr.p = best.i + n.length;
+  return best.y;
+}
+function match(L, R) {
+  const titles = anchorTitles(L, R);
+  const base = titles.src;
+  const pL = { p: 0 }, pR = { p: 0 }; const rows = [];
+  for (const t of titles) {
+    const n = norm(t.t); const frac = t.y / base.h;
+    const row = { t: t.t,
+      yL: base === L ? t.y : locate(L, n, frac, pL),
+      yR: base === R ? t.y : locate(R, n, frac, pR) };
+    rows.push(row);
+  }
+  // 함께 스크롤용 짝: 양쪽 다 있고 순서가 뒤집히지 않는 것만
+  const pairs = [[0, 0]];
+  for (const r of rows) if (r.yL != null && r.yR != null && r.yL > pairs.at(-1)[0] && r.yR > pairs.at(-1)[1]) pairs.push([r.yL, r.yR]);
+  pairs.push([L.h, R.h]);
+  return { rows, pairs };
+}
+function mapY(pairs, y, from) {
+  const to = 1 - from;
+  for (let i = 1; i < pairs.length; i++) {
+    const a = pairs[i - 1], b = pairs[i];
+    if (y <= b[from] || i === pairs.length - 1) {
+      const span = b[from] - a[from] || 1;
+      return a[to] + ((y - a[from]) / span) * (b[to] - a[to]);
+    }
+  }
+  return y;
+}
+// 문구 차이: 한쪽 화면 글(이미지 alt 제외) 가운데 다른 쪽 글 흐름에 없는 것
+function textDiff(A, B) {
+  const sB = stream(B).s; const out = []; const seen = new Set();
+  for (const c of A.chunks) {
+    if (c.img) continue;
+    const n = norm(c.t);
+    if (n.length < 6 || seen.has(n)) continue;
+    seen.add(n);
+    if (!sB.includes(n)) out.push(c);
+  }
+  return out;
+}
+
+let state = { L: null, R: null, m: null, tab: 'titles', zoom: 0.75, lock: false };
+const $ = (s) => document.querySelector(s);
+function buildPane(el, src, side) {
+  el.querySelector('.head b').textContent = src.label;
+  el.querySelector('.head span').textContent = `${src.w}×${src.h}px · ${src.built.slice(0, 16).replace('T', ' ')}`;
+  const stage = el.querySelector('.stage');
+  stage.innerHTML = '';
+  stage.style.width = src.w + 'px';
+  stage.style.height = src.h + 'px';
+  stage.style.transform = `scale(${state.zoom})`;
+  stage.parentElement.querySelector('.spacer')?.remove();
+  for (const t of src.tiles) { const i = new Image(); i.src = t.f; i.loading = 'lazy'; i.style.height = t.h + 'px'; stage.appendChild(i); }
+  // scale은 자리 크기를 줄이지 않으므로 바깥 높이를 맞춤
+  stage.style.marginBottom = (src.h * state.zoom - src.h) + 'px';
+  stage.style.marginRight = (src.w * state.zoom - src.w) + 'px';
+  const add = (y, text, cls) => { const d = document.createElement('div'); d.className = 'mark ' + cls; d.style.top = y + 'px'; d.innerHTML = '<b></b>'; d.firstChild.textContent = text; d.dataset.y = y; stage.appendChild(d); return d; };
+  for (const r of state.m.rows) {
+    const y = side === 0 ? r.yL : r.yR;
+    if (y == null) continue;
+    const other = side === 0 ? r.yR : r.yL;
+    add(y, (other == null ? '한쪽에만 · ' : '') + r.t, other == null ? 'miss' : '');
+  }
+  for (const s of src.sections || []) add(s.y, s.name, 'sec');
+}
+function scrollTo(side, y, center = true) {
+  const sc = (side === 0 ? $('#paneL') : $('#paneR')).querySelector('.scroll');
+  sc.scrollTop = Math.max(0, y * state.zoom - (center ? 80 : 0));
+}
+function jump(yL, yR) {
+  state.lock = true;
+  if (yL != null) scrollTo(0, yL);
+  if (yR != null) scrollTo(1, yR);
+  requestAnimationFrame(() => requestAnimationFrame(() => { state.lock = false; }));
+}
+function renderList() {
+  const list = $('#list'); list.innerHTML = '';
+  const L = S[state.L], R = S[state.R];
+  if (state.tab === 'titles') {
+    const ok = state.m.rows.filter((r) => r.yL != null && r.yR != null).length;
+    const note = document.createElement('div'); note.className = 'note';
+    note.textContent = `제목 ${state.m.rows.length}개 · 양쪽 ${ok} · 왼쪽만 ${state.m.rows.filter((r) => r.yL != null && r.yR == null).length} · 오른쪽만 ${state.m.rows.filter((r) => r.yR != null && r.yL == null).length} · 둘 다 없음 ${state.m.rows.filter((r) => r.yL == null && r.yR == null).length}`;
+    list.appendChild(note);
+    for (const r of state.m.rows) {
+      if (r.yL == null && r.yR == null) continue;
+      const d = document.createElement('div');
+      d.className = 'item ' + (r.yL != null && r.yR != null ? 'ok' : r.yL != null ? 'onlyL' : 'onlyR');
+      d.innerHTML = '<span class="t"></span><span class="m"></span>';
+      d.firstChild.textContent = r.t;
+      d.lastChild.textContent = r.yL != null && r.yR != null ? `${r.yL} ↔ ${r.yR}` : r.yL != null ? `왼쪽에만 · ${r.yL}` : `오른쪽에만 · ${r.yR}`;
+      d.onclick = () => jump(r.yL ?? (r.yR != null ? mapY(state.m.pairs, r.yR, 1) : null), r.yR ?? (r.yL != null ? mapY(state.m.pairs, r.yL, 0) : null));
+      list.appendChild(d);
+    }
+  } else {
+    const groups = [[`왼쪽(${L.label})에만 있는 문구`, textDiff(L, R), 0], [`오른쪽(${R.label})에만 있는 문구`, textDiff(R, L), 1]];
+    const note = document.createElement('div'); note.className = 'note';
+    note.textContent = '화면 글 기준(이미지 조각은 alt 글로 대조). 줄바꿈 · 띄어쓰기 · 기호는 무시하고 비교합니다.';
+    list.appendChild(note);
+    for (const [title, items, side] of groups) {
+      const g = document.createElement('div'); g.className = 'group'; g.textContent = `${title} · ${items.length}`; list.appendChild(g);
+      for (const c of items) {
+        const d = document.createElement('div'); d.className = 'item ' + (side ? 'onlyR' : 'onlyL');
+        d.innerHTML = '<span class="t"></span><span class="m"></span>';
+        d.firstChild.textContent = c.t; d.lastChild.textContent = `y ${c.y}`;
+        d.onclick = () => side === 0 ? jump(c.y, mapY(state.m.pairs, c.y, 0)) : jump(mapY(state.m.pairs, c.y, 1), c.y);
+        list.appendChild(d);
+      }
+    }
+  }
+}
+function render() {
+  const L = S[state.L], R = S[state.R];
+  if (!L || !R) { $('#list').innerHTML = '<div class="empty">소스 데이터가 없습니다. build.mjs를 먼저 실행하세요.</div>'; return; }
+  state.m = match(L, R);
+  buildPane($('#paneL'), L, 0);
+  buildPane($('#paneR'), R, 1);
+  renderList();
+  document.querySelectorAll('#presets button').forEach((b) => b.classList.toggle('on', b.dataset.l === state.L && b.dataset.r === state.R));
+  history.replaceState(null, '', `#${state.L}|${state.R}`);
+}
+// 화면 구성
+for (const sel of [$('#selL'), $('#selR')]) for (const d of DATA || []) { const o = document.createElement('option'); o.value = d.key; o.textContent = d.label; sel.appendChild(o); }
+for (const [name, l, r] of PRESETS) {
+  if (!S[l] || !S[r]) continue;
+  const b = document.createElement('button'); b.className = 'preset'; b.textContent = name; b.dataset.l = l; b.dataset.r = r;
+  b.onclick = () => { state.L = l; state.R = r; $('#selL').value = l; $('#selR').value = r; render(); };
+  $('#presets').appendChild(b);
+}
+$('#selL').onchange = (e) => { state.L = e.target.value; render(); };
+$('#selR').onchange = (e) => { state.R = e.target.value; render(); };
+$('#zoom').onchange = (e) => { state.zoom = +e.target.value; render(); };
+$('#marks').onchange = (e) => document.body.classList.toggle('nomarks', !e.target.checked);
+document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => { state.tab = b.dataset.tab; document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b)); renderList(); });
+// 함께 스크롤: 화면 맨 위가 아니라 가운데 줄을 기준으로 맞춤
+[$('#paneL .scroll'), $('#paneR .scroll')].forEach((sc, side) => sc.addEventListener('scroll', () => {
+  if (state.lock || !$('#sync').checked || !state.m) return;
+  const other = side === 0 ? $('#paneR .scroll') : $('#paneL .scroll');
+  const mid = (sc.scrollTop + sc.clientHeight / 2) / state.zoom;
+  const y = mapY(state.m.pairs, mid, side);
+  state.lock = true;
+  other.scrollTop = y * state.zoom - other.clientHeight / 2;
+  requestAnimationFrame(() => { state.lock = false; });
+}));
+const [hl, hr] = decodeURIComponent(location.hash.slice(1)).split('|');
+const first = PRESETS.find(([, l, r]) => S[l] && S[r]);
+state.L = S[hl] ? hl : first?.[1] || DATA?.[0]?.key; state.R = S[hr] ? hr : first?.[2] || DATA?.[1]?.key;
+$('#selL').value = state.L; $('#selR').value = state.R;
+render();
+</script>
+</body>
+</html>

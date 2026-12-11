@@ -42,6 +42,14 @@ for (let k = 0; ; k++) {
   if (k === 2) throw new Error('CSS를 불러오지 못함 — 연결 확인 후 다시');
 }
 
+// 2026-12-11 레디 키트 색소침착 임상 사진 선명도 개선(B안 · 1425×1203) — 자사몰 관리자 HTML에 붙이기 전에도 새 파일로 찍게 바꿔 끼움
+//   라이브가 -1425.jpg로 바뀐 뒤에는 바꿀 것이 없어 그대로 지나감
+await page.evaluate(async () => {
+  const imgs = [...document.querySelectorAll('img[src*="kit-clinical-pigment-s20-2w-"][src$="-clean.jpg"]')];
+  for (const i of imgs) i.src = i.src.replace(/-clean\.jpg$/, '-1425.jpg');
+  await Promise.all(imgs.map((i) => i.decode().catch(() => {})));
+});
+
 // 지연 로딩 · 스크롤 등장 효과가 모두 끝나게 끝까지 내려 본다
 await page.evaluate(async () => {
   for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
@@ -52,7 +60,8 @@ console.log('스크롤 끝 — 펼치기 · 측정');
 
 // 2026-12-10 클라이언트 QA(docs/qa/2026-12-10-ayrow-naver-smart-store/brief.md) — 찍기 전 손질
 //   8번(선베일 · 세트): 필름 vs 나노 섬유 표 마지막 줄 「피부가 숨 막히는 필름막」을 항목 이름 칸(「피부착용」 줄)에서 시작 — 빈 머리 칸을 빼고 두 칸 차지
-//   4번(세트): 임상 요약(2주 · 4주) 흰 박스 없앰(엘릭서 네이버판처럼 배경 위 글) · 「피부결을 / 종합적으로 평가한 …」로 줄바꿈
+//   4번(세트): 임상 요약(2주 · 4주) 「피부결을 / 종합적으로 평가한 …」로 줄바꿈
+//     (2026-12-11 클라이언트: 흰 박스는 자사몰처럼 다시 둠 — 12-10에 없앴던 것을 되돌림, 엘릭서 네이버판도 흰 박스로)
 //   9번(선베일): 「이런 순간」 아코디언 제목 옆 − 표시(펼친 상태 · 자사몰과 같은 가로선) — 위 공통 규칙은 +/− 둘 다 빼므로 가로선만 되살림
 //     크기 12 → 11px 길이(사용자): 네이버는 모바일 배치라 제목 글자가 PC보다 작아 − 가 글자 대비 커 보였음 → 자사몰 PC 비율(길이 ÷ 글자 높이 0.80)에 맞춤
 //     두께는 2px 그대로 — 1.8px처럼 소수 두께는 자리마다 픽셀 맞춤이 달라 4번째만 반 두께로 찍혔음(2026-12-10 「들쭉날쭉」)
@@ -64,8 +73,6 @@ await page.evaluate((product) => {
   });
   const st = document.createElement('style');
   if (product === 'set') {
-    st.textContent = `
-      [data-pdc] .pdc-timepoints__summary { background: transparent !important; }`;
     // 「종합적으로」 앞에서 줄바꿈 — 스킨 스크립트가 한글을 span(ml-ko)으로 감쌀 수 있어 글 노드를 찾아 그 앞에 <br>
     root.querySelectorAll('.pdc-clinical__summary-note').forEach((p) => {
       const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
