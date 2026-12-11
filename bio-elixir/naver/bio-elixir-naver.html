@@ -126,9 +126,10 @@
       <p style="margin:0;font-size:15px;"><strong style="display:inline-block;margin-right:8px;padding:2px 12px;border-radius:999px;background:#0077BF;color:#ffffff;">4 WEEKS</strong>4주 사용 후</p>
       <p style="margin:4px 0 0;font-size:20px;letter-spacing:-0.02em;font-weight:700;">피부노화지수 완화</p>
     </div>
-    <div style="text-align:center;padding:24px 4px;">
+    <!-- 2026-12-11 클라이언트: 자사몰처럼 흰 박스(#fff · 모서리 14px · 안쪽 24px 20px) — 2026-12-10 QA 4번(박스 없앰)을 되돌림 -->
+    <div style="text-align:center;background:#ffffff;border-radius:14px;padding:24px 20px;margin:0 0 16px;">
       <p style="margin:0 0 8px;font-size:22px;letter-spacing:-0.02em;line-height:1.45;"><strong>피부노화지수(Skin Aging Index) 완화</strong>에 도움</p>
-      <p style="margin:0;font-size:15px;">피부노화지수는 피부 탄력 · 눈가주름 · 피부결을<br>종합적으로 평가한 지표입니다.</p>
+      <p style="margin:0;font-size:15px;color:#7C7C7C;">피부노화지수는 피부 탄력 · 눈가주름 · 피부결을<br>종합적으로 평가한 지표입니다.</p>
     </div>
     <!-- 넓은 화면 2컬럼 · 좁으면 1컬럼(flex-wrap, 미디어 쿼리 없이) — flex가 막히면 그대로 1컬럼 -->
     <div style="display:flex;flex-wrap:wrap;gap:0 16px;">
@@ -188,7 +189,8 @@
   <div style="padding:80px 24px 40px;text-align:center;">
     <p style="margin:0 0 12px;font-size:15px;font-weight:700;">Discover STECHA™</p>
     <p style="margin:0 0 16px;font-size:30px;letter-spacing:-0.02em;line-height:1.35;font-weight:600;">척박한 땅에서 살아남은 약용 식물,<br>피뿌리풀에서 시작했습니다.</p>
-    <p style="margin:0 0 32px;font-size:16px;">KIST 천연물 연구 배경 · AYROW 최초 사용 신규 화장품 성분명 등재</p>
+    <!-- 자사몰 pdc-origin__badge: 남색 1px 테두리 알약(15px · 500 · 행간 1.4) -->
+    <p style="margin:0 0 32px;"><span style="display:inline-block;padding:6px 12px;border:1px solid #0077BF;border-radius:999px;font-size:15px;line-height:1.4;font-weight:500;">KIST 천연물 연구 배경 · AYROW 최초 사용 신규 화장품 성분명 등재</span></p>
     <div style="background:#EBF2FE;border-radius:24px;padding:32px 24px;">
       <img src="images/13-kist-logo.png" alt="KIST 한국과학기술연구원" style="display:block;width:100%;max-width:240px;height:auto;margin:0 auto 20px;">
       <p style="margin:0 0 4px;font-size:18px;font-weight:700;"><strong>KIST 연구성과 기술이전 제품</strong></p>
@@ -214,8 +216,8 @@
     <p style="margin:0 0 16px;font-size:30px;letter-spacing:-0.02em;line-height:1.35;font-weight:600;">정제수 대신,<br>피뿌리풀로 채웠습니다.</p>
     <p style="margin:0 0 28px;font-size:16px;">정제수에 추출물을 한 방울 더하는 방식이 아니라,<br>포뮬러의 시작부터 피뿌리풀로 설계했습니다.</p>
     <div style="background:#F5F9FF;border-radius:24px;padding:24px;text-align:left;">
-      <p style="margin:0 0 8px;font-size:16px;"><strong>74% 식물 세포수 · 신규 등재 피뿌리풀 성분<sup>1</sup></strong><br>저온 진공추출로 피뿌리풀의<br>고유 수분과 물질을 응축한 보태니컬 워터</p>
-      <p style="margin:0;font-size:13px;color:#7C7C7C;"><sup>1</sup>피뿌리풀수 및 피뿌리풀추출물 신규 성분명 등재 (2026.08.11)</p>
+      <p style="margin:0 0 8px;font-size:16px;"><strong>74% 식물 세포수 · 신규 등재 피뿌리풀 성분<sup style="font-size:0.6em;line-height:0;">1</sup></strong><br>저온 진공추출로 피뿌리풀의<br>고유 수분과 물질을 응축한 보태니컬 워터</p>
+      <p style="margin:0;font-size:13px;color:#7C7C7C;"><sup style="font-size:0.6em;line-height:0;">1</sup>피뿌리풀수 및 피뿌리풀추출물 신규 성분명 등재 (2026.08.11)</p>
     </div>
 
     <p style="margin:56px 0 4px;font-size:15px;font-weight:700;">THE FORMULA BEGINS WITH THE BOTANICAL PLANT</p>
@@ -231,16 +233,18 @@
         <td style="background:#EBF2FE;border-radius:20px;padding:18px 12px;vertical-align:top;">
           <p style="margin:0 0 6px;font-size:16px;line-height:1.4;font-weight:700;">4% 피뿌리풀추출물 배합*</p>
           <p style="margin:0 0 6px;font-size:15px;line-height:1.6;">피뿌리풀 유래 성분을 더한 Hero Active</p>
-          <p style="margin:0;font-size:12px;line-height:1.5;color:#7C7C7C;">*4%는 해당 추출 원료의<br>처방 투입량 기준</p>
+          <!-- 480 캡처 폭에서 한 줄(12px는 넘침) -->
+          <p style="margin:0;font-size:11px;line-height:1.5;letter-spacing:-0.03em;color:#7C7C7C;">*4%는 해당 추출 원료의 처방 투입량 기준</p>
         </td>
       </tr>
     </table>
 
     <table style="color:#0077BF;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-0.01em;word-break:keep-all;font-size:16px;line-height:1.7;width:100%;border-collapse:collapse;margin:40px 0 0;table-layout:fixed;">
       <tr>
-        <td style="padding:0 4px;text-align:center;vertical-align:top;"><img src="images/16-icon-leaf.png" alt="" style="display:block;width:33px;height:40px;margin:0 auto 10px;"><p style="margin:0;font-size:14px;line-height:1.5;"><strong>식물 유래 포뮬러</strong><br><span style="font-size:11px;">PLANT-BASED FORMULA</span></p></td>
-        <td style="padding:0 4px;text-align:center;vertical-align:top;"><img src="images/17-icon-drop.png" alt="" style="display:block;width:30px;height:41px;margin:0 auto 10px;"><p style="margin:0;font-size:14px;line-height:1.5;"><strong>피부 본연의 수분감</strong><br><span style="font-size:11px;">NATURAL HYDRATION</span></p></td>
-        <td style="padding:0 4px;text-align:center;vertical-align:top;"><img src="images/18-icon-flask.png" alt="" style="display:block;width:32px;height:41px;margin:0 auto 10px;"><p style="margin:0;font-size:14px;line-height:1.5;"><strong>꼼꼼한 성분 설계</strong><br><span style="font-size:11px;">MINIMAL &amp; EFFECTIVE</span></p></td>
+        <!-- 자사몰 pdc-botanical__feature-text 실제 렌더: 국문 · 영문 모두 12px · 500 · Muted #66A3E5 · 행간 18px (strong은 17px · 파랑이지만 국문 단어가 span.ml-ko로 감싸여 span 규칙 12px · Muted를 받음) -->
+        <td style="padding:0 4px;text-align:center;vertical-align:top;"><img src="images/16-icon-leaf.png" alt="" style="display:block;width:33px;height:40px;margin:0 auto 10px;"><p style="margin:0;font-size:12px;line-height:1.5;"><strong style="font-weight:500;color:#66A3E5;">식물 유래 포뮬러</strong><span style="display:block;font-size:12px;line-height:1.5;font-weight:500;color:#66A3E5;white-space:nowrap;">PLANT-BASED FORMULA</span></p></td>
+        <td style="padding:0 4px;text-align:center;vertical-align:top;"><img src="images/17-icon-drop.png" alt="" style="display:block;width:30px;height:41px;margin:0 auto 10px;"><p style="margin:0;font-size:12px;line-height:1.5;"><strong style="font-weight:500;color:#66A3E5;">피부 본연의 수분감</strong><span style="display:block;font-size:12px;line-height:1.5;font-weight:500;color:#66A3E5;white-space:nowrap;">NATURAL HYDRATION</span></p></td>
+        <td style="padding:0 4px;text-align:center;vertical-align:top;"><img src="images/18-icon-flask.png" alt="" style="display:block;width:32px;height:41px;margin:0 auto 10px;"><p style="margin:0;font-size:12px;line-height:1.5;"><strong style="font-weight:500;color:#66A3E5;">꼼꼼한 성분 설계</strong><span style="display:block;font-size:12px;line-height:1.5;font-weight:500;color:#66A3E5;white-space:nowrap;">MINIMAL &amp; EFFECTIVE</span></p></td>
       </tr>
     </table>
   </div>
@@ -352,7 +356,8 @@
         <td style="background:#F7F7F7;border-radius:16px;padding:18px 16px;vertical-align:top;"><p style="margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:600;">Low-Molecular HA</p><p style="margin:0;font-size:14px;line-height:1.6;">수분을 촘촘하게 채우는<br>저분자 보습 케어</p></td>
       </tr>
     </table>
-    <p style="margin:0 0 48px;font-size:12px;line-height:1.6;color:#7C7C7C;">*상기 내용은 포뮬러 구성 및 설계 방향에 대한 설명이며,<br>제품의 효능·효과를 의미하지 않습니다.</p>
+    <!-- 480 캡처 폭에서 한 줄(12px는 넘침) -->
+    <p style="margin:0 0 48px;font-size:11px;line-height:1.6;color:#7C7C7C;">*상기 내용은 포뮬러 구성 및 설계 방향에 대한 설명이며, 제품의 효능·효과를 의미하지 않습니다.</p>
 
     <div style="background:#F7F1A0;border-radius:24px;padding:32px 28px;">
       <!-- 자사몰 배치: PC 제목 왼쪽 · 로고 오른쪽, 모바일 로고 위 · 제목 아래 — flex-wrap:wrap-reverse라 줄이 바뀌면 로고 줄이 위로 간다 -->
@@ -373,30 +378,32 @@
     <div style="text-align:center;padding-bottom:40px;">
       <p style="margin:0 0 12px;font-size:15px;font-weight:700;">From Routine to Ritual</p>
       <p style="margin:0 0 12px;font-size:30px;letter-spacing:-0.02em;line-height:1.35;font-weight:600;">아침·저녁 두 번의 루틴에서,<br>하루 종일 이어지는 리추얼로</p>
-      <p style="margin:0;font-size:16px;font-weight:600;">Whereable Beauty™</p>
+      <!-- 자사몰 pdc-ritual__brand: 24px · ™는 pdc-tm--sm(0.45em · 0.9em 올림) -->
+      <p style="margin:0;font-size:24px;line-height:1.32;font-weight:600;">Whereable Beauty<span style="margin-left:0.04em;font-size:0.45em;line-height:0;vertical-align:0.9em;">™</span></p>
     </div>
     <!-- 2컬럼(모바일 폭 포함, 2026-12-04) — flex가 막히면 그대로 1컬럼 -->
     <div style="display:flex;flex-wrap:wrap;gap:0 12px;margin:0 0 36px;">
       <div style="flex:1 1 calc(50% - 6px);min-width:0;box-sizing:border-box;background:#EBF2FE;border-radius:20px;padding:14px;margin:0 0 12px;">
-        <p style="margin:0 0 12px;font-size:13px;line-height:1.4;"><strong>07:30</strong> MORNING</p>
+        <!-- 자사몰 pdc-ritual__time::before: 11px 점(글자색) + 4px 띄우고 11×1px 선(Muted) -->
+        <p style="display:flex;align-items:center;margin:0 0 12px;font-size:13px;line-height:1.4;"><span style="flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#0077BF;"></span><span style="flex:0 0 11px;width:11px;height:1px;margin:0 2px 0 4px;background:#66A3E5;"></span><span><strong>07:30</strong> MORNING</span></p>
         <img src="images/22-ritual-morning.jpg" alt="안경·이어폰과 함께 놓인 바이오 엘릭서" style="display:block;width:100%;height:auto;border-radius:12px;">
         <p style="margin:14px 0 6px;font-size:16px;line-height:1.45;font-weight:700;">하루의 첫 레이어가<br>필요할 때</p>
         <p style="margin:0;font-size:14px;line-height:1.6;">세안 직후, 메이크업 전<br>피부 컨디션을 정돈합니다.</p>
       </div>
       <div style="flex:1 1 calc(50% - 6px);min-width:0;box-sizing:border-box;background:#EBF2FE;border-radius:20px;padding:14px;margin:0 0 12px;">
-        <p style="margin:0 0 12px;font-size:13px;line-height:1.4;"><strong>14:00</strong> WORK</p>
+        <p style="display:flex;align-items:center;margin:0 0 12px;font-size:13px;line-height:1.4;"><span style="flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#0077BF;"></span><span style="flex:0 0 11px;width:11px;height:1px;margin:0 2px 0 4px;background:#66A3E5;"></span><span><strong>14:00</strong> WORK</span></p>
         <img src="images/23-ritual-work.jpg" alt="업무 책상 위의 바이오 엘릭서" style="display:block;width:100%;height:auto;border-radius:12px;">
         <p style="margin:14px 0 6px;font-size:16px;line-height:1.45;font-weight:700;">업무 중 피부 컨디션이<br>떨어질 때</p>
         <p style="margin:0;font-size:14px;line-height:1.6;">메이크업 위로<br>가볍게 한 번 더 뿌립니다.</p>
       </div>
       <div style="flex:1 1 calc(50% - 6px);min-width:0;box-sizing:border-box;background:#EBF2FE;border-radius:20px;padding:14px;margin:0 0 12px;">
-        <p style="margin:0 0 12px;font-size:13px;line-height:1.4;"><strong>19:00</strong> ACTIVE</p>
+        <p style="display:flex;align-items:center;margin:0 0 12px;font-size:13px;line-height:1.4;"><span style="flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#0077BF;"></span><span style="flex:0 0 11px;width:11px;height:1px;margin:0 2px 0 4px;background:#66A3E5;"></span><span><strong>19:00</strong> ACTIVE</span></p>
         <img src="images/24-ritual-active.jpg" alt="골프 장갑과 함께 놓인 바이오 엘릭서" style="display:block;width:100%;height:auto;border-radius:12px;">
         <p style="margin:14px 0 6px;font-size:16px;line-height:1.45;font-weight:700;">운동 후 피부가<br>달아올랐을 때</p>
         <p style="margin:0;font-size:14px;line-height:1.6;">운동·골프·수영 후,<br>다시 한 번 레이어링합니다.</p>
       </div>
       <div style="flex:1 1 calc(50% - 6px);min-width:0;box-sizing:border-box;background:#EBF2FE;border-radius:20px;padding:14px;margin:0 0 12px;">
-        <p style="margin:0 0 12px;font-size:13px;line-height:1.4;"><strong>ANYWHERE</strong> TRAVEL</p>
+        <p style="display:flex;align-items:center;margin:0 0 12px;font-size:13px;line-height:1.4;"><span style="flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#0077BF;"></span><span style="flex:0 0 11px;width:11px;height:1px;margin:0 2px 0 4px;background:#66A3E5;"></span><span><strong>ANYWHERE</strong> TRAVEL</span></p>
         <img src="images/25-ritual-travel.jpg" alt="여행 파우치 속 바이오 엘릭서" style="display:block;width:100%;height:auto;border-radius:12px;">
         <p style="margin:14px 0 6px;font-size:16px;line-height:1.45;font-weight:700;">건조한 기내나 호텔에<br>머물 때</p>
         <p style="margin:0;font-size:14px;line-height:1.6;">휴대하기 좋은 엘릭서로<br>어디서든 같은 루틴으로</p>
@@ -449,13 +456,13 @@
     </div>
   </div>
 
-  <!-- 10. FAQ (아코디언 → 모두 펼침) -->
+  <!-- 10. FAQ (아코디언 → 모두 펼침) — 질문은 <strong>으로 굵게(스마트에디터가 문단 font-weight를 지워도 남게, 2026-12-08) -->
   <div style="padding:80px 24px 96px;">
     <p style="margin:0 0 32px;font-size:30px;line-height:1.35;font-weight:600;text-align:center;">FAQ</p>
 
     <p style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#7C7C7C;">01 — CONCEPT</p>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 바이오 엘릭서는 미스트인가요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 바이오 엘릭서는 미스트인가요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;">분사해서 사용하지만, <strong>피부에 수분을 더하는 일반적인 미스트와는 사용 목적이 다릅니다.</strong></p>
         <p style="margin:0 0 8px;">바이오 엘릭서는 <strong>분사 방식의 편의성과 컨센트레이트의 스킨케어 가치를 결합해</strong> 피부 관리가 필요한 순간 언제든 사용할 수 있도록 설계한 <strong>페이스 컨센트레이트</strong>입니다.</p>
@@ -465,7 +472,7 @@
 
     <p style="margin:32px 0 8px;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#7C7C7C;">02 — SCIENCE &amp; PROOF</p>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 피뿌리풀(Stellera)은 무엇이며, 왜 사용하였나요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 피뿌리풀(Stellera)은 무엇이며, 왜 사용하였나요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;"><strong>오랜 역사를 지닌 약용식물, 바이오 피부과학이 다시 주목한 피뿌리풀.</strong></p>
         <p style="margin:0 0 8px;">피뿌리풀(Stellera)은 몽골의 척박한 초원에서 자라는 강인한 생명력의 약용식물로, 뿌리가 핏빛을 띤다고 하여 붙여진 이름입니다. 몽골에서는 예로부터 상처를 돌보는 데 사용해 온 식물이기도 합니다.</p>
@@ -477,14 +484,14 @@
       </div>
     </div>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 피뿌리풀수 74%와 피뿌리풀추출물 4%는 무엇이 다른가요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 피뿌리풀수 74%와 피뿌리풀추출물 4%는 무엇이 다른가요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;"><strong>피뿌리풀수는 포뮬러의 바탕을 이루는 Botanical Water(식물 세포수)이고,<br> 피뿌리풀추출물은 피뿌리풀에서 추출한 액티브 원료입니다.</strong></p>
         <p style="margin:0;">74%와 4%는 각각의 원료가 처방에 투입된 함량을 기준으로 한 수치입니다.</p>
       </div>
     </div>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. Reverse AG Code™는 무엇인가요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. Reverse AG Code™는 무엇인가요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;"><strong>Reverse AG Code™는 장수과학(Longevity Science)에서 영감을 받아 설계한 AYROW의 독자적인 Science Platform입니다.</strong></p>
         <p style="margin:0;">NMN, Resveratrol, Pterostilbene을 비롯한 성분 연구와 자체 기술을 바탕으로 하며,<br> 자세한 연구 배경은 Reverse AG Code™ 페이지에서 확인하실 수 있습니다.</p>
@@ -493,21 +500,21 @@
 
     <p style="margin:32px 0 8px;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#7C7C7C;">03 — HOW TO USE &amp; SAFETY</p>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 스킨케어 어느 단계에서 사용하나요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 스킨케어 어느 단계에서 사용하나요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;">세안 후 <strong>첫 단계에 사용하면 피부 컨디션을 정돈해 다음 스킨케어를 편안하게 이어갈 수 있습니다.</strong></p>
         <p style="margin:0;">피부 상태에 따라 <strong>집중적인 스킨케어가 필요하거나 피부 컨디션의 변화가 느껴지는 순간에도</strong><br> 덧뿌려 사용할 수 있습니다.</p>
       </div>
     </div>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 메이크업 위에도 사용할 수 있나요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 메이크업 위에도 사용할 수 있나요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;">네. <strong>메이크업 전후 모두 사용할 수 있습니다.</strong></p>
         <p style="margin:0;">충분한 거리를 두고 얼굴 전체에 고르게 분사한 뒤 자연스럽게 밀착되도록 기다려 주세요.<br> 메이크업 위에서는 한 번에 많은 양을 사용하기보다 <strong>얇게 분사하고 필요한 만큼<br> 레이어링하는 것을 권장합니다.</strong></p>
       </div>
     </div>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 하루에 몇 번 사용할 수 있나요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 하루에 몇 번 사용할 수 있나요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;">정해진 사용 횟수 없이 피부가 필요로 할 때마다 사용할 수 있습니다.</p>
         <p style="margin:0 0 8px;">아침과 저녁의 기본 스킨케어는 물론, 낮 동안 건조함이나 피부 컨디션 변화가 느껴질 때 수시로 덧사용해 보세요.</p>
@@ -515,7 +522,7 @@
       </div>
     </div>
     <div style="border-top:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 민감성 피부도 사용할 수 있나요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 민감성 피부도 사용할 수 있나요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;">네, 민감성 피부도 사용하실 수 있습니다.</p>
         <p style="margin:0 0 8px;"><strong>민감성 피부를 가진 성인 남녀 31명을 대상으로 한 피부 일차자극 시험에서 피부자극지수 0.00으로 비(무)자극성 판정을 받았으며, 민감성 피부에 사용 적합한 것으로 평가되었습니다.</strong></p>
@@ -523,7 +530,7 @@
       </div>
     </div>
     <div style="border-top:1px solid #d6e4f5;border-bottom:1px solid #d6e4f5;padding:20px 0;">
-      <p style="margin:0 0 10px;font-size:17px;font-weight:700;">Q. 향이 첨가되어 있나요?</p>
+      <p style="margin:0 0 10px;font-size:17px;"><strong>Q. 향이 첨가되어 있나요?</strong></p>
       <div style="font-size:15px;line-height:1.8;">
         <p style="margin:0 0 8px;">매일 여러 번 레이어링하는 제품인 만큼, 향에 대한 부담을 덜고 스킨케어 자체에 집중하기 위해 별도의 향료를 더하지 않았습니다.</p>
         <p style="margin:0;">사용 중 은은하게 느껴지는 향은 <strong>포뮬러에 담긴 원료 고유의 향</strong>입니다.</p>

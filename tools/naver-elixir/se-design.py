@@ -2,7 +2,8 @@
 """SE ONE 디자인 우선판 2단계 — 1단계 캡처(se-design-capture.mjs)를 이미지 조각 + 움직이는 GIF 카드로 자른다(2026-12-04).
 
   · GIF 자리(카드)는 반드시 따로 한 장: 카드 위아래 가장 가까운 흰 줄까지 넓혀 자르고, 숨겨 찍은 바탕 위에 원본 GIF를 겹친다
-  · 나머지는 MAX_CSS 이하로 나누되 흰 줄에서만 자른다(SE ONE은 이미지 사이에 흰 간격을 넣음) — 창 안의 가장 긴 흰 띠 가운데
+  · 나머지는 MAX_CSS 이하로 나누되 한 가지 색으로만 된 줄(흰색 · 임상 띠 연하늘)에서만 자른다 — 창 안의 가장 긴 띠 가운데
+    (2026-12-07 임상 띠를 자사몰처럼 연하늘 + 흰 카드로 — 예전에는 흰 줄에서만 잘랐다)
   · 조각마다 대체텍스트 = 그 높이에 있는 글 · 이미지 alt를 위에서 아래 순서로 이어 붙임
   · 결과: bio-elixir/naver/images/se-one/design/NN.jpg|gif · design/alts.json
           bio-elixir/naver/se-one-design.html = Hero GIF(00-hero.gif) + 조각(alt) + se-one-design-text.html(검색 · AI용 글 · FAQ)
@@ -12,6 +13,7 @@
 실행: python3 tools/naver-elixir/se-design.py <1단계 작업 폴더>
       python3 tools/naver-elixir/se-design.py --html   이미지 그대로, html만 다시
       python3 tools/naver-elixir/se-design.py --reviews  리뷰 이미지(images/reviews → design/r00~)를 다시 만들고 html도 다시
+      python3 tools/naver-elixir/se-design.py --orbs     Harmony 성분 구슬 그림자 지운 판(images/se-one/orbs/) 만들기
 """
 import html
 import json
@@ -31,6 +33,10 @@ BOTTLE_RATIO = 0.24  # 74 + 4 병 GIF 폭 = 조각 폭의 24%(PC 약 200px · �
 MAX_CSS = 1400  # 조각 최대 높이(css)
 MIN_CSS = 500    # 조각 최소 높이 — 이보다 짧게는 자르지 않음
 WHITE = 250
+CIEL = (235, 242, 254)  # 임상 띠 #EBF2FE — 이 색으로만 된 줄에서도 자른다(2026-12-07)
+GRAPH_GIFS = ('04-clinical-now-temperature', '07-clinical-24h-hydration', '08-clinical-4w-skin-aging-index',
+              '09-clinical-4w-elasticity', '10-clinical-4w-eye-wrinkle', '11-clinical-4w-skin-texture')
+NO_KEY = ('how-to-steps.gif',)  # 흰 바탕에 놓였어도 흰색 투명 처리를 하지 않는 GIF — 연회색(#F7F7F7) 칸이 지워지지 않게
 GIF_W = 848     # GIF 카드 · Hero GIF 폭 = 네이버 PC 상세가 받는 폭(?type=w848, 2026-12-04 확인) — 860이면 848로 미세 축소돼 번짐. JPG 조각은 캡처 폭(x2 = 1720) 그대로
 
 
@@ -55,6 +61,9 @@ def main():
     if sys.argv[1] == '--html':  # 이미지는 그대로 두고 se-one-design.html만 다시(텍스트 블록 · Hero 수정 뒤)
         write_html(json.load(open(os.path.join(OUT, 'alts.json'), encoding='utf-8')))
         return
+    if sys.argv[1] == '--orbs':
+        make_orbs()
+        return
     if sys.argv[1] == '--bounds':  # se-design-capture.mjs가 부름: 그래프 GIF 좌우 그림 범위
         out = {}
         for f in sys.argv[2:]:
@@ -67,7 +76,7 @@ def main():
     d = L['dpr']
     full = load_full(work, L)
     arr = np.asarray(full)
-    white = arr.min(axis=(1, 2)) >= WHITE  # 줄마다 전부 흰색인지
+    white = flat_rows(arr)  # 줄마다 한 가지 색(흰색 · 연하늘)으로만 되어 있는지 — 자를 수 있는 줄
     H = len(white)
 
     def up(y):
@@ -137,7 +146,7 @@ def main():
 
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        if not f.startswith('00-'):  # 00-hero.gif(영상 변환)는 남김
+        if not f.startswith(('00-', 'r')):  # 00-hero.gif(영상 변환) · 리뷰 r00~(--reviews로 따로 만듦)는 남김
             os.remove(os.path.join(OUT, f))
     make_hero()
     items = [(t['y'] * d, t['t']) for t in L['texts']] + [(a['y'] * d, a['t']) for a in L['alts']]
@@ -165,12 +174,12 @@ def main():
             args = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', fps, '-i', bg, '-i', src]
             # 카드 없이 흰 바탕에 놓인 GIF(타이틀 · 병): 원본 배경이 순백이 아니라(병 252,254,254) 네모가 보임 → 거의 흰색을 투명으로
             on_white = u['unit'] == u['img']
-            key = ',format=rgba,colorkey=0xFFFFFF:similarity=0.03:blend=0.02' if on_white else ''
+            key = ',format=rgba,colorkey=0xFFFFFF:similarity=0.03:blend=0.02' if on_white and not u['src'].endswith(NO_KEY) else ''
             # 임상 그래프(se-one/src): 원본마다 왼쪽 빈 여백이 2~11%로 달라 카드 글보다 안쪽에서 시작 → 빈 부분만 잘라 글과 같은 선에서 시작(크기는 그대로, 2026-12-04)
             # 임상 그래프(se-one/src): 원본 좌우 빈 여백을 잘라 카드 글 여백에 맞춤(2026-12-04) — 캡처 때 이미 넓혀 찍었으므로(img 박스 = GIF 전체)
             #   그림 범위 [L, R]만 잘라 그 자리에 얹는다
             trim = ''
-            if '/se-one/src/' in u['src']:
+            if os.path.basename(u['src'])[:-4] in GRAPH_GIFS:
                 L, R, SW = content_bounds(src)
                 k = gw / SW
                 trim = f'crop={R - L + 1}:ih:{L}:0,'
@@ -195,8 +204,8 @@ def main():
                      f'[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle',
                      '-loop', '0', path]
             subprocess.run(args, check=True)
-            if on_white:
-                whiten_palette(path)
+            # 흰 바탕 · 흰 카드 · 연하늘 띠에 걸친 GIF: 팔레트가 흰색 · 연하늘을 평균내 위아래 JPG와 이음매가 보이지 않게 맞춤
+            snap_palette(path)
         alt = ' '.join(t for y, t in items if a <= y < b)
         size = os.path.getsize(path)
         result.append({'file': f'design/{name}', 'y': a / d, 'h': (b - a) / d, 'bytes': size, 'alt': alt})
@@ -221,15 +230,43 @@ def content_bounds(src):
     return int(xs[0]), int(xs[-1]), im.width
 
 
-def whiten_palette(path):
-    # 팔레트가 흰 바탕을 253 등으로 평균내 위아래 JPG(255)와 이음매가 보임 → 거의 흰색(모두 251 이상) 칸을 순백으로
+def flat_rows(arr):
+    # 자를 수 있는 줄: 전부 흰색(모두 WHITE 이상)이거나 전부 연하늘(CIEL ±3)
+    white = arr.min(axis=(1, 2)) >= WHITE
+    ciel = (np.abs(arr.astype(int) - np.array(CIEL)).max(axis=2) <= 3).all(axis=1)
+    return white | ciel
+
+
+def snap_palette(path):
+    # 팔레트가 흰 바탕을 253 등으로, 연하늘을 ±1~2로 평균내 위아래 JPG와 이음매가 보임 →
+    #   거의 흰색(모두 251 이상)은 순백, 연하늘 ±3은 #EBF2FE 그대로(ffmpeg paletteuse가 만드는 전역 팔레트)
     data = bytearray(open(path, 'rb').read())
     if data[10] & 0x80:  # 전역 팔레트
         n = 2 << (data[10] & 7)
         for i in range(13, 13 + 3 * n, 3):
-            if min(data[i:i + 3]) >= 251:
+            c = data[i:i + 3]
+            if min(c) >= 251:
                 data[i:i + 3] = b'\xff\xff\xff'
+            elif max(abs(c[k] - CIEL[k]) for k in range(3)) <= 3:
+                data[i:i + 3] = bytes(CIEL)
     open(path, 'wb').write(bytes(data))
+
+
+def make_orbs():
+    # Harmony 성분 구슬(images/20-N-harmony-orb-*.png, 192px): 원 밖에 그림자가 구워져 있어 네모 이미지 가장자리에서 잘려 보임
+    #   → 원(지름 = 이미지 폭) 밖을 순백으로. 가장자리는 4배 크게 그린 원 마스크를 줄여 부드럽게(2026-12-07)
+    import glob
+    out = os.path.join(NAVER, 'images/se-one/orbs')
+    os.makedirs(out, exist_ok=True)
+    for f in sorted(glob.glob(os.path.join(NAVER, 'images/20-*-harmony-orb-*.png'))):
+        im = Image.open(f).convert('RGB')
+        w, h = im.size
+        k = 4
+        m = Image.new('L', (w * k, h * k), 0)
+        ImageDraw.Draw(m).ellipse((0, 0, w * k - 1, h * k - 1), fill=255)
+        m = m.resize((w, h), Image.LANCZOS)
+        Image.composite(im, Image.new('RGB', (w, h), 'white'), m).save(os.path.join(out, os.path.basename(f)), optimize=True)
+        print('orb', os.path.basename(f))
 
 
 HERO_GIF = os.path.join(OUT, '00-hero.gif')
@@ -267,7 +304,8 @@ HEAD = '''<!DOCTYPE html>
 # 리뷰(2026-12-07 카드로 교체): 자사몰 크리마 리뷰 원문 bio-elixir/naver/reviews.json 을 se-review-cards.mjs 가
 #   크리마 디자인 그대로 배치 · 크기만 바꿔 1696px(848 × 2) 카드로 찍는다. 이전 방식(리뷰 화면 캡처 images/reviews/)은 쓰지 않음
 REVIEW_JSON = os.path.join(NAVER, 'reviews.json')
-REVIEW_TITLE = ('REVIEW', '실제 사용 후기')
+REVIEW_TITLE = ('REVIEW', '실제 사용 후기', 'AYROW 공식 온라인 스토어 고객 리뷰')  # 셋째 = 제목 아래 출처 표기(2026-12-08)
+REVIEW_DISCLAIMER = '※ 개인의 사용 경험에 따른 후기이며, 사용 결과는 개인에 따라 다를 수 있습니다.'  # 마지막 카드 아래(se-review-cards.mjs와 같은 문구)
 CLINICAL_HEAD = 'One Formula, Three Timepoints'  # 리뷰는 이 글로 시작하는 조각 바로 앞
 def review_alts():
     # 카드마다 alt = 태그 · 작성자 — 본문(하이라이트 표시 뺌)
@@ -277,7 +315,9 @@ def review_alts():
         if r['concern'] != '해당없음':
             tags.append(r['concern'])
         text = re.sub(r'\s+', ' ', r['body'].replace('[[', '').replace(']]', '')).strip()
-        out.append(f"별점 5점 · {' · '.join(tags)} · {r['author']} — {text}")
+        out.append(f"별점 5점 · {' · '.join(tags)} · {r['author']} — {text.replace('[br]', ' ')}")
+    if out:
+        out[-1] += ' ' + REVIEW_DISCLAIMER
     return out
 
 
