@@ -24,6 +24,7 @@ Run:  python3 tools/pdc-set/build.py [--variant=b] [--full] [--no-banner] [--out
     WHEREABLE BEAUTY            sections/whereable.html (2026-11-26 Figma 시안 — 이전: 선베일 at-a-glance + 엘릭서 ritual)
   7 FAQ         탭 3개 — 키트(sections/faq-kit.html) / 엘릭서 faq / 선베일 full-faq
                 (엘릭서 · 선베일 FAQ의 묶음 머리말 · 문항 순서는 단품 원본에 있음 — 2026-11-27)
+                (엘릭서 탭의 「스킨 롱제비티란」 문항은 키트 탭과 겹쳐 뺌 — 2026-12-29)
 
 제품 섹션에서 고친 것은 목차 제목(제품 이름을 앞에 붙임 — NAV) · 엘릭서 Hero의 섹션 키뿐이다(선베일 at-a-glance 머리말 교체는 2026-11-26 Whereable 시안으로 쓰지 않음).
 구조화 데이터: 키트 탭 FAQ만 FAQPage JSON-LD로 붙인다(엘릭서 · 선베일 문항은 각 단품 페이지에 있으므로 중복 표시 안 함 — 2026-11-30)
@@ -67,6 +68,14 @@ def no_nav(html):
 def swap(text, old, new):
     assert text.count(old) == 1, old
     return text.replace(old, new)
+
+
+def drop_faq(html, question):
+    """FAQ 문항 하나를 뺀다(질문 글로 찾음)."""
+    items = re.findall(r'^ {8}<article class="pdc-faq__item[^>]*>\n.*?^ {8}</article>\n', html, re.M | re.S)
+    found = [item for item in items if question in item]
+    assert len(found) == 1, (question, len(found))
+    return swap(html, found[0], "")
 
 
 def group(product, *sections, attrs=""):
@@ -149,7 +158,7 @@ chapters = [
         faq_tabs,
         # 키트 FAQ는 엘릭서 FAQ 블록(pdc-faq)을 쓰므로 엘릭서 범위 안에 둔다
         group(E, part("faq-kit.html"), attrs=' role="tabpanel" data-pdc-set-panel="kit"'),
-        group(E, no_nav(section(E, "faq")), attrs=' role="tabpanel" data-pdc-set-panel="elixir"'),
+        group(E, drop_faq(no_nav(section(E, "faq")), "스킨 롱제비티(Skin Longevity)란 무엇인가요?"), attrs=' role="tabpanel" data-pdc-set-panel="elixir"'),
         group(S, no_nav(section(S, "full-faq")), attrs=' role="tabpanel" data-pdc-set-panel="sun-veil"'),
     ]),
 ]
