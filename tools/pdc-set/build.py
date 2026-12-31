@@ -58,7 +58,8 @@ def section(product, key):
     """원본에서 섹션 하나를 그대로 꺼낸다. 목차 제목만 뗀다(장 제목은 아래에서 다시 붙인다)."""
     found = re.findall(r'^  <section\b[^>]*data-pdc-section="%s"[^>]*>\n.*?^  </section>\n' % re.escape(key), SRC[product], re.M | re.S)
     assert len(found) == 1, (product, key, len(found))
-    return found[0]
+    # 엘릭서 단품에서만 쓰는 여백 보정(숨긴 pdc-reward 앞 · 2026-12-31)은 키트에 가져오지 않는다
+    return found[0].replace(' style="padding-bottom:0">', ">", 1) if (product, key) == ("elixir", "concentrate") else found[0]
 
 
 def no_nav(html):
