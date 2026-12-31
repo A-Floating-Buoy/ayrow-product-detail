@@ -6,15 +6,15 @@ set-pdc.html은 직접 고치지 않고 이 스크립트로 다시 만든다.
   읽기  bio-elixir/cafe24-admin/bio-elixir-pdc.html · sun-veil/cafe24-admin/sun-veil-pdc.html · tools/pdc-set/sections/*.html
   쓰기  set/cafe24-admin/set-pdc.html
 
-Run:  python3 tools/pdc-set/build.py [--variant=b] [--full] [--no-banner] [--out=<파일>] [--ver=<버전>]
+Run:  python3 tools/pdc-set/build.py [--variant=b] [--full] [--banner] [--out=<파일>] [--ver=<버전>]
       --variant=b  B안 — 임상 넓은 카드를 기획안 배치(사진 두 장 나란히 · 비교 슬라이더 없음)로. sections/clinical-b.html을 쓰고
                    set-pdc-b.html로 쓴다(A안 set-pdc.html과 별도 상품으로 올려 비교 · 2026-11-26)
-      --no-banner  기간 한정 배너(sections/reward.html)를 뺀 판 — 이벤트 기간이 끝난 뒤(--no-launch도 같은 뜻)
+      --banner  기간 한정 배너(sections/reward.html)를 넣은 판 — 이벤트 기간에만(기본은 뺌 · 2026-12-31 12월 리워드 종료)
       --full  기획안이 뺀 제품 섹션까지 모두 실은 판(길이 비교용)
 
 구성 (2026-11-14 — docs/enhancement/skin-longevity-kit/brief.md)
   1 KIT HERO · 2 TWO FORMS      sections/concept.html (1은 2026-11-26 Figma Hero로 바꿈 — 이전 KIT CONCEPT)
-    DECEMBER REWARD             sections/reward.html (12월 포토 후기 리워드 — 2 다음 · 포토 리뷰 앞 · 2026-12-01. 이전 런칭 배너 sections/launch.html은 남김)
+    (DECEMBER REWARD            2026-12-31 뺌 · sections/reward.html은 남김 — --banner로 2 다음 · 포토 리뷰 앞에 넣음. 이전 런칭 배너 sections/launch.html도 남김)
   3 CLINICAL PROOF              sections/clinical.html
   4 엘릭서      hero(구간 표지) · concentrate(2026-11-15에 되살림) · clinical · origin · botanical · ltve · harmony
   5 선베일      hero(구간 표지) · film-membrane · film-membrane-standard · how-it-works · how-it-bonds ·
@@ -169,9 +169,9 @@ head = f"""<!-- SKIN LONGEVITY READY KIT 상세 — tools/pdc-set/build.py로 �
 <link rel="stylesheet" href="/css/module/product/pdc-set.css?ver={VER}">
 <div class="pdc pdc--set" data-pdc data-pdc-product="elixir sun-veil set" data-pdc-ver="{VER}">
 """
-# 기간 한정 배너: 2026-11-15 런칭은 01 KIT HERO 아래 → 2026-12-01 12월 리워드는 02 TWO FORMS 다음(포토 리뷰 앞)
+# 기간 한정 배너: 2026-11-15 런칭은 01 KIT HERO 아래 → 2026-12-01 12월 리워드는 02 TWO FORMS 다음(포토 리뷰 앞) → 2026-12-31 종료, 기본은 배너 없음
 concept, forms = part("concept.html").split("  <!-- 02. TWO FORMS -->\n")
-launch = "" if {"no-banner", "no-launch"} & set(flags) else part("reward.html") + "\n"
+launch = part("reward.html") + "\n" if "banner" in flags else ""
 
 
 def bare(html):
