@@ -171,7 +171,9 @@ head = f"""<!-- SKIN LONGEVITY READY KIT 상세 — tools/pdc-set/build.py로 �
 """
 # 기간 한정 배너: 2026-11-15 런칭은 01 KIT HERO 아래 → 2026-12-01 12월 리워드는 02 TWO FORMS 다음(포토 리뷰 앞) → 2026-12-31 종료, 기본은 배너 없음
 concept, forms = part("concept.html").split("  <!-- 02. TWO FORMS -->\n")
-launch = part("reward.html") + "\n" if "banner" in flags else ""
+# 배너가 없어도 숨긴 자리는 남긴다 — 크리마 PC 포토 리뷰(위젯 63)의 설치 위치가 .pdc-reward 바로 뒤라, 없으면 리뷰가 안 나온다(2026-12-31)
+REWARD_ANCHOR = '  <div class="pdc__section pdc__section--full pdc-reward" style="display:none" aria-hidden="true"></div>\n'
+launch = part("reward.html") + "\n" if "banner" in flags else REWARD_ANCHOR
 
 
 def bare(html):
