@@ -5,27 +5,8 @@
 <div class="pdc pdc--sun-veil" data-pdc data-pdc-product="sun-veil" data-pdc-ver="20261201000001" itemscope itemtype="https://schema.org/Product">
   <h1 class="visually-hidden" itemprop="name">에이로우 리버스 AG 코드 선베일</h1>
   <p class="visually-hidden" itemprop="description">에이로우 선베일은 0.004mm 초박막 나노 섬유 구조로 눈가 아래와 광대 부위를 보이지 않게 보호하는 무점착 패치형 선케어 제품입니다.</p>
-  <!-- 0. DECEMBER REWARD — 12월 포토 후기 리워드(12.01 – 12.31) 한정 배너(2026-12-01 Figma 6341:2) · 모양: 공통 블록 pdc-reward(pdc.css)
-       pdc-sun-veil.js가 상세 밖 갤러리(.product-detail__gallery) 아래 · 포토 리뷰(크리마) 위로 옮긴다(data-pdc-reward-move). 기간이 끝나면 이 section을 통째로 지운다 -->
-  <section class="pdc__section pdc__section--full pdc-reward" data-pdc-section="reward" data-pdc-reward-move>
-    <div class="pdc-reward__panel">
-      <div class="pdc-reward__panel-inner">
-        <p class="pdc-reward__label heading-xl">DECEMBER REWARD</p>
-        <p class="pdc-reward__amount type-display">5,000원</p>
-        <p class="pdc-reward__type heading-xl">포토 후기 적립금</p>
-        <p class="pdc-reward__period heading-xl">12.01 - 12.31</p>
-      </div>
-    </div>
-    <div class="pdc-reward__body">
-      <div class="pdc-reward__body-inner">
-        <p class="pdc-reward__eyebrow heading-xl">AYROW PHOTO REVIEW</p>
-        <h2 class="pdc-reward__title type-display">사진 한 장으로 남기는<br>나만의 에이로우.</h2>
-        <p class="pdc-reward__lead body-xxl">구매하신 제품의 포토 후기를 작성해 주세요.</p>
-        <p class="pdc-reward__note body-xxl">작성 고객 중 추첨을 통해 적립금 5,000원 지급</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- 지우지 말 것: 크리마 PC 포토 리뷰(위젯 63)가 .pdc-reward 바로 뒤에 붙는다 — 배너를 내린 뒤에도 자리만 숨겨 남긴다(2026-12-31). 크리마 설치 위치를 갤러리 기준으로 바꾸면 지워도 된다 -->
+  <div class="pdc__section pdc__section--full pdc-reward" data-pdc-reward-move style="display:none" aria-hidden="true"></div>
   <section class="pdc__section pdc__section--contained pdc-banner" id="pdc-banner" data-pdc-section="banner">
     <div class="container container--md">
       <figure class="pdc-banner__figure">
